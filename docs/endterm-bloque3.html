@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GRUPO 5: Sitio web</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="page-index">
+    <header>
+        <div>
+            <a href="index.html">
+                <img src="img/logo.png" alt="grupo5" class="logo_index">
+            </a>
+        </div>
+        <div class="header-title">
+            <h2>GRUPO 5: RETO BIG DATA</h2>
+        </div>
+        <div class="header-users">
+            <div class="user_loged_box">
+                <p>Javier Rueda Jiménez</p>
+                <p>Fernando Arroyo Almodóvar </p>
+                <p>Ricardo Corral Valderas</p>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside id="sidebar" class="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle" aria-expanded="true" aria-controls="sidebar">
+                <span class="toggle-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </span>
+            </button>
+            <nav class="sidebar-nav">
+                <ul>
+                    <!-- INICIO MENU MIDTERM -->
+                    <li class="menu-item has-submenu">
+                        <button type="button" class="submenu-toggle" aria-expanded="false">
+                        MIDTERM - Entrega parcial
+                        </button>
+                        <ul class="submenu">
+                            <li class="menu-item has-submenu">
+                                <button type="button" class="submenu-toggle" aria-expanded="false">Sección #1 AWS</button>
+                                <ul class="submenu">
+                                    <li><a href="tablaServiciosAws.html">- Tabla Servicios AWS</a></li>
+                                    <li><a href="escenarioAws.html">- Respuestas escenario AWS</a></li>
+                                </ul>
+                            </li>
+                            <li class="menu-item has-submenu">
+                                <button type="button" class="submenu-toggle" aria-expanded="false">Sección #2 – Primer servidor web en AWS</button>
+                                <ul class="submenu">
+                                    <li>
+                                        <a href="lab3.html">- Laboratorio 3</a>
+                                        <ul class="subsubmenu">
+                                        <li><a href="lab3.html#lab3_intro">&bull; 1. Introducción y objetivo</a></li>
+                                        <li><a href="lab3.html#lab3_evidencias">&bull; 2. Evidencias de la práctica</a></li>
+                                        <li><a href="lab3.html#lab3_cs01">&bull; 4. CS01 – Protección contra terminación</a></li>
+                                        <li><a href="lab3.html#lab3_cs02">&bull; 5. CS02 – Página web desplegada</a></li>
+                                        <li><a href="lab3.html#lab3_cs03">&bull; 6. CS03 – Monitorización de la instancia EC2</a></li>
+                                        <li><a href="lab3.html#lab3_cs04">&bull; 7. CS04 - Grupo de seguridad y acceso HTTP</a></li>
+                                            <li><a href="lab3.html#lab3_cs05">&bull; 8. CS05 - Reescalado de la instancia EC2</a></li>
+                                            <li><a href="lab3.html#lab3_conclusion">&bull; 3. Conclusión</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="menu-item has-submenu">
+                                <button type="button" class="submenu-toggle" aria-expanded="false">Sección #3 – Balanceo y autoscaling</button>
+                                <ul class="submenu">
+                                    <li>
+                                        <a href="lab6.html">- Laboratorio 6</a>
+                                        <ul class="subsubmenu">
+                                            <li><a href="lab6.html#lab6_intro">&bull; 1. Introducción y objetivo</a></li>
+                                            <li><a href="lab6.html#lab6_2">&bull; 2. Procedimiento</a></li>
+                                            <li><a href="lab6.html#lab6_2_1">&bull; 2.1 Creación de AMI para el autoescalado</a></li>
+                                            <li><a href="lab6.html#lab6_2_2">&bull; 2.2 Comprobación de la VPC generada</a></li>
+                                            <li><a href="lab6.html#lab6_2_3">&bull; 2.3 Creación del balanceador de carga</a></li>
+                                            <li><a href="lab6.html#lab6_2_4">&bull; 2.4 Creación plantilla de lanzamiento y grupo de escalado automático</a></li>
+                                            <li><a href="lab6.html#lab6_2_5">&bull; 2.5 Verificación del funcionamiento del balanceador de carga</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="menu-item has-submenu">
+                                <button type="button" class="submenu-toggle" aria-expanded="false">Sección #4 – Explora AWS Educate</button>
+                                <ul class="submenu">
+                                    <li>
+                                        <a href="lab5.html">- Laboratorio 5</a>
+                                        <ul class="subsubmenu">
+                                            <li><a href="lab5.html#lab5_intro">&bull; 1. Introducción y objetivo</a></li>
+                                            <li><a href="lab5.html#lab5_2">&bull; 2. Procedimiento</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                
+                        </ul>
+                    </li>
+                    <!-- FIN MENU MIDTERM -->
+    
+                    <li class="menu-item has-submenu">
+                        <button type="button" class="submenu-toggle" aria-expanded="false">
+                            ENDTERM - Entrega final
+                        </button>
+                        <ul class="submenu">
+                            <li><a href="endterm-bloque1.html">Sección 1 - Big Data, Hadoop, Hive y Spark</a></li>
+                            <li><a href="endterm-bloque2.html">Sección 2 - Diseño y datos</a></li>
+                            <li><a href="endterm-bloque3.html">Sección 3 - Tableau</a></li>
+                            <li><a href="endterm-bloque4.html">Sección 4 - Visualizaciones y Dashboard</a></li>
+                            <li><a href="endterm-bloque5.html">Sección 5 - Story grupal</a></li>
+                            <li><a href="endterm-bloque6.html">Sección 6 - Análisis y predicción</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <section id="seccion-3">
+                <!-- Contenido principal aquí -->
+                <h2>Sección #3 Introducción a Tableau</h2>
+                <h3>Data Analytics</h3>
+                <h4>1.	¿Qué es el análisis de datos?</h4>
+                <p>El análisis de datos (Data Analytics) es el proceso de recopilar, transformar, 
+                    explorar e interpretar datos con el objetivo de obtener información útil que 
+                    permita apoyar la toma de decisiones. Su finalidad es convertir datos brutos en 
+                    conocimiento que ayude a mejorar procesos, detectar problemas, identificar 
+                    oportunidades y optimizar resultados dentro de una organización
+                </p>
+                <h4>Fases por las que pasa un dato hasta servir para tomar una decisión</h4>
+                <ol>
+                    <li><strong>Captura de datos</strong></li>
+                        <p>El dato se genera y registra en los sistemas correspondientes.</p>
+                        <p>•	Ejemplo: una aerolínea registra la hora de salida, aeropuerto de origen, destino, número de pasajeros.</p>
+                    <li><strong>Almacenamiento de datos</strong></li>
+                        <p>Los datos se transfieren desde los sistemas de origen hacia plataformas de almacenamiento, como bases de datos, data lakes o almacenes de datos.
+                        En esta fase se centraliza la información procedente de múltiples fuentes.
+                        </p>
+                    <li><strong>Limpieza y validación</strong></li>
+                        <p>Se detectan y corrigen errores, datos duplicados, valores nulos o registros inconsistentes.
+                        Por ejemplo, eliminar vuelos duplicados o corregir formatos incorrectos de fechas.
+                        </p>
+                    <li><strong>Transformación</strong></li>
+                        <p>Los datos se preparan para el análisis.
+                        Se combinan diferentes fuentes y se crean métricas útiles, como el retraso medio por aerolínea o por aeropuerto.
+                        </p>
+                    <li><strong>Análisis</strong></li>
+                        <p>Se aplican técnicas estadísticas, consultas, modelos predictivos o herramientas de visualización para descubrir patrones y tendencias.
+                        Por ejemplo, identificar cuáles son las rutas con más retrasos.
+                        </p>
+                    <li><strong>Visualización</strong></li>
+                        <p>Los resultados se presentan mediante gráficos, dashboards o informes en herramientas como Tableau.
+                        Esto facilita la comprensión de la información por parte de los responsables de negocio.
+                        </p>
+                    <li><strong>Toma de decisiones</strong></li>
+                        <p>Los responsables utilizan la información obtenida para actuar.
+                        Por ejemplo, una aerolínea puede reasignar recursos, modificar horarios o mejorar procesos en determinados aeropuertos para reducir retrasos.
+                        </p>
+                </ol>
+                <h4>Importancia para las organizaciones</h4>
+                <ul>
+                    <p>El análisis de datos es fundamental porque permite:</p>
+                    <li>
+                        Tomar decisiones basadas en evidencias y no únicamente en intuiciones.
+                    </li>
+                    <li>
+                        Detectar problemas y oportunidades de mejora de manera temprana.
+                    </li>
+                    <li>
+                        Optimizar costes y recursos.
+                    </li>
+                    <li>
+                        Mejorar la eficiencia operativa.
+                    </li>
+                    <li>
+                        Conocer mejor el comportamiento de clientes y usuarios.
+                    </li>
+                    <li>
+                        Obtener ventajas competitivas frente a otras organizaciones.
+                    </li>
+                    <li>
+                        Realizar predicciones que ayuden a planificar acciones futuras.
+                    </li>
+                    <li>
+                        Mejorar la experiencia del cliente.
+                    </li>
+                </ul>
+                <h4>2. ¿Cuáles son los diferentes tiers o niveles de datos en una arquitectura moderna de datos (e.g.,
+                    raw, curated, y consumption) y qué función cumple cada uno?
+                </h4>
+                <p>En una arquitectura moderna de datos, la información suele organizarse en 
+                    diferentes niveles o tiers para facilitar su gestión, calidad y aprovechamiento. 
+                    Los más comunes son Raw, Curated y Consumption
+                </p>
+                <h4>Raw (Datos brutos)</h4>
+                <p>Es la capa donde se almacenan los datos tal y 
+                    como se reciben desde las fuentes de origen, sin apenas 
+                    transformaciones.
+                </p>
+                <p><strong>Funciones:</strong></p>
+                <ul>
+                    <li>Conservar los datos originales.</li>
+                    <li>Permitir la trazabilidad y auditoría de la información.</li>
+                    <li>Servir como punto de partida para futuros procesos de transformación.</li>
+                    <li>Facilitar la recuperación de datos históricos.</li>
+                </ul>
+                <p>Ejemplo: Los registros de todos los vuelos capturados directamente desde 
+                    los sistemas de los aeropuertos, 
+                    incluyendo posibles errores, duplicados o datos incompletos.
+                </p>
+                
+                <h4>Curated (Datos curados)</h4>
+                <p>En esta capa los datos se limpian, validan y transforman para garantizar su calidad y consistencia.</p>
+                <p><strong>Funciones:</strong></p>
+                <ul>
+                    <li>Eliminar errores y duplicados.</li>
+                    <li>Estandarizar formatos.</li>
+                    <li>Integrar información procedente de distintas fuentes.</li>
+                    <li>Crear métricas y variables de negocio.</li>
+                </ul>
+                <p>Ejemplo: Los datos de vuelos una vez corregidos, con fechas normalizadas, aeropuertos identificados correctamente 
+                    y cálculos como el tiempo medio de retraso por vuelo.
+                </p>
+                
+                <h4>Consumption (Consumo o explotación)</h4>
+                <p>Es la capa final donde los datos están preparados para ser utilizados por analistas, 
+                    aplicaciones, cuadros de mando y herramientas de Business Intelligence como Tableau.
+                </p>
+                <p><strong>Funciones:</strong></p>
+                <ul>
+                    <li>Facilitar el análisis y la toma de decisiones.</li>
+                    <li>Generar informes y dashboards.</li>
+                    <li>Proporcionar datos optimizados para usuarios de negocio.</li>
+                </ul>
+                <p>Ejemplo: Un dashboard en Tableau que muestra los retrasos por aeropuerto, 
+                    la evolución mensual de pasajeros y las rutas aéreas más utilizadas.
+                </p>
+
+                <h4>3. ¿Desde qué tier suelen consumirse los datos para visualización? 
+                    Justificadlo y explicad qué tres problemas concretos aparecerían si conectáramos 
+                    Tableau directamente contra los datos crudos de los vuelos.
+                </h4>
+                <p>Los datos para herramientas de visualización como Tableau suelen consumirse desde el 
+                    tier de Consumption. Esta capa contiene información ya preparada, validada y optimizada 
+                    para el análisis, lo que permite generar informes y dashboards de forma rápida, 
+                    fiable y comprensible para los usuarios de negocio.
+                </p>
+                <p>La utilización del tier Consumption es importante porque los datos han pasado 
+                    previamente por procesos de limpieza, transformación y validación en las capas Raw 
+                    y Curated. De esta forma, los analistas pueden centrarse en interpretar la información 
+                    y tomar decisiones sin preocuparse por problemas de calidad de datos.
+                </p>
+                <p><strong>Si Tableau se conectara directamente al tier Raw 
+                    de los vuelos, podrían aparecer los siguientes problemas:</strong>
+                </p>
+                <ol>
+                    <li><strong>Datos incorrectos o inconsistentes</strong></li>
+                        <p>Los datos brutos del tier Rawpueden contener errores, valores nulos, 
+                        formatos diferentes o registros duplicados.
+                        </p>
+                        <p><strong>Ejemplo:</strong> un mismo vuelo podría aparecer dos veces o tener la 
+                        fecha registrada en formatos distintos, provocando resultados 
+                        erróneos en los gráficos.
+                        </p>
+                    <li><strong>Bajo rendimiento en los análisis</strong></li>
+                        <p>Los datos Raw suelen almacenar grandes volúmenes de información sin optimizar.</p>
+                        <p><strong>Ejemplo:</strong> Tableau tendría que procesar millones de registros de vuelos 
+                            cada vez que se actualiza un dashboard, 
+                            aumentando significativamente los tiempos de carga 
+                            y consulta.
+                        </p>      
+                    <li><strong>Métricas de negocio no preparadas</strong></li>
+                        <p>Los datos brutos normalmente no contienen indicadores 
+                            calculados ni relaciones entre tablas ya definidas.
+                        </p>
+                        <p><strong>Ejemplo:</strong>para analizar el retraso medio por aeropuerto, 
+                            Tableau tendría que calcularlo directamente sobre los registros originales, haciendo los 
+                            análisis más complejos y aumentando el riesgo de errores en los cálculos.
+                        </p>
+                </ol>
+
+                
+                
+                
+                
+                
+                
+                <h3>Básicos de Tableau</h3>
+                <h4>4. Explicad la diferencia que hay entre un gráfico (sheet), 
+                    un dashboard y una story. Poned un ejemplo real de análisis de vuelos 
+                    donde cada uno sea la opción más adecuada.</h4>
+                <p>
+                    Un gráfico (sheet) en Tableau representa una visualización individual de los datos, 
+                    como un gráfico de barras o un mapa de datos.
+                    Mientras que un dashboard combina múltiples gráficos (sheets) en una sola vista 
+                    interactiva, permitiendo un análisis más completo y contextual.
+                    Por último, una story en Tableau es una secuencia de dashboards y gráficos que 
+                    cuentan una historia con los datos, guiando al usuario a través de un análisis paso a paso.
+                    <br>
+                    <strong>Ejemplo:</strong> Para analizar los vuelos, un gráfico (sheet) podría 
+                    mostrar el retraso medio por aeropuerto, un dashboard podría combinar este gráfico con otros
+                     que muestren retrasos por aerolínea y por ruta, y una story podría guiar al usuario desde la 
+                     visión general de los retrasos hasta el análisis detallado de cada aeropuerto y aerolínea.
+                </p>
+
+                <h4>5. Nombrad 3 conexiones distintas desde dónde Tableau puede extraer datos</h4>
+                <p>
+                    Tableau puede extraer datos desde diversas fuentes. Tres ejemplos de conexiones son:
+                    <ol>
+                        <li><strong>Archivos locales:</strong> como Excel, CSV o JSON.</li>
+                        <li><strong>Bases de datos:</strong> como MySQL, PostgreSQL o SQL Server.</li>
+                        <li><strong>Servicios en la nube:</strong> como Google BigQuery, Amazon Redshift o Salesforce.</li>
+                    </ol>
+                </p>
+                <h4>6. Nombrad 4 gráficos distintos que puedan usarse con Tableau. Explicad también para qué sirven y dad un ejemplo práctico</h4>
+                <p>
+                    Algunos gráficos que pueden usarse en Tableau son:
+                    <ol>
+                        <li><strong>Gráfico de barras:</strong> sirve para comparar categorías.<br> Ejemplo: comparar el retraso medio por aerolínea.</li>
+                        <li><strong>Gráfico de líneas:</strong> sirve para mostrar tendencias a lo largo del tiempo.<br> Ejemplo: evolución mensual de los retrasos.</li>
+                        <li><strong>Mapa de calor:</strong> sirve para identificar patrones en matrices de datos.<br> Ejemplo: retrasos por aeropuerto y aerolínea.</li>
+                        <li><strong>Mapa geográfico:</strong> sirve para visualizar datos geoespaciales.<br> Ejemplo: distribución de retrasos por ubicación de los aeropuertos.</li>
+                    </ol>
+                </p>
+
+                <h3>Tableau Public</h3>
+                <h4>7. ¿Qué es Tableau Public y en qué se diferencia de Tableau Desktop?</h4>
+                <p>
+                Tableau Public es una plataforma gratuita de Tableau que permite crear, 
+                publicar y compartir visualizaciones y dashboards de datos en Internet. 
+                Además, ofrece una galería pública donde cualquier usuario puede explorar miles de proyectos 
+                y aprender de otros analistas
+                </p>
+                <p><strong>Las principales diferencias con Tableau Desktop son:</strong></p>
+                <ul>
+                    <li>Tableau Public es gratuito, mientras que Tableau Desktop requiere una licencia de pago.</li>
+                    <li>Tableau Public obliga a publicar los datos y visualizaciones en línea, mientras que Tableau Desktop permite trabajar de manera local y privada.</li>
+                    <li>Tableau Public tiene limitaciones en cuanto a la conexión con ciertas fuentes de datos, mientras que Tableau Desktop ofrece una mayor flexibilidad.</li>
+                    <li>Tableau Public ofrece una galería pública para compartir y explorar proyectos, mientras que Tableau Desktop no tiene esta funcionalidad integrada.</li>
+                </ul>
+
+                <h4>8. Identificación y valoración de dos dashboards</h4>
+                <p><strong>Dashboard excelente:</strong></p>
+                <p>
+                    <strong>Nombre:</strong> EXECUTIVE SUMMARY<br>
+                    <strong>Enlace:</strong> <a href="https://public.tableau.com/app/profile/tobiloba.babajide/viz/SuperStoreDashboard_17151044281660/ExecutiveSummary" target="_blank">https://public.tableau.com/app/profile/tobiloba.babajide/viz/SuperStoreDashboard_17151044281660/ExecutiveSummary</a>
+                </p>
+                <img src="img_end/seccion3/duperstoredashboard.png"
+                        alt="executive summary"
+                        style="max-width: 100%; height: auto;">
+                <p><strong>Valoración</strong></p>
+                <p><strong>Diseño visual y estética:</strong> 
+                    Presenta un diseño moderno y profesional. Utiliza colores consistentes y 
+                    una distribución equilibrada. Los indicadores KPI destacan claramente 
+                    sobre el resto de elementos.
+                </p>
+                <p><strong>Claridad y organización:</strong> 
+                    La información está organizada por bloques funcionales. 
+                    Permite localizar rápidamente los indicadores más importantes. 
+                    Facilita la navegación gracias a su estructura bien definida.
+                </p>
+                <p><strong>Originalidad e innovación:</strong> 
+                    Incluye elementos interactivos. 
+                </p>
+
+                <p><strong>Dashboard mejorable:</strong></p>
+
+                <p>
+                    <strong>Nombre:</strong>  Asia-Pacific<br>
+                    <strong>Enlace:</strong> <a href="https://public.tableau.com/app/profile/asiandevelopmentbank/viz/PovertyIndicatorsAsia-Pacific/Dashboard" target="_blank">https://public.tableau.com/app/profile/asiandevelopmentbank/viz/PovertyIndicatorsAsia-Pacific/Dashboard</a>
+                </p>
+                <img src="img_end/seccion3/povertyindicators.png"
+                        alt="Dashboard Asia-Pacific"
+                        style="max-width: 100%; height: auto;">
+
+                <p><strong>Valoración</strong></p>
+                <p><strong>Diseño visual y estética:</strong>
+                    El diseño es funcional pero bastante básico.
+                    La elección de colores resulta poco llamativa y aporta escasa jerarquía visual.
+                    La apariencia es bastante básica y prioriza la información sobre el atractivo visual
+                </p>
+                <p><strong>Claridad y organización:</strong>
+                    La información está correctamente estructurada y los datos son fiables.
+                    Sedebe dedicar tiempo a explorar el dashboard para entender qué métricas son las más relevantes
+                </p>
+                <p><strong>Originalidad e innovación:</strong>
+                    Utiliza estructuras y gráficos estándar.
+                    Ofrece poca interactividad comparada con dashboards más modernos.
+                </p>
+                <p><strong>Propuestas de mejora</strong></p>
+                <ol>
+                    <li>Incorporar indicadores KPI destacados en la parte superior.
+                    
+                        <ul>
+                            <li>Tasa media de pobreza</li>
+                            <li>País con mayor reducción de la pobreza</li>
+                            <li>Evolución regional respecto al año anterior</li>
+                        </ul>
+                    </li>
+                    <li>Reducir la densidad visual y añadir filtros más visibles.
+                        <ul>
+                            <li>Agrupar parte de la información en pestañas o paneles desplegables</li>
+                            <li>Destacar mejor los filtros principales</li>
+                        </ul>
+
+                    </li>
+                    
+                </ol>
+
+            </section>
+        </main>
+    </div>
+
+
+    <script src="js/sidebar.js"></script>
+</body>
+</html>
+    
