@@ -505,7 +505,287 @@ END</code></pre>
 
 <h3 id="punto5">5. Aplicación de filtros y criterios de color</h3>
 
-<p>Pendiente de desarrollar.</p>
+
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Para cada uno aplica al menos un filtro relacionado
+        con tu hipótesis y añade colores con un criterio
+        explicado (no decorativos).
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Una vez creados los dos gráficos, he incorporado filtros
+    y criterios de color para facilitar la interpretación
+    de los datos y poder realizar un análisis más detallado
+    de los retrasos de los vuelos.
+</p>
+
+<h4>5.1. Filtro por aerolínea</h4>
+
+<p>
+    He utilizado el campo <strong>Op Unique Carrier</strong>
+    como filtro en las dos hojas de trabajo, permitiendo
+    seleccionar una o varias aerolíneas.
+</p>
+
+<p>
+    He elegido este filtro porque me interesa comprobar
+    si el comportamiento de los retrasos durante las
+    diferentes épocas del año es similar entre las
+    aerolíneas o si existen diferencias entre ellas.
+</p>
+
+<p>
+    Para facilitar su utilización, he cambiado el título
+    del filtro por <strong>Seleccionar aerolínea</strong>.
+</p>
+
+<h4>5.2. Criterio de color del gráfico por estaciones</h4>
+
+<p>
+    En el gráfico de barras he asignado un color diferente
+    a cada estación del año para identificar visualmente
+    los cuatro grupos de datos y facilitar su comparación.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Estación</th>
+            <th>Color</th>
+            <th>Criterio utilizado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Invierno</td>
+            <td style="background-color: #4E79A7; color: white;">
+                Azul
+            </td>
+            <td>Relacionado con el frío del invierno.</td>
+        </tr>
+        <tr>
+            <td>Primavera</td>
+            <td style="background-color: #59A14F; color: white;">
+                Verde
+            </td>
+            <td>Relacionado con el crecimiento de la vegetación.</td>
+        </tr>
+        <tr>
+            <td>Verano</td>
+            <td style="background-color: #F28E2B; color: black;">
+                Naranja
+            </td>
+            <td>Relacionado con el calor del verano.</td>
+        </tr>
+        <tr>
+            <td>Otoño</td>
+            <td style="background-color: #9C755F; color: white;">
+                Marrón
+            </td>
+            <td>Relacionado con la caída de las hojas.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    El objetivo de estos colores es identificar las
+    estaciones de forma rápida, manteniendo el mismo
+    color para cada categoría independientemente de
+    la aerolínea seleccionada. En este gráfico los colores
+    identifican categorías y no niveles de retraso.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS06.png"
+         alt="Configuración de colores por estación del año"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS06:</strong> Configuración de los colores
+        del gráfico de barras por estaciones.
+    </figcaption>
+</figure>
+
+<p>
+    Para comprobar el funcionamiento del filtro, primero
+    he visualizado los resultados de todas las aerolíneas
+    y posteriormente he seleccionado únicamente Delta
+    Air Lines, identificada con el código DL.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS07.png"
+         alt="Gráfico estacional con todas las aerolíneas"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS07:</strong> Retraso medio por estación
+        del año con todas las aerolíneas seleccionadas.
+    </figcaption>
+</figure>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS08.png"
+         alt="Gráfico estacional filtrado por Delta Air Lines"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS08:</strong> Aplicación del filtro para
+        visualizar únicamente los resultados de Delta
+        Air Lines (DL).
+    </figcaption>
+</figure>
+
+<h4>5.3. Criterio de color del gráfico mensual</h4>
+
+<p>
+    Para el gráfico de evolución mensual he utilizado
+    un criterio de color diferente, basado directamente
+    en el valor del retraso medio de los vuelos.
+</p>
+
+<p>
+    Para ello he creado un campo calculado llamado
+    <strong>Nivel de retraso</strong>, que permite
+    clasificar los resultados en tres categorías.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Nivel de retraso</th>
+            <th>Color</th>
+            <th>Criterio</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Sin retraso medio</td>
+            <td style="background-color: #59A14F; color: white;">
+                Verde
+            </td>
+            <td>Promedio igual o inferior a 0 minutos.</td>
+        </tr>
+        <tr>
+            <td>Retraso moderado</td>
+            <td style="background-color: #F28E2B; color: black;">
+                Naranja
+            </td>
+            <td>Promedio superior a 0 e inferior a 15 minutos.</td>
+        </tr>
+        <tr>
+            <td>Retraso elevado</td>
+            <td style="background-color: #E15759; color: white;">
+                Rojo
+            </td>
+            <td>Promedio igual o superior a 15 minutos.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    He utilizado estos colores siguiendo un criterio
+    similar al de un semáforo, donde el verde representa
+    una situación favorable, el naranja indica un retraso
+    moderado y el rojo permite identificar los meses
+    con mayores retrasos medios.
+</p>
+
+<p>
+    Los límites establecidos son criterios que he elegido
+    para facilitar la interpretación de mi análisis.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS09.png"
+         alt="Campo calculado Nivel de retraso"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS09:</strong> Creación del campo calculado
+        Nivel de retraso para clasificar los resultados.
+    </figcaption>
+</figure>
+
+<h4>5.4. Configuración del gráfico de líneas con eje doble</h4>
+
+<p>
+    Para mantener la línea de evolución mensual y aplicar
+    los colores únicamente a los puntos del gráfico,
+    he utilizado la opción de eje doble de Tableau.
+</p>
+
+<p>
+    He duplicado la medida correspondiente al promedio
+    de Arr Delay, configurando una de las marcas como
+    línea de color gris y la otra como círculos.
+</p>
+
+<p>
+    Posteriormente he aplicado el campo calculado
+    Nivel de retraso al color de los círculos, he
+    sincronizado los dos ejes y he ocultado el eje
+    secundario para evitar mostrar información duplicada.
+</p>
+
+<p>
+    De esta manera he conseguido mantener la continuidad
+    de la serie temporal y destacar visualmente el nivel
+    de retraso correspondiente a cada mes.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS10.png"
+         alt="Gráfico mensual con colores por nivel de retraso"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS10:</strong> Gráfico mensual con el
+        criterio de color aplicado y todas las
+        aerolíneas seleccionadas.
+    </figcaption>
+</figure>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS11.png"
+         alt="Gráfico mensual filtrado por Delta Air Lines"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS11:</strong> Comprobación del filtro
+        de aerolíneas seleccionando únicamente
+        Delta Air Lines (DL).
+    </figcaption>
+</figure>
+
+<h4>Justificación de los filtros y colores</h4>
+
+<p>
+    Con estas configuraciones he conseguido que los
+    dos gráficos sean interactivos y más fáciles de
+    interpretar.
+</p>
+
+<p>
+    Los filtros me permiten comparar el comportamiento
+    de las diferentes aerolíneas, mientras que los
+    colores me ayudan a identificar las estaciones
+    del año y los diferentes niveles de retraso medio.
+</p>
+
+<p>
+    Por tanto, los colores no tienen únicamente una
+    función estética, sino que aportan información
+    visual que facilita el análisis de los datos y
+    la comprobación de mi hipótesis.
+</p>
+
                 <hr>
 
                 <h3 id="punto6">6. Interpretación de los gráficos y conclusiones</h3>
