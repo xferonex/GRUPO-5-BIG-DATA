@@ -340,8 +340,172 @@
                 <hr>
 
                 <h3 id="punto5">5. Aplicación de filtros y criterios de color</h3>
-                <p>Pendiente de desarrollar.</p>
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
 
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Realiza 2 gráficos (sheets) de tipos distintos entre sí.
+        Al menos uno debe ser una serie temporal (evolución
+        de una métrica en el tiempo, p. ej. por mes o por día
+        de la semana). El otro es libre (barras, sectores,
+        mapa de calor, dispersión…).
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Para comprobar mi hipótesis he creado dos hojas de
+    trabajo en Tableau Desktop, utilizando dos tipos de
+    gráficos diferentes que me permiten analizar los
+    retrasos de los vuelos desde distintas perspectivas.
+</p>
+
+<h4>Gráfico 1. Evolución mensual del retraso medio</h4>
+
+<p>
+    En primer lugar, he creado un gráfico de líneas para
+    representar la evolución del retraso medio de los
+    vuelos a lo largo de los doce meses del año 2024.
+</p>
+
+<p>
+    Para construir este gráfico he utilizado los siguientes
+    campos y configuraciones:
+</p>
+
+<ul>
+    <li><strong>Columnas:</strong> Fl Date, agrupado por meses.</li>
+    <li><strong>Filas:</strong> promedio del campo Arr Delay.</li>
+    <li><strong>Tipo de gráfico:</strong> líneas.</li>
+    <li><strong>Unidad de medida:</strong> minutos.</li>
+    <li><strong>Etiquetas:</strong> retraso medio de cada mes.</li>
+</ul>
+
+<p>
+    He utilizado el promedio en lugar de la suma de los
+    retrasos para poder comparar los diferentes meses,
+    independientemente del número de vuelos registrados
+    en cada uno de ellos.
+</p>
+
+<p>
+    Este gráfico me permite observar cómo evolucionan
+    los retrasos durante el año e identificar los meses
+    en los que se producen los mayores y menores retrasos
+    medios.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS03.png"
+         alt="Gráfico de evolución mensual del retraso medio"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS03:</strong> Creación del gráfico de líneas
+        con la evolución mensual del retraso medio de los
+        vuelos durante 2024.
+    </figcaption>
+</figure>
+
+<h4>Gráfico 2. Retraso medio por estación del año</h4>
+
+<p>
+    Para complementar el gráfico anterior he creado un
+    gráfico de barras que me permite comparar directamente
+    el retraso medio de los vuelos entre las cuatro
+    estaciones del año.
+</p>
+
+<p>
+    Como el conjunto de datos no dispone de un campo que
+    identifique la estación del año, he creado un campo
+    calculado en Tableau llamado
+    <strong>Estación del año</strong>, utilizando el campo
+    Month para clasificar los vuelos.
+</p>
+
+<p>
+    La fórmula que he utilizado para crear este campo
+    calculado es la siguiente:
+</p>
+
+<pre style="background-color: #f5f5f5;
+            border: 1px solid #cccccc;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;"><code>IF [Month] = 12 OR [Month] = 1 OR [Month] = 2 THEN
+    "Invierno"
+ELSEIF [Month] &gt;= 3 AND [Month] &lt;= 5 THEN
+    "Primavera"
+ELSEIF [Month] &gt;= 6 AND [Month] &lt;= 8 THEN
+    "Verano"
+ELSEIF [Month] &gt;= 9 AND [Month] &lt;= 11 THEN
+    "Otoño"
+END</code></pre>
+
+<p>
+    Con este cálculo he conseguido agrupar los doce
+    meses del año en cuatro estaciones, facilitando
+    la comparación de los resultados.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS04.png"
+         alt="Creación del campo calculado Estación del año"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS04:</strong> Creación y validación del
+        campo calculado Estación del año en Tableau.
+    </figcaption>
+</figure>
+
+<p>
+    Una vez creado el campo calculado, he configurado
+    el gráfico de barras utilizando los siguientes
+    elementos:
+</p>
+
+<ul>
+    <li><strong>Columnas:</strong> Estación del año.</li>
+    <li><strong>Filas:</strong> promedio del campo Arr Delay.</li>
+    <li><strong>Tipo de gráfico:</strong> barras verticales.</li>
+    <li><strong>Unidad de medida:</strong> minutos.</li>
+    <li><strong>Etiquetas:</strong> retraso medio de cada estación.</li>
+    <li><strong>Orden:</strong> invierno, primavera, verano y otoño.</li>
+</ul>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS05.png"
+         alt="Gráfico de barras del retraso medio por estación"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS05:</strong> Creación del gráfico de barras
+        con el retraso medio de los vuelos por estación
+        del año durante 2024.
+    </figcaption>
+</figure>
+
+<h4>Justificación de las visualizaciones seleccionadas</h4>
+
+<p>
+    He elegido estos dos tipos de gráficos porque se
+    complementan entre sí. El gráfico de líneas me permite
+    analizar la evolución de los retrasos mes a mes,
+    mientras que el gráfico de barras facilita la
+    comparación directa entre las cuatro estaciones.
+</p>
+
+<p>
+    De esta manera puedo analizar los datos desde dos
+    perspectivas diferentes y disponer de una base
+    para comprobar mi hipótesis de trabajo.
+</p>
                 <hr>
 
                 <h3 id="punto6">6. Interpretación de los gráficos y conclusiones</h3>
