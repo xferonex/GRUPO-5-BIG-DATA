@@ -123,7 +123,94 @@
                 <hr>
 
                 <h3 id="punto3">3. Selección de campos e hipótesis de trabajo</h3>
-                <p>Pendiente de desarrollar.</p>
+                <div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Carga la tabla de vuelos y, si te ayuda para tu hipótesis,
+        alguna de las tablas complementarias (airlines.csv,
+        airports.csv). Asegúrate de que la carga es correcta
+        y de que las relaciones entre tablas están bien definidas.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Para realizar mi análisis he utilizado únicamente la tabla
+    <strong>flight_data_2024_sample.csv</strong>, ya que contiene
+    todos los campos necesarios para comprobar mi hipótesis
+    sobre los retrasos de los vuelos según la época del año.
+</p>
+
+<p>
+    No he considerado necesario incorporar las tablas
+    complementarias airlines.csv y airports.csv, puesto que
+    la tabla principal ya contiene las fechas de los vuelos,
+    los códigos de las aerolíneas y los retrasos en las llegadas.
+    Por este motivo, no ha sido necesario establecer relaciones
+    entre diferentes tablas.
+</p>
+
+<h4>Comprobación y configuración de los datos</h4>
+
+<p>
+    Durante la carga de los datos he revisado las propiedades
+    del archivo CSV, comprobando que el separador de campos
+    era la coma y que la codificación utilizada era UTF-8.
+</p>
+
+<p>
+    También he detectado un problema con la configuración
+    regional, ya que Tableau estaba utilizando el formato
+    español y los datos numéricos del archivo utilizaban
+    el formato estadounidense.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS02a.png"
+         alt="Configuración inicial del archivo CSV"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS02a:</strong> Comprobación de las propiedades
+        y configuración regional del archivo CSV.
+    </figcaption>
+</figure>
+
+<p>
+    Para solucionar este problema he cambiado la configuración
+    regional al formato de Estados Unidos, sin necesidad de
+    modificar el archivo CSV original.
+</p>
+
+<p>
+    Una vez realizado el cambio, he comprobado que Tableau
+    interpretaba correctamente los valores numéricos del
+    campo <strong>Arr Delay</strong>, obteniendo un retraso
+    medio de <strong>7,545 minutos</strong>.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS02b.png"
+         alt="Comprobación del retraso medio en Tableau"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS02b:</strong> Comprobación del cálculo del
+        retraso medio después de corregir la configuración regional.
+    </figcaption>
+</figure>
+
+<p>
+    Con estas comprobaciones he verificado que los datos
+    se interpretan correctamente y que puedo continuar con
+    la creación de las visualizaciones.
+</p>
 
                 <hr>
 
