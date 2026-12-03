@@ -789,7 +789,283 @@ END</code></pre>
                 <hr>
 
                 <h3 id="punto6">6. Interpretación de los gráficos y conclusiones</h3>
-                <p>Pendiente de desarrollar.</p>
+               
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Explica qué muestra cada gráfico y que
+        conclusiones has encontrado.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Una vez creadas las visualizaciones y aplicados los
+    filtros y criterios de color, he analizado los
+    resultados obtenidos para comprobar si se cumple
+    mi hipótesis inicial sobre el aumento de los retrasos
+    aéreos durante los meses de verano.
+</p>
+
+<h4>6.1. Análisis del gráfico de evolución mensual</h4>
+
+<p>
+    El primer gráfico muestra la evolución del retraso
+    medio en la llegada de los vuelos durante los doce
+    meses del año 2024.
+</p>
+
+<p>
+    Los resultados que he obtenido con todas las
+    aerolíneas seleccionadas son los siguientes:
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Mes</th>
+            <th>Retraso medio (minutos)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Enero</td><td>10,35</td></tr>
+        <tr><td>Febrero</td><td>-0,33</td></tr>
+        <tr><td>Marzo</td><td>7,93</td></tr>
+        <tr><td>Abril</td><td>6,58</td></tr>
+        <tr><td>Mayo</td><td>12,84</td></tr>
+        <tr><td>Junio</td><td>11,63</td></tr>
+        <tr style="background-color: #f8d7da;">
+            <td><strong>Julio</strong></td>
+            <td><strong>21,49</strong></td>
+        </tr>
+        <tr><td>Agosto</td><td>9,99</td></tr>
+        <tr><td>Septiembre</td><td>0,94</td></tr>
+        <tr style="background-color: #d4edda;">
+            <td><strong>Octubre</strong></td>
+            <td><strong>-3,62</strong></td>
+        </tr>
+        <tr><td>Noviembre</td><td>2,00</td></tr>
+        <tr><td>Diciembre</td><td>10,39</td></tr>
+    </tbody>
+</table>
+
+<p>
+    Al analizar el gráfico he observado que julio es
+    el mes con mayor retraso medio, alcanzando los
+    21,49 minutos. Por el contrario, octubre presenta
+    el mejor resultado, con un retraso medio de
+    -3,62 minutos.
+</p>
+
+<p>
+    Los valores negativos indican que, de media,
+    los vuelos han llegado antes de la hora prevista.
+    Esto no significa que todos los vuelos de ese
+    mes hayan llegado sin retraso.
+</p>
+
+<p>
+    También he observado que los retrasos disminuyen
+    después del verano, especialmente durante
+    septiembre y octubre, y vuelven a aumentar
+    en diciembre.
+</p>
+
+<h4>6.2. Análisis del gráfico por estaciones del año</h4>
+
+<p>
+    El segundo gráfico muestra el retraso medio de los
+    vuelos agrupados en las cuatro estaciones del año.
+    Esta visualización me permite comprobar de forma
+    más directa mi hipótesis de trabajo.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Estación</th>
+            <th>Retraso medio (minutos)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Invierno</td><td>6,96</td></tr>
+        <tr><td>Primavera</td><td>9,09</td></tr>
+        <tr style="background-color: #f8d7da;">
+            <td><strong>Verano</strong></td>
+            <td><strong>14,48</strong></td>
+        </tr>
+        <tr style="background-color: #d4edda;">
+            <td><strong>Otoño</strong></td>
+            <td><strong>-0,40</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Los resultados muestran que el verano es la estación
+    con mayor retraso medio, con 14,48 minutos,
+    seguida de la primavera y el invierno.
+</p>
+
+<p>
+    El otoño es la estación con mejores resultados,
+    presentando un valor medio negativo de -0,40 minutos.
+</p>
+
+<p>
+    La diferencia entre el verano y el otoño es de
+    14,88 minutos, lo que muestra que existen diferencias
+    importantes entre las distintas épocas del año
+    dentro de los datos analizados.
+</p>
+
+<h4>6.3. Comparación con una aerolínea concreta</h4>
+
+<p>
+    Para ampliar mi análisis he utilizado el filtro
+    de aerolíneas y he seleccionado Delta Air Lines,
+    identificada mediante el código DL.
+</p>
+
+<p>
+    Mi objetivo ha sido comprobar si esta aerolínea
+    presenta un comportamiento similar al conjunto
+    general de los vuelos analizados.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Estación</th>
+            <th>Todas las aerolíneas</th>
+            <th>Delta Air Lines (DL)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Invierno</td>
+            <td>6,96 min</td>
+            <td>0,44 min</td>
+        </tr>
+        <tr>
+            <td>Primavera</td>
+            <td>9,09 min</td>
+            <td>5,17 min</td>
+        </tr>
+        <tr>
+            <td>Verano</td>
+            <td>14,48 min</td>
+            <td>13,59 min</td>
+        </tr>
+        <tr>
+            <td>Otoño</td>
+            <td>-0,40 min</td>
+            <td>-4,46 min</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    He observado que Delta Air Lines presenta un
+    retraso medio inferior al conjunto general de
+    las aerolíneas en las cuatro estaciones.
+</p>
+
+<p>
+    Sin embargo, mantiene un comportamiento similar
+    respecto a la época del año, ya que el verano
+    continúa siendo la estación con mayores retrasos
+    y el otoño la que presenta mejores resultados.
+</p>
+
+<p>
+    En el gráfico mensual de Delta Air Lines también
+    he comprobado que julio es el mes con mayor
+    retraso medio, alcanzando los 21,09 minutos.
+</p>
+
+<h4>6.4. Conclusiones finales</h4>
+
+<div style="background-color: #e8f0f7;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong>Comprobación de mi hipótesis</strong>
+
+    <p>
+        Después de analizar los resultados obtenidos,
+        considero que los datos respaldan mi hipótesis
+        inicial, ya que el verano es la estación con
+        mayor retraso medio de los vuelos y julio
+        es el mes con peores resultados.
+    </p>
+
+    <p>
+        Este comportamiento también se observa al
+        analizar de forma individual la aerolínea
+        Delta Air Lines.
+    </p>
+
+</div>
+
+<p>
+    Las principales conclusiones que he obtenido
+    durante este análisis son:
+</p>
+
+<ul>
+    <li>
+        Los retrasos medios de los vuelos varían
+        según la época del año.
+    </li>
+    <li>
+        El verano es la estación con mayores
+        retrasos medios.
+    </li>
+    <li>
+        Julio es el mes con mayor retraso medio
+        dentro de los datos analizados.
+    </li>
+    <li>
+        El otoño presenta los mejores resultados
+        de puntualidad media.
+    </li>
+    <li>
+        Existen diferencias entre los resultados
+        generales y los de una aerolínea concreta.
+    </li>
+    <li>
+        Los filtros y las visualizaciones de Tableau
+        facilitan la identificación de patrones
+        y la comparación de resultados.
+    </li>
+</ul>
+
+<p>
+    Aunque los resultados respaldan mi hipótesis,
+    este análisis no permite determinar las causas
+    exactas de los retrasos. Para ello sería necesario
+    estudiar otros factores, como las condiciones
+    meteorológicas, el volumen de tráfico aéreo
+    o la congestión de los aeropuertos.
+</p>
+
+<p>
+    Finalmente, considero que Tableau es una herramienta
+    útil para transformar los datos en información
+    visual, facilitando su interpretación y ayudando
+    a obtener conclusiones a partir de ellos.
+</p>
 
                 <hr>
 
