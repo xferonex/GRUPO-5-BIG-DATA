@@ -1070,7 +1070,250 @@ END</code></pre>
                 <hr>
 
                 <h3 id="punto7">7. Creación del Dashboard interactivo</h3>
-                <p>Pendiente de desarrollar.</p>
+                
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Crea un Dashboard con alguna imagen, texto y los
+        indicadores/gráficos calculados en los apartados
+        anteriores. Haz que los filtros sean compartidos
+        entre los elementos del dashboard.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Una vez finalizadas las dos visualizaciones, he creado
+    un Dashboard en Tableau Desktop con el objetivo de
+    reunir toda la información en una única pantalla
+    y facilitar el análisis de los retrasos aéreos.
+</p>
+
+<h4>7.1. Creación y diseño del Dashboard</h4>
+
+<p>
+    Para crear el Dashboard he utilizado la opción
+    Nuevo Dashboard de Tableau y he configurado un
+    tamaño fijo de 1000 x 800 píxeles.
+</p>
+
+<p>
+    He incorporado las dos hojas de trabajo creadas
+    en los apartados anteriores y he organizado los
+    diferentes elementos para conseguir una presentación
+    clara, ordenada y fácil de interpretar.
+</p>
+
+<p>
+    Los elementos que he incorporado son los siguientes:
+</p>
+
+<ul>
+    <li>
+        <strong>Título:</strong> Análisis de los retrasos
+        aéreos en Estados Unidos – 2024.
+    </li>
+    <li>
+        <strong>Texto introductorio:</strong> explicación
+        del objetivo del Dashboard y de la hipótesis
+        que quiero comprobar.
+    </li>
+    <li>
+        <strong>Gráfico de líneas:</strong> evolución
+        mensual del retraso medio de los vuelos.
+    </li>
+    <li>
+        <strong>Gráfico de barras:</strong> retraso medio
+        de los vuelos por estación del año.
+    </li>
+    <li>
+        <strong>Filtro compartido:</strong> selección
+        de una o varias aerolíneas.
+    </li>
+    <li>
+        <strong>Leyendas:</strong> identificación de los
+        niveles de retraso y de las estaciones del año.
+    </li>
+    <li>
+        <strong>Imagen:</strong> fotografía de un avión
+        despegando, relacionada con la temática del análisis.
+    </li>
+</ul>
+
+<h4>7.2. Distribución de los elementos</h4>
+
+<p>
+    He colocado el título y el texto introductorio
+    en la parte superior del Dashboard. Debajo he
+    situado el gráfico de evolución mensual y, a
+    continuación, el gráfico por estaciones del año.
+</p>
+
+<p>
+    En la parte derecha he colocado el filtro de
+    aerolíneas, las leyendas de los gráficos y una
+    imagen relacionada con el transporte aéreo.
+</p>
+
+<p>
+    He elegido esta distribución para aprovechar
+    el espacio disponible y permitir que el usuario
+    pueda consultar los dos gráficos y utilizar el
+    filtro sin necesidad de cambiar de pantalla.
+</p>
+
+<h4>7.3. Configuración del filtro compartido</h4>
+
+<p>
+    Uno de los requisitos principales de este apartado
+    es conseguir que los filtros sean compartidos
+    entre los diferentes elementos del Dashboard.
+</p>
+
+<p>
+    Para ello he utilizado el filtro correspondiente
+    al campo <strong>Op Unique Carrier</strong>,
+    que identifica las aerolíneas.
+</p>
+
+<p>
+    Desde el menú de opciones del filtro he accedido
+    a la opción <strong>Aplicar a hojas de trabajo</strong>
+    y he configurado su aplicación a las dos hojas
+    de trabajo que forman parte del Dashboard.
+</p>
+
+<p>
+    Una vez realizada esta configuración, he eliminado
+    el filtro duplicado para mantener un único selector
+    de aerolíneas que controle las dos visualizaciones
+    de forma simultánea.
+</p>
+
+<p>
+    De esta manera, cuando selecciono una aerolínea,
+    tanto el gráfico mensual como el gráfico por
+    estaciones actualizan automáticamente sus resultados.
+</p>
+
+<h4>7.4. Resultado final del Dashboard</h4>
+
+<p>
+    En la siguiente captura se puede observar el
+    resultado final del Dashboard con todas las
+    aerolíneas seleccionadas.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS13.png"
+         alt="Dashboard completo con todas las aerolíneas"
+         style="width: 95%; max-width: 1200px;">
+    <figcaption>
+        <strong>CS13:</strong> Dashboard final con las
+        dos visualizaciones, texto introductorio,
+        imagen, leyendas y filtro compartido.
+    </figcaption>
+</figure>
+
+<h4>7.5. Comprobación del funcionamiento del filtro</h4>
+
+<p>
+    Para verificar que el filtro compartido funciona
+    correctamente, he seleccionado únicamente la
+    aerolínea Delta Air Lines (DL).
+</p>
+
+<p>
+    He comprobado que los valores de los dos gráficos
+    cambian simultáneamente y muestran únicamente
+    los resultados correspondientes a esta aerolínea.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion4/ricardo/S4-CS14.png"
+         alt="Dashboard filtrado por Delta Air Lines"
+         style="width: 95%; max-width: 1200px;">
+    <figcaption>
+        <strong>CS14:</strong> Comprobación del filtro
+        compartido seleccionando Delta Air Lines (DL)
+        y actualizando las dos visualizaciones.
+    </figcaption>
+</figure>
+
+<p>
+    Para comprobar los cambios producidos por el
+    filtro, he comparado algunos de los valores
+    obtenidos antes y después de seleccionar la
+    aerolínea.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Indicador</th>
+            <th>Todas las aerolíneas</th>
+            <th>Delta Air Lines (DL)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Retraso medio en julio</td>
+            <td>21,49 min</td>
+            <td>21,09 min</td>
+        </tr>
+        <tr>
+            <td>Retraso medio en verano</td>
+            <td>14,48 min</td>
+            <td>13,59 min</td>
+        </tr>
+        <tr>
+            <td>Retraso medio en otoño</td>
+            <td>-0,40 min</td>
+            <td>-4,46 min</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Estos cambios permiten comprobar que el filtro
+    afecta correctamente a las dos visualizaciones
+    y que no es necesario aplicar filtros independientes
+    en cada gráfico.
+</p>
+
+<h4>7.6. Conclusión</h4>
+
+<p>
+    Con la creación de este Dashboard he conseguido
+    integrar las visualizaciones desarrolladas
+    anteriormente en una única herramienta de
+    análisis interactiva.
+</p>
+
+<p>
+    La incorporación de un filtro compartido permite
+    comparar diferentes aerolíneas de forma rápida
+    y sencilla, facilitando la comprobación de mi
+    hipótesis sobre los retrasos aéreos durante
+    los meses de verano.
+</p>
+
+<p>
+    Considero que el resultado final cumple los
+    requisitos solicitados, ya que incluye texto,
+    una imagen, dos tipos de gráficos, leyendas
+    explicativas y un filtro común que permite
+    interactuar con las dos visualizaciones.
+</p>
+
 
                 <hr>
 
