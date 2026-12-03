@@ -211,7 +211,127 @@
                 <hr>
 
                 <h3 id="punto3">3. Selección de campos e hipótesis de trabajo</h3>
-               <p>Pendiente de desarrollar.</p>
+               <div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Describe los campos que has seleccionado y las
+        relaciones entre tablas. Enuncia tu hipótesis de
+        trabajo en una frase y explica en otra frase qué
+        esperas encontrar en los datos.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Después de cargar y comprobar los datos en Tableau,
+    he seleccionado los campos que considero más relevantes
+    para realizar mi análisis sobre los retrasos de los
+    vuelos en Estados Unidos durante el año 2024.
+</p>
+
+<h4>Campos seleccionados</h4>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Campo</th>
+            <th>Descripción</th>
+            <th>Utilidad en el análisis</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Fl Date</td>
+            <td>Fecha del vuelo.</td>
+            <td>Analizar la evolución mensual de los retrasos.</td>
+        </tr>
+        <tr>
+            <td>Month</td>
+            <td>Mes del año.</td>
+            <td>Agrupar los vuelos por estaciones del año.</td>
+        </tr>
+        <tr>
+            <td>Arr Delay</td>
+            <td>Retraso en la llegada en minutos.</td>
+            <td>Calcular el retraso medio de los vuelos.</td>
+        </tr>
+        <tr>
+            <td>Dep Delay</td>
+            <td>Retraso en la salida en minutos.</td>
+            <td>Permitir futuras comparaciones entre los retrasos
+                de salida y llegada.</td>
+        </tr>
+        <tr>
+            <td>Op Unique Carrier</td>
+            <td>Código de la aerolínea.</td>
+            <td>Filtrar y comparar los resultados por aerolínea.</td>
+        </tr>
+        <tr>
+            <td>Cancelled</td>
+            <td>Indica si el vuelo ha sido cancelado.</td>
+            <td>Identificar posibles vuelos cancelados.</td>
+        </tr>
+        <tr>
+            <td>Origin</td>
+            <td>Aeropuerto de origen.</td>
+            <td>Identificar el aeropuerto de salida.</td>
+        </tr>
+        <tr>
+            <td>Dest</td>
+            <td>Aeropuerto de destino.</td>
+            <td>Identificar el aeropuerto de llegada.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    De todos estos campos, los principales para mi análisis
+    son <strong>Fl Date, Month, Arr Delay y Op Unique Carrier</strong>,
+    ya que me permiten estudiar los retrasos según la época
+    del año y comparar los resultados entre aerolíneas.
+</p>
+
+<h4>Relaciones entre tablas</h4>
+
+<p>
+    Para este análisis he trabajado únicamente con la tabla
+    <strong>flight_data_2024_sample.csv</strong>, ya que contiene
+    toda la información necesaria para comprobar mi hipótesis.
+    Por este motivo, no he necesitado establecer relaciones
+    con las tablas complementarias de aerolíneas y aeropuertos.
+</p>
+
+<h4>Hipótesis de trabajo</h4>
+
+<p>
+    <strong>Mi hipótesis:</strong> Creo que durante los meses
+    de verano los vuelos sufren más retrasos que durante
+    el resto del año, posiblemente debido al aumento de
+    viajeros y del tráfico aéreo en la época de vacaciones.
+</p>
+
+<h4>Resultados esperados</h4>
+
+<p>
+    Espero encontrar que los meses de junio, julio y agosto
+    presentan, en conjunto, un retraso medio superior al
+    del resto de los meses del año.
+</p>
+
+<p>
+    Para comprobar esta hipótesis crearé diferentes
+    visualizaciones en Tableau que me permitirán comparar
+    los retrasos medios por meses y estaciones del año,
+    además de aplicar filtros por aerolínea.
+</p>
                 <hr>
 
                 <h3 id="punto4">4. Creación de visualizaciones</h3>
