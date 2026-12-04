@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GRUPO 5: Visualizaciones y Dashboard - Fernando</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="page-index">
+    <header>
+        <div>
+            <a href="index.html">
+                <img src="img/logo.png" alt="grupo5" class="logo_index">
+            </a>
+        </div>
+        <div class="header-title">
+            <h2>GRUPO 5: RETO BIG DATA</h2>
+        </div>
+        <div class="header-users">
+            <div class="user_loged_box">
+                <p>Javier Rueda Jiménez</p>
+                <p>Fernando Arroyo Almodóvar </p>
+                <p>Ricardo Corral Valderas</p>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside id="sidebar" class="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle"
+                aria-expanded="true" aria-controls="sidebar">
+                <span class="toggle-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </span>
+            </button>
+
+            <nav class="sidebar-nav"></nav>
+      </aside>
+        <main class="content">
+            <section id="seccion-4-fernando">
+                <!-- Contenido principal aquí -->
+                 <h2>Sección 4 - Visualizaciones y Dashboard</h2>
+
+                <h3>Fernando Arroyo Almodóvar</h3>
+
+                <p>
+                    Hipótesis: Los aeropuertos con mayor volumen de tráfico presentan una 
+                    mayor probabilidad de sufrir retrasos en los vuelos
+                </p>
+
+                <hr>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_1">1. Carga de datos en Tableau</h3>
+                </div>
+                <h4 id="fa-s4_1_1">1.1 Desarrollo</h4>
+                <p>
+                    Para el desarrollo de la práctica he utilizado como punto de partida 
+                    el conjunto de datos <strong>flightdata2024_sample.csv</strong>, que 
+                    contiene información sobre vuelos realizados en Estados Unidos durante 
+                    el año 2024.
+                </p>
+                <p>    
+                    Dado que el objetivo del análisis consiste en estudiar la 
+                    relación entre la actividad aeroportuaria y los retrasos registrados 
+                    en los vuelos, fue necesario realizar una transformación previa de los 
+                    datos. El conjunto de datos original almacena cada vuelo mediante un 
+                    aeropuerto de origen y un aeropuerto de destino, lo que dificulta medir 
+                    directamente la actividad total de cada aeropuerto.
+                </p>
+                <p>   
+                    Para solucionar esta limitación se generó un nuevo fichero denominado 
+                    <strong>actividad_aeroportuaria_transformada_v2.csv</strong>. 
+                    En este nuevo conjunto de datos cada vuelo genera dos registros 
+                    independientes: uno asociado a la operación de salida y otro asociado 
+                    a la operación de llegada. De esta forma, la actividad aeroportuaria se 
+                    define como el conjunto de operaciones registradas en cada aeropuerto, 
+                    considerando tanto llegadas como salidas.
+                </p>
+                <p>
+                    Una vez generado el nuevo fichero, este fue importado en Tableau 
+                    mediante una conexión de tipo archivo de texto, permitiendo 
+                    disponer de una estructura de datos más adecuada para estudiar la actividad 
+                    aeroportuaria y su posible influencia sobre los retrasos observados en los 
+                    vuelos.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS01.png"
+                        alt="S4-FA-CS01">
+                        <figcaption>
+                            <strong>CS01:</strong> Carga del conjunto de datos en Tableau Desktop.
+                        </figcaption>
+                </figure>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_2">2. Preparación y configuración de los datos</h3>
+                </div>
+                <h4 id="fa-s4_2_1">2.1 Desarrollo</h4>
+                <p>
+                    Una vez cargado el conjunto de datos original, 
+                    se identificó la necesidad de adaptar su estructura para 
+                    poder analizar correctamente la actividad aeroportuaria. 
+                    El fichero original almacena cada vuelo mediante un aeropuerto 
+                    de origen y un aeropuerto de destino, lo que dificulta medir 
+                    directamente el volumen total de operaciones gestionadas por 
+                    cada aeropuerto.
+                </p>
+                <p>
+                    Para solucionar esta limitación se realizó una transformación 
+                    de los datos, generando un nuevo conjunto denominado 
+                    actividadaeroportuariatransformada_v2.csv. 
+                    En esta nueva estructura, cada vuelo produce dos registros 
+                    independientes: uno asociado a la operación de salida y otro 
+                    asociado a la operación de llegada. Gracias a esta transformación 
+                    es posible calcular la actividad aeroportuaria considerando tanto 
+                    las llegadas como las salidas registradas en cada aeropuerto.
+                </p>
+                <p>
+                    Por ejemplo, un vuelo con origen en Atlanta (ATL) y destino 
+                    en Orlando (MCO) genera dos registros en el nuevo conjunto de datos:
+                    <ul>
+                        <li>ATL → Operación de salida.</li>
+                        <li>MCO → Operación de llegada.</li>
+                    </ul>
+                </p>
+                <p>
+                    De esta forma se obtiene una medida más representativa de la actividad 
+                    aeroportuaria real, permitiendo estudiar posteriormente su posible relación 
+                    con los retrasos registrados en los vuelos.
+                </p>
+                <h4 id="fa-s4_2_2">2.2 Comprobación y configuración de los datos</h4>
+                <p>
+                    Una vez generado e importado el conjunto de datos transformado en Tableau, 
+                    se verificó que todos los campos fueran reconocidos correctamente 
+                    según su tipo de dato.
+                </p>
+                <p>
+                    El campo fl_date fue identificado como una variable temporal, permitiendo 
+                    realizar análisis por meses y periodos de tiempo. Los campos airport, airport_name y 
+                    tipo_operacion fueron reconocidos como dimensiones categóricas, mientras que dep_delay 
+                    y arr_delay fueron configurados como medidas numéricas para el análisis de los retrasos.
+                </p>
+                <p>
+                    También se comprobó que el campo airport_name mostrara correctamente el 
+                    código IATA junto con la ciudad asociada a cada aeropuerto, facilitando la 
+                    interpretación de las visualizaciones y mejorando la legibilidad de los 
+                    gráficos.
+                </p>    
+                <p>
+                    Tras estas comprobaciones se confirmó que la fuente de datos estaba 
+                    preparada para llevar a cabo el análisis de la actividad aeroportuaria 
+                    y su relación con los retrasos en los vuelos.
+                </p>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_3">3. Selección de campos e hipótesis de trabajo</h3>
+                </div>
+                <h4 id="fa-s4_3_1">3.1 Desarrollo de la actividad</h4>
+                <p>
+                    Una vez preparado el conjunto de datos transformado, se procedió a 
+                    identificar las variables más relevantes para el análisis. El objetivo 
+                    del estudio consiste en evaluar si existe una relación entre la actividad 
+                    aeroportuaria y los retrasos registrados en los vuelos.
+                </p>
+                <p>
+                    Para ello se seleccionaron los campos necesarios para medir, 
+                    por un lado, el volumen de operaciones gestionadas por cada aeropuerto y, 
+                    por otro, los retrasos asociados a dichas operaciones. La utilización del 
+                    conjunto de datos transformado permite realizar este análisis desde una 
+                    perspectiva más completa, considerando conjuntamente las llegadas y las 
+                    salidas registradas en cada aeropuerto.
+                </p>
+                <p>
+                    La información seleccionada servirá de base para la construcción de las visualizaciones 
+                    y para la validación de la hipótesis planteada.
+                </p>
+                <h4 id="fa-s4_3_2">3.2 Campos seleccionados</h4>
+                <p>
+                    Para realizar el análisis se han utilizado los siguientes campos procedentes del conjunto de datos transformado:
+                </p>
+                <p>
+                <ul>
+                    <li><strong>fl_date:</strong> fecha de la operación aeroportuaria.</li>
+                    <li><strong>airport:</strong> código IATA del aeropuerto analizado.</li>
+                    <li><strong>airport_name:</strong> identificador descriptivo compuesto por el código IATA y la ciudad asociada al aeropuerto.</li>
+                    <li><strong>dep_delay:</strong> retraso registrado en la salida del vuelo.</li>
+                    <li><strong>arr_delay:</strong> retraso registrado en la llegada del vuelo.</li>
+                    <li><strong>origin:</strong> aeropuerto de origen original del vuelo.</li>
+                    <li><strong>dest:</strong> aeropuerto de destino original del vuelo.</li>
+                </ul>
+                </p>
+                <p>
+                    Estos campos permiten cuantificar la actividad aeroportuaria, 
+                    diferenciar entre llegadas y salidas, y analizar los retrasos 
+                    registrados en las operaciones aéreas.
+                </p>
+                <h4 id="fa-s4_3_3">3.3 Relaciones entre tablas</h4>
+                <p>
+                    El análisis se ha realizado utilizando una única fuente 
+                    de datos denominada <strong>actividad_aeroportuaria_transformada_v2.csv</strong>. 
+                    Este fichero fue generado a partir del conjunto de datos original 
+                    mediante un proceso de transformación orientado a representar de 
+                    forma más precisa la actividad aeroportuaria.
+                </p>
+                <p>
+                    Debido a que toda la información necesaria se encuentra integrada 
+                    en la misma fuente de datos, no ha sido necesario establecer relaciones 
+                    entre tablas adicionales dentro de Tableau.
+                </p>
+                <h4 id="fa-s4_3_4">3.4 Hipótesis de trabajo</h4>
+                <p>
+                    La hipótesis planteada para este estudio es que los aeropuertos con 
+                    mayor volumen de tráfico presentan una mayor probabilidad de sufrir 
+                    retrasos en los vuelos.
+                </p>
+                <p>
+                    Para evaluar esta hipótesis se ha definido la actividad aeroportuaria como el 
+                    conjunto de operaciones registradas en cada aeropuerto, considerando tanto las 
+                    llegadas como las salidas. Esta metodología permite obtener una visión más 
+                    representativa de la carga operativa soportada por cada aeropuerto y evita 
+                    las limitaciones que supondría analizar únicamente los vuelos de salida o 
+                    únicamente los de llegada.
+                </p>
+                <p>
+                    La hipótesis parte de la idea de que los aeropuertos con mayor 
+                    volumen de operaciones deben gestionar un mayor flujo de aeronaves, 
+                    pasajeros y recursos aeroportuarios. Como consecuencia, es razonable 
+                    considerar que un incremento en la actividad podría repercutir en la 
+                    puntualidad de los vuelos y dar lugar a un aumento de los retrasos registrados.
+                </p>
+                <h4 id="fa-s4_3_5">3.5 Resultados esperados</h4>
+                <p>
+                    Se espera identificar un grupo de aeropuertos que concentren una parte 
+                    significativa de la actividad aeroportuaria registrada durante el año 2024. 
+                    Debido a su elevado volumen de operaciones, estos aeropuertos podrían presentar 
+                    una mayor exposición a situaciones de congestión operativa y, en consecuencia, 
+                    mayores niveles de retraso.
+                </p>
+                <p>
+                    Asimismo, se espera observar diferencias de comportamiento entre aeropuertos, 
+                    de modo que algunos registren retrasos medios superiores a otros a pesar de 
+                    gestionar un volumen de actividad similar. Esto permitiría comprobar que el 
+                    tráfico aeroportuario es un factor relevante, aunque no necesariamente el único, 
+                    en la generación de retrasos.
+                </p>
+                <p>
+                    Las visualizaciones desarrolladas en Tableau permitirán contrastar estos resultados 
+                    esperados y determinar si existe realmente una relación entre el volumen de tráfico 
+                    aeroportuario y la aparición de retrasos en los vuelos. Los resultados obtenidos 
+                    mediante las visualizaciones desarrolladas en Tableau permitirán comprobar si 
+                    esta relación existe realmente y determinar si el volumen de tráfico constituye 
+                    un factor relevante para explicar parte de los retrasos observados en las operaciones aéreas de 
+                    alta movilidad de pasajeros. Por el contrario, aquellos aeropuertos con una función más orientada 
+                    a viajes de negocios, conexiones nacionales podrían mantener un 
+                    flujo de operaciones más constante a lo largo del año.
+                </p>
+                <p>
+                    Asimismo, se espera comprobar que el tráfico aéreo no se distribuye de manera uniforme 
+                    entre todos los aeropuertos. Es probable que una parte importante de los vuelos se concentre 
+                    en un número reducido de aeropuertos con gran capacidad operativa, mientras que otros registren 
+                    un volumen considerablemente menor de operaciones.
+                </p>
+                <p>
+                    Los gráficos desarrollados en Tableau permitirán visualizar estas diferencias y verificar 
+                    si realmente existe una relación entre el aeropuerto analizado y la época del año, confirmando 
+                    o rechazando la hipótesis inicial de estacionalidad del tráfico aéreo.
+                </p>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_4">4. Creación de visualizaciones</h3>
+                </div>
+                <h4 id="fa-s4_4_1">4.1 Desarrollo de la actividad</h4>
+                <p>
+                    Para analizar la hipótesis planteada se desarrollaron tres visualizaciones complementarias en Tableau. 
+                    Cada una de ellas se diseñó para estudiar una dimensión específica del problema de 
+                    investigación: la actividad aeroportuaria, los retrasos en las llegadas y los retrasos 
+                    en las salidas.
+                </p>
+                <p>
+                    La combinación de estos tres gráficos permite analizar si existe una relación entre el volumen 
+                    de tráfico gestionado por los aeropuertos y los retrasos registrados en las distintas fases de 
+                    las operaciones aéreas. De este modo es posible comparar el nivel de actividad de los principales 
+                    aeropuertos del conjunto de datos y evaluar si dicha actividad puede influir en la puntualidad de 
+                    los vuelos.
+                </p>
+                <h4 id="fa-s4_4_2">4.2 Gráfico 1. Actividad aeroportuaria por aeropuerto en 2024</h4>
+                <p>
+                    La primera visualización consiste en un gráfico de barras horizontales que representa la actividad 
+                    aeroportuaria de los quince aeropuertos con mayor volumen de operaciones dentro del conjunto de datos 
+                    analizado.
+                </p>
+                <p>
+                    La actividad aeroportuaria se ha calculado considerando conjuntamente las operaciones de llegada 
+                    y salida registradas en cada aeropuerto. Gracias a la transformación realizada sobre los datos 
+                    originales, esta métrica refleja de forma más precisa el tráfico real gestionado por cada instalación 
+                    aeroportuaria.
+                </p>
+                <p>
+                    El gráfico permite identificar rápidamente los aeropuertos con mayor carga operativa. 
+                    Los resultados muestran que ATL - Atlanta, GA, DFW - Dallas/Fort Worth, TX y DEN - Denver, 
+                    CO son los aeropuertos con mayor volumen de actividad dentro de la muestra analizada, concentrando 
+                    un número considerablemente superior de operaciones respecto al resto de aeropuertos estudiados.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS02.png"
+                        alt="S4-FA-CS02">
+                        <figcaption>
+                            <strong>CS02:</strong> Grafico 1 - Actividad aeroportuaria por aeropuerto en 2024.
+                        </figcaption>
+                </figure>
+                <h4 id="fa-s4_4_3">4.3 Gráfico 2. Retraso medio en las llegadas por aeropuerto</h4>
+                <p>
+                    La segunda visualización muestra el retraso medio registrado en las llegadas 
+                    de los quince aeropuertos con mayor actividad aeroportuaria.
+                </p>
+                <p>
+                    Para facilitar la interpretación se incorporó una línea de referencia correspondiente 
+                    al retraso medio global de los aeropuertos analizados, situada en 7,51 minutos. 
+                    Esta referencia permite identificar fácilmente qué aeropuertos presentan niveles de 
+                    retraso superiores o inferiores a la media del grupo estudiado.
+                </p>
+                <p>
+                    Los resultados indican que aeropuertos como 
+                    DFW - Dallas/Fort Worth, TX, CLT - Charlotte, NC y PHX - Phoenix, AZ 
+                    se sitúan claramente por encima de la media, mientras que otros aeropuertos 
+                    con una actividad igualmente elevada, como SEA - Seattle, WA, LAX - Los Angeles, CA o 
+                    JFK - New York, NY, presentan retrasos significativamente inferiores.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS03.png"
+                        alt="S4-FA-CS03">
+                        <figcaption>
+                            <strong>CS03:</strong> Grafico 2 - Retraso medio en las llegadas por aeropuerto en 2024.
+                        </figcaption>
+                </figure>
+                <h4 id="fa-s4_4_4">4.4 Gráfico 3. Retraso medio en las salidas por aeropuerto</h4>
+                <p>
+                    La tercera visualización analiza el retraso medio en las salidas de los mismos 
+                    aeropuertos considerados en el análisis anterior.
+                </p>
+                <p>
+                    Al igual que en el gráfico de llegadas, se incorporó una línea de referencia que 
+                    representa el retraso medio global de salida, situado en 13,57 minutos. 
+                    Esta referencia permite comparar fácilmente el comportamiento de cada aeropuerto 
+                    respecto a la media general.
+                </p>
+                <p>
+                    Los resultados muestran que aeropuertos como DFW - Dallas/Fort Worth, TX, CLT - Charlotte, NC y 
+                    EWR - Newark, NJ presentan retrasos de salida superiores a la media, mientras que SEA - Seattle, WA y 
+                    LAX - Los Angeles, CA presentan valores considerablemente inferiores. 
+                    La comparación entre los gráficos de llegadas y salidas permite observar que, 
+                    en muchos casos, los retrasos registrados en la salida son superiores a los observados en 
+                    la llegada, lo que sugiere que parte de dichos retrasos pueden recuperarse durante el vuelo.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS04.png"
+                        alt="S4-FA-CS04">
+                        <figcaption>
+                            <strong>CS04:</strong> Grafico 3 - Retraso medio en las salidas por aeropuerto en 2024.
+                        </figcaption>
+                </figure>
+                <h4 id="fa-s4_4_5">4.5 Justificación de las visualizaciones seleccionadas</h4>
+                <p>
+                    Las visualizaciones seleccionadas permiten analizar de forma directa las variables 
+                    que intervienen en la hipótesis planteada.
+                </p>
+                <p>
+                    El primer gráfico proporciona información sobre el volumen de actividad aeroportuaria 
+                    y permite identificar los aeropuertos con mayor tráfico. Los gráficos segundo y tercero 
+                    complementan este análisis mostrando los retrasos medios en las llegadas y salidas respectivamente.
+                </p>
+                <p>
+                    La utilización conjunta de estas visualizaciones permite comparar el nivel de 
+                    actividad de cada aeropuerto con los retrasos observados en sus operaciones, 
+                    proporcionando una base sólida para evaluar si existe una relación entre ambas variables. 
+                    Además, la incorporación de líneas de referencia facilita la identificación de aquellos 
+                    aeropuertos cuyo comportamiento se sitúa por encima o por debajo de la media del conjunto analizado.
+                </p>
+                <h4 id="fa-s4_4_6">Conclusión</h4>
+                <p>
+                    Las visualizaciones desarrolladas permiten realizar una primera evaluación de la hipótesis 
+                    planteada. Los resultados muestran que varios de los aeropuertos con mayor actividad 
+                    aeroportuaria presentan también retrasos superiores a la media, lo que sugiere 
+                    la existencia de una relación entre el volumen de tráfico y la puntualidad de las operaciones.
+                </p>
+                <p>
+                    Sin embargo, el análisis también pone de manifiesto que esta relación no se cumple de manera 
+                    uniforme en todos los casos. Algunos aeropuertos con niveles de actividad muy elevados mantienen 
+                    retrasos relativamente bajos, lo que indica que existen otros factores operativos, 
+                    organizativos o externos que también influyen en la puntualidad de los vuelos.
+                </p>
+                <p>
+                    Por tanto, los resultados obtenidos proporcionan indicios favorables a la hipótesis inicial, 
+                    aunque será necesario profundizar en el análisis de los datos para determinar con mayor precisión 
+                    el grado de influencia que ejerce la actividad aeroportuaria sobre los retrasos registrados en los 
+                    vuelos.
+                </p>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_5">5. Aplicación de filtros y criterios de color</h3>
+                </div>
+                <h4 id="fa-s4_5_1">5.1 Desarrollo de la actividad</h4>
+                <p>
+                    Una vez construidas las visualizaciones principales, se aplicaron diferentes filtros y 
+                    criterios visuales con el objetivo de mejorar la interpretación de los datos y centrar el 
+                    análisis en los aeropuertos más representativos del conjunto de datos.
+                </p>
+                <p>
+                    Los filtros permitieron reducir la cantidad de información mostrada en los gráficos, 
+                    facilitando la comparación entre los aeropuertos con mayor actividad. Por otro lado, la 
+                    utilización de escalas de color y líneas de referencia permitió identificar visualmente 
+                    las diferencias existentes entre los distintos aeropuertos y comparar sus resultados con 
+                    los valores medios del conjunto analizado.
+                </p>
+                <h4 id="fa-s4_5_2">5.2 Filtros aplicados</h4>
+                <p>
+                    En los tres gráficos se aplicó un filtro sobre el campo airport_name con el objetivo 
+                    de mostrar únicamente los quince aeropuertos con mayor actividad aeroportuaria.
+                </p>
+                <p>
+                    La selección se realizó utilizando un filtro de tipo Top, basado en el recuento 
+                    total de operaciones registradas para cada aeropuerto. Gracias a este criterio 
+                    fue posible centrar el análisis en los aeropuertos que gestionan un mayor volumen 
+                    de tráfico y que resultan más relevantes para contrastar la hipótesis planteada.
+                </p>
+                <p>
+                    La aplicación de este filtro evitó que la visualización incluyera 
+                    un número excesivo de aeropuertos con poca actividad, lo que habría 
+                    dificultado la interpretación de los resultados obtenidos.
+                </p>
+                <h4 id="fa-s4_5_3">5.3 Criterio de color utilizado</h4>
+                <p>
+                    Se utilizaron escalas de color secuenciales para representar visualmente la 
+                    intensidad de los valores analizados en cada gráfico.
+                </p>
+                <p>
+                    En el gráfico de actividad aeroportuaria se emplearon tonalidades azules, 
+                    donde los colores más oscuros representan un mayor número de operaciones y 
+                    los colores más claros indican una actividad inferior.
+                </p>
+                <p>
+                    En los gráficos de retrasos se utilizó una escala de color progresiva desde 
+                    tonos verdes hasta tonos rojizos. Los colores verdes representan aeropuertos 
+                    con menores niveles de retraso, mientras que los colores más cercanos al rojo 
+                    identifican aquellos aeropuertos que presentan retrasos medios más elevados.
+                </p>
+                <p>
+                    Este criterio de color permite identificar rápidamente los valores extremos 
+                    sin necesidad de analizar individualmente cada etiqueta numérica.
+                </p>
+                <h4 id="fa-s4_5_4">5.4 Configuración de los gráficos</h4>
+                <p>
+                    El gráfico de actividad aeroportuaria se configuró utilizando el recuento total 
+                    de operaciones registradas para cada aeropuerto como medida principal, ordenando 
+                    los resultados de forma descendente para facilitar la identificación de los aeropuertos 
+                    con mayor tráfico.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS05.png"
+                        alt="S4-FA-CS05">
+                        <figcaption>
+                            <strong>CS05:</strong> Filtros aplicados a Grafico 1 - Actividad aeroportuaria por aeropuerto en 2024.
+                        </figcaption>
+                </figure>
+                <p>
+                    Los gráficos de retraso medio en llegadas y retraso medio en salidas se configuraron 
+                    utilizando el promedio de los campos arr_delay y dep_delay respectivamente. 
+                    Ambos gráficos incorporan líneas de referencia que muestran la media global del 
+                    conjunto analizado, permitiendo evaluar fácilmente si cada aeropuerto se sitúa por 
+                    encima o por debajo del comportamiento medio observado.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS06.png"
+                        alt="S4-FA-CS06">
+                        <figcaption>
+                            <strong>CS06:</strong> Filtros aplicados a Grafico 2 - Retraso medio en llegadas por aeropuerto en 2024.
+                        </figcaption>
+                </figure>
+               <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS07.png"
+                        alt="S4-FA-CS07">
+                        <figcaption>
+                            <strong>CS07:</strong> Filtros aplicados a Grafico 3 - Retraso medio en salidas por aeropuerto en 2024.
+                        </figcaption>
+                </figure>
+                <p>
+                    Todos los gráficos se diseñaron utilizando barras horizontales debido a que este tipo 
+                    de representación facilita la comparación entre categorías y permite visualizar correctamente 
+                    nombres de aeropuertos relativamente largos.
+                </p>
+                <h4 id="fa-s4_5_5">5.5 Justificación de los filtros y colores</h4>
+                <p>
+                    Los filtros y elementos visuales seleccionados están directamente relacionados con la hipótesis 
+                    del trabajo. Al limitar el análisis a los aeropuertos con mayor actividad se consigue estudiar 
+                    aquellos casos en los que el volumen de tráfico podría tener un impacto más significativo sobre 
+                    la puntualidad de los vuelos.
+                </p>
+                <p>
+                    Asimismo, la utilización de escalas de color facilita la detección de patrones y diferencias 
+                    entre aeropuertos, mientras que las líneas de referencia permiten contextualizar cada resultado 
+                    respecto al comportamiento medio del conjunto analizado.
+                </p>
+                <p>
+                    Gracias a estas decisiones de configuración, las visualizaciones resultan más claras, 
+                    interpretables y adecuadas para evaluar la posible relación entre la actividad aeroportuaria 
+                    y los retrasos registrados en los vuelos.
+                </p>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_6">6. Interpretación de los gráficos y conclusiones</h3>
+                </div>
+                <h4 id="fa-s4_6_1">6.1 Desarrollo de la actividad</h4>
+                <p>
+                    Una vez construidas las visualizaciones y aplicados los filtros correspondientes, 
+                    se procedió al análisis e interpretación de los resultados obtenidos. 
+                    El objetivo de esta fase consiste en evaluar si existe una relación entre la 
+                    actividad aeroportuaria y los retrasos registrados en los vuelos, validando o rechazando 
+                    la hipótesis planteada al inicio del estudio.
+                </p>
+                <p>
+                    Para ello se analizaron conjuntamente los tres gráficos desarrollados en Tableau. 
+                    En primer lugar, se estudió la distribución de la actividad aeroportuaria entre los 
+                    principales aeropuertos del conjunto de datos y, posteriormente, se compararon los retrasos 
+                    medios registrados tanto en las llegadas como en las salidas de dichos aeropuertos.
+                </p>
+                <h4 id="fa-s4_6_2">6.2 Análisis de los gráficos</h4>
+                <p>
+                    El análisis de la actividad aeroportuaria muestra una clara concentración del tráfico 
+                    en un número reducido de aeropuertos. Los resultados indican que ATL - Atlanta, GA es 
+                    el aeropuerto con mayor actividad registrada, alcanzando 982 operaciones. 
+                    A continuación se sitúan DFW - Dallas/Fort Worth, TX con 893 operaciones, DEN - Denver, CO 
+                    con 807 operaciones y ORD - Chicago, IL con 761 operaciones.
+                </p>
+                <p>
+                    La siguiente tabla resume la actividad aeroportuaria y los retrasos medios registrados 
+                    en los principales aeropuertos del estudio.
+                </p>
+                <table class="services-table">
+                    <caption style="caption-side: bottom; margin-top: 10px; margin-bottom: 25px;">Tabla 1. Actividad aeroportuaria y retrasos medios.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Aeropuerto</th>
+                            <th scope="col">Actividad (operaciones)</th>
+                            <th scope="col">Retraso llegada (min) (prom=7.51)</th>
+                            <th scope="col">Retraso salida (min) (prom=13.57)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">ATL - Atlanta, GA</th>
+                            <td>982</td>
+                            <td>7,56</td>
+                            <td>12,72</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DFW - Dallas/Fort Worth, TX</th>
+                            <td>893</td>
+                            <td>13,57</td>
+                            <td>18,66</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DEN - Denver, CO</th>
+                            <td>807</td>
+                            <td>8,62</td>
+                            <td>14,41</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">ORD - Chicago, IL</th>
+                            <td>761</td>
+                            <td>9,40</td>
+                            <td>14,71</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CLT - Charlotte, NC</th>
+                            <td>604</td>
+                            <td>12,42</td>
+                            <td>17,01</td>
+                        </tr>
+                        
+                    </tbody>
+                    
+                </table>
+                <p>
+                    Los datos muestran que varios de los aeropuertos más activos presentan también niveles 
+                    elevados de retraso. Destacan especialmente DFW - Dallas/Fort Worth, TX y CLT - Charlotte, NC, 
+                    que combinan una elevada actividad aeroportuaria con los mayores retrasos medios tanto en llegadas 
+                    como en salidas.
+                </p>
+                <p>
+                    En el análisis de los retrasos de llegada se observa que la media general del conjunto analizado 
+                    es de 7,51 minutos. DFW - Dallas/Fort Worth, TX registra el mayor retraso medio de 
+                    llegada con 13,57 minutos, seguido de CLT - Charlotte, NC con 12,42 minutos. 
+                    También presentan valores elevados PHX - Phoenix, AZ (9,54 minutos), ORD - Chicago, IL (9,40 minutos) 
+                    y SFO - San Francisco, CA (9,26 minutos).
+                </p>
+                <p>
+                    Por el contrario, aeropuertos como SEA - Seattle, WA, LAX - Los Angeles, CA y BOS - Boston, MA 
+                    presentan retrasos medios significativamente inferiores a la media general, 
+                    situándose aproximadamente entre 3 y 5 minutos.
+                </p>
+                <p>
+                    La siguiente tabla recoge los valores medios globales obtenidos en los gráficos de retrasos.
+                </p>
+                <table class="services-table">
+                    <caption style="caption-side: bottom; margin-top: 10px; margin-bottom: 25px;">Tabla 2. Valores medios del conjunto analizado.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Indicador</th>
+                            <th scope="col">Valor medio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Retraso medio llegada</th>
+                            <td>7,51 min</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Retraso medio salida</th>
+                            <td>13,57 min</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    Tomando estas medias como referencia, es posible clasificar los aeropuertos según se 
+                    encuentren por encima o por debajo del comportamiento medio del grupo.
+                </p>
+                <table class="services-table">
+                    <caption style="caption-side: bottom; margin-top: 10px; margin-bottom: 25px;"><strong>Tabla 3.</strong> Comparación de los 15 aeropuertos con mayor actividad respecto a las medias globales de retraso.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Aeropuerto</th>
+                            <th scope="col">Actividad</th>
+                            <th scope="col">Llegada &gt; 7,51 min</th>
+                            <th scope="col">Salida &gt; 13,57 min</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">ATL - Atlanta, GA</th>
+                            <td>982</td>
+                            <td>Sí</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DFW - Dallas/Fort Worth, TX</th>
+                            <td>893</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">DEN - Denver, CO</th>
+                            <td>807</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">ORD - Chicago, IL</th>
+                            <td>761</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CLT - Charlotte, NC</th>
+                            <td>604</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">PHX - Phoenix, AZ</th>
+                            <td>565</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">LAX - Los Angeles, CA</th>
+                            <td>555</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">LAS - Las Vegas, NV</th>
+                            <td>515</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">MCO - Orlando, FL</th>
+                            <td>443</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SEA - Seattle, WA</th>
+                            <td>433</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">EWR - Newark, NJ</th>
+                            <td>381</td>
+                            <td>No</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">JFK - New York, NY</th>
+                            <td>391</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">BOS - Boston, MA</th>
+                            <td>380</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SFO - San Francisco, CA</th>
+                            <td>388</td>
+                            <td>Sí</td>
+                            <td>Sí</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">LGA - New York, NY</th>
+                            <td>452</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    La comparación de los quince aeropuertos con mayor actividad aeroportuaria permite 
+                    identificar patrones interesantes. Se observa que varios de los principales hubs del país, 
+                    como DFW - Dallas/Fort Worth, TX, DEN - Denver, CO, ORD - Chicago, IL y CLT - Charlotte, NC, 
+                    presentan retrasos superiores a la media tanto en las llegadas como en las salidas. 
+                    Este comportamiento refuerza la idea de que una elevada actividad aeroportuaria puede 
+                    incrementar la complejidad operativa y favorecer la aparición de retrasos.
+                </p>
+                <p>
+                    No obstante, la relación no es uniforme para todos los aeropuertos analizados. 
+                    ATL - Atlanta, GA, pese a ser el aeropuerto con mayor volumen de actividad de la 
+                    muestra, mantiene un retraso medio en las salidas inferior a la media global. 
+                    Del mismo modo, aeropuertos como LAX - Los Angeles, CA, SEA - Seattle, 
+                    WA o BOS - Boston, MA presentan retrasos relativamente bajos a pesar de gestionar 
+                    un volumen considerable de operaciones.
+                </p>
+                <p>
+                    Un caso especialmente interesante es EWR - Newark, NJ, que presenta retrasos en 
+                    salida superiores a la media mientras mantiene retrasos de llegada por debajo de 
+                    la media. Esto podría indicar diferencias entre los procesos operativos de salida 
+                    y llegada o una capacidad parcial de recuperación de los retrasos durante el vuelo.
+                </p>
+                <p>
+                    Los resultados obtenidos sugieren que existe una relación entre la actividad aeroportuaria y 
+                    los retrasos registrados. No obstante, dicha relación no se cumple de manera uniforme para 
+                    todos los aeropuertos analizados. La existencia de aeropuertos con una actividad muy elevada 
+                    y retrasos relativamente contenidos indica que intervienen otros factores adicionales 
+                    relacionados con la gestión operativa, la capacidad aeroportuaria o las condiciones externas 
+                    que afectan a cada instalación.
+                </p>
+                
+                <h4 id="fa-s4_6_3">6.3 Comparación con un aeropuerto concreto</h4>
+
+                <p>
+                    Para profundizar en el análisis se ha seleccionado ATL - Atlanta, GA, 
+                    al tratarse del aeropuerto con mayor actividad aeroportuaria dentro del conjunto de datos analizado.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS08.png"
+                        alt="S4-FA-CS08">
+                        <figcaption>
+                            <strong>CS08:</strong> Actividad aeroportuaria del aeropuerto ATL - Atlanta en 2024.
+                        </figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS09.png"
+                        alt="S4-FA-CS09">
+                        <figcaption>
+                            <strong>CS09:</strong> Retraso medio en llegadas del aeropuerto ATL - Atlanta en 2024.
+                        </figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS10.png"
+                        alt="S4-FA-CS10">
+                        <figcaption>
+                            <strong>CS10:</strong> Retraso medio en salidas del aeropuerto ATL - Atlanta en 2024.
+                        </figcaption>
+                </figure>
+                <p>
+                    La siguiente tabla compara ATL con DFW - Dallas/Fort Worth, TX, 
+                    segundo aeropuerto con mayor actividad y uno de los que registra mayores retrasos.
+                </p>
+                <table class="services-table">
+                    <caption style="caption-side: bottom; margin-top: 10px; margin-bottom: 25px;">Tabla 4. Comparación entre ATL y DFW.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Indicador</th>
+                            <th scope="col">ATL - Atlanta</th>
+                            <th scope="col">DFW - Dallas/Fort Worth</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Actividad aeroportuaria</th>
+                            <td>982</td>
+                            <td>893</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Retraso medio llegada</th>
+                            <td>7,56 min</td>
+                            <td>13,57 min</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Retraso medio salida</th>
+                            <td>12,72 min</td>
+                            <td>18,66 min</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    ATL registra el mayor volumen de actividad del estudio con 982 operaciones aeroportuarias. 
+                    Sin embargo, sus retrasos medios se sitúan cerca de la media del conjunto analizado y 
+                    son considerablemente inferiores a los observados en DFW.
+                </p>
+                <p>
+                    Mientras DFW presenta retrasos muy superiores tanto en llegadas como en salidas, 
+                    ATL consigue gestionar un volumen de operaciones incluso mayor manteniendo mejores 
+                    niveles de puntualidad. Este resultado sugiere que la eficiencia operativa y la 
+                    capacidad de gestión desempeñan un papel relevante en el comportamiento de los aeropuertos.
+                </p>
+                <p>
+                    Este ejemplo demuestra que una elevada actividad aeroportuaria puede aumentar la probabilidad 
+                    de retrasos, pero no implica necesariamente un deterioro proporcional de la puntualidad.
+                </p>
+                <h4 id="fa-s4_6_4">6.4 Conclusiones finales</h4>
+                <p>
+                    Los resultados obtenidos permiten concluir que existe una relación parcial 
+                    entre la actividad aeroportuaria y los retrasos registrados en los vuelos. 
+                    Los gráficos muestran que varios de los aeropuertos con mayor volumen de tráfico 
+                    presentan retrasos superiores a la media, especialmente en las operaciones de salida.
+                </p>
+                <p>
+                    Sin embargo, el análisis también demuestra que el volumen de tráfico no constituye 
+                    el único factor que explica la puntualidad de un aeropuerto. La existencia de aeropuertos 
+                    altamente activos, como ATL - Atlanta, GA, con niveles de retraso relativamente contenidos, 
+                    o aeropuertos como SEA - Seattle, WA y LAX - Los Angeles, CA, con retrasos claramente 
+                    inferiores a la media, indica que intervienen otros factores relacionados 
+                </p>
+                <p>
+                    con la gestión operativa, la capacidad de las infraestructuras, 
+                    la planificación de vuelos o las condiciones externas.
+                </p>
+                <p>
+                    Por tanto, la hipótesis planteada puede considerarse parcialmente confirmada. 
+                    Existe una tendencia que relaciona una mayor actividad aeroportuaria con mayores retrasos, 
+                    pero dicha relación no es suficientemente fuerte como para explicar por sí sola el 
+                    comportamiento de todos los aeropuertos analizados. La actividad aeroportuaria constituye 
+                    un factor relevante, aunque debe analizarse conjuntamente con otros elementos que también 
+                    influyen en la puntualidad de los vuelos.
+                </p>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_7">7. Creación del Dashboard interactivo</h3>
+                </div>
+                <h4 id="fa-s4_7_1">7.1 Desarrollo </h4>
+                <p>
+                    Una vez finalizadas las visualizaciones individuales, 
+                    se procedió a la creación de un Dashboard interactivo en Tableau con el 
+                    objetivo de integrar toda la información relevante en una única vista de análisis.
+                </p>
+                <p>
+                    El Dashboard fue diseñado para permitir el estudio conjunto de las tres variables 
+                    principales utilizadas en la validación de la hipótesis: la actividad aeroportuaria, 
+                    los retrasos medios en las llegadas y los retrasos medios en las salidas. La integración 
+                    de estas visualizaciones facilita la comparación entre indicadores y permite identificar 
+                    posibles relaciones entre el volumen de tráfico y la puntualidad de los vuelos.
+                </p>
+                <p>
+                    Además, se incorporó un filtro interactivo que permite seleccionar aeropuertos concretos 
+                    y actualizar automáticamente todas las visualizaciones mostradas en el Dashboard
+                </p>
+                <h4 id="fa-s4_7_2">7.2 Creación y diseño del Dashboard</h4>
+                <p>
+                    Para la construcción del Dashboard se utilizaron las tres visualizaciones desarrolladas 
+                    previamente durante el análisis.
+                </p>
+                <p>
+                    La primera visualización representa la actividad aeroportuaria de los aeropuertos con mayor 
+                    volumen de operaciones durante el año 2024. Las otras dos visualizaciones muestran los retrasos 
+                    medios en las llegadas y en las salidas para dichos aeropuertos.
+                </p>
+                <p>
+                    El Dashboard fue diseñado con una estructura sencilla y centrada en la comparación visual 
+                    de resultados. Se incorporó un título descriptivo que resume el objetivo del estudio y 
+                    permite identificar rápidamente la finalidad de la visualización: analizar la relación 
+                    entre la actividad aeroportuaria y los retrasos en los vuelos en Estados Unidos durante el año 2024.
+                </p>
+                <h4 id="fa-s4_7_3">7.3 Distribución de los elementos</h4>
+                <p>
+                    La distribución de los elementos se organizó siguiendo un criterio jerárquico.
+                </p>
+                <p>
+                    En la parte superior del Dashboard se situó el filtro principal de selección de aeropuertos, 
+                    permitiendo al usuario controlar toda la información mostrada mediante una única herramienta 
+                    interactiva.
+                </p>
+                <p>
+                    Debajo del filtro se colocó la visualización de actividad aeroportuaria, ya que esta representa 
+                    la variable principal de la investigación y sirve de referencia para interpretar el resto de 
+                    resultados.
+                </p>
+                <p>
+                    En la parte inferior se distribuyeron de forma paralela los gráficos de retraso medio en las llegadas 
+                    y retraso medio en las salidas. Esta disposición facilita la comparación simultánea de ambas 
+                    métricas y permite identificar diferencias entre el comportamiento de los vuelos en origen y 
+                    en destino.
+                </p>
+                <p>
+                    La organización adoptada favorece una lectura natural de arriba hacia abajo, comenzando por la 
+                    actividad aeroportuaria y finalizando con el análisis de los retrasos asociados.
+                </p>
+                <h4 id="fa-s4_7_4">7.4 Configuración del filtro compartido</h4>
+                <p>
+                    Para dotar de interactividad al Dashboard se configuró un filtro compartido utilizando 
+                    el campo airport_name. Este filtro fue implementado mediante una lista desplegable 
+                    situada en la parte superior del Dashboard y vinculada a todas las hojas de trabajo 
+                    incluidas en la visualización.
+                </p>
+                <p>
+                    La configuración se realizó utilizando la opción de aplicación a todas las hojas que emplean 
+                    la misma fuente de datos. Gracias a ello, cualquier selección realizada por el usuario actualiza 
+                    automáticamente el gráfico de actividad aeroportuaria y los dos gráficos de retrasos.
+                </p>
+                <p>
+                    Esta funcionalidad permite analizar individualmente el comportamiento de cada aeropuerto y 
+                    facilita la comparación directa entre los diferentes aeropuertos incluidos en el estudio.
+                </p>
+                <h4 id="fa-s4_7_5">7.5 Resultado final del Dashboard</h4>
+                <p>
+                    El Dashboard final presenta una visión integrada de la actividad aeroportuaria y de los retrasos 
+                    registrados en los principales aeropuertos de Estados Unidos durante el año 2024.
+                </p>
+                <p>
+                    La combinación de gráficos permite identificar rápidamente los aeropuertos con mayor 
+                    volumen de actividad, detectar aquellos que presentan mayores retrasos y comparar 
+                    simultáneamente los retrasos de llegada y salida. Asimismo, la utilización de líneas 
+                    de referencia en los gráficos de retraso facilita la comparación de cada aeropuerto 
+                    respecto a la media del conjunto analizado.
+                </p>
+                <p>
+                    La incorporación del filtro interactivo incrementa significativamente las 
+                    posibilidades de exploración de los datos y convierte el Dashboard en una herramienta 
+                    útil para analizar diferentes escenarios de forma dinámica.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS11.png"
+                        alt="S4-FA-CS11">
+                        <figcaption>
+                            <strong>CS11:</strong> Dashboard final con todos los gráficos y filtros interactivos aplicados.
+                        </figcaption>
+                </figure>
+                <h4 id="fa-s4_7_6">7.6 Comprobación del funcionamiento del filtro</h4>
+                <p>
+                    Para verificar el correcto funcionamiento del Dashboard se realizaron diferentes pruebas 
+                    utilizando el filtro interactivo.
+                </p>
+                <p>
+                    Al seleccionar un aeropuerto concreto mediante la lista desplegable, las tres visualizaciones 
+                    se actualizaron automáticamente mostrando únicamente la información correspondiente al 
+                    aeropuerto seleccionado. Este comportamiento se comprobó utilizando varios aeropuertos 
+                    incluidos en el análisis, verificando que la actividad aeroportuaria y los retrasos asociados 
+                    cambiaban de forma sincronizada en todos los gráficos.
+                </p>
+                <p>
+                    Las pruebas realizadas confirmaron que el filtro estaba correctamente configurado y que la 
+                    interacción entre los distintos elementos del Dashboard funcionaba de manera adecuada.
+                </p>
+                <figure>
+                    <img src="img_end/seccion4/fernando/S4-FA-CS12.png"
+                        alt="S4-FA-CS12">
+                        <figcaption>
+                            <strong>CS12:</strong> Dashboard final con el filtro interactivo aplicado.
+                        </figcaption>
+                </figure>
+                <h4 id="fa-s4_7_7">7.7 Conclusión</h4>
+                <p>
+                    La creación del Dashboard permitió integrar en una única interfaz todos los elementos 
+                    desarrollados durante el análisis. Gracias a esta integración fue posible visualizar 
+                    simultáneamente el volumen de actividad aeroportuaria y los retrasos medios registrados 
+                    en los vuelos, facilitando la validación de la hipótesis planteada.
+                </p>
+                <p>
+                    La utilización de filtros interactivos mejoró significativamente la capacidad de exploración 
+                    de los datos y permitió estudiar de forma individual el comportamiento de cada aeropuerto 
+                    analizado. Asimismo, la organización visual de la información favorece una interpretación 
+                    rápida de los resultados y facilita la identificación de patrones y tendencias.
+                </p>
+                <p>
+                    En conjunto, el Dashboard constituye una herramienta eficaz para resumir 
+                    los resultados del estudio y proporcionar una visión clara de la relación existente entre 
+                    la actividad aeroportuaria y los retrasos registrados en los vuelos.
+                </p>
+                <hr>
+                <div class="contenido_resaltado">
+                    <h3 id="fa-s4_8">8.Guardado y entrega del Dashboard</h3>
+                </div>
+                    <h4 id="fa-s4_8_1">8.1 Desarrollo </h4>
+                    <p>
+                        Una vez finalizado el desarrollo del ejercicio y de la hipótesis planteada, 
+                        se procedió a guardar el Dashboard en el formato correspondiente, 
+                        asegurando que todos los elementos interactivos y visualizaciones 
+                        se mantuvieran correctamente.
+                    </p>
+                    <h4 id="fa-s4_8_2">8.2. Guardado del proyecto de Tableau</h4>
+                    <p>
+                        Guardo el proyecto en el repositorio del grupo, asegurando que todos los archivos necesarios para la 
+                        correcta visualización y funcionamiento del Dashboard estén incluidos.
+                        Para conservar los datos utilizados en el análisis el proyecto de Tableau se guarda en formato .twbx
+                    </p>
+                    <h4 id="fa-s4_8_3">8.3 Publicación del fichero en GitHub</h4>
+                    <p>
+                        Para publicar el fichero en GitHub, subí el proyecto de Tableau al repositorio del grupo.
+                    </p>
+                    <p>
+                        Siguiendo la dinámica de mis compañeros, añado el enlace al repositorio donde 
+                        se encuentra publicado el proyecto de Tableau, asegurando así la accesibilidad y visibilidad del trabajo realizado.
+                    </p>
+                    <div class="dashboard-download">
+                    <p><strong>Autor:</strong> Fernando Arroyo Almodóvar</p>
+
+                    <p><strong>Proyecto:</strong> Reto Big Data - Grupo 5</p>
+                    <p>Hipótesis: Los aeropuertos con mayor volumen de tráfico presentan una mayor probabilidad de sufrir retrasos en los vuelos</p>
+                    <a href="img_end/seccion4/fernando/Reto_Big_Data_Grupo5%20Dashboard%20Fernando%20Arroyo.twbx"
+                        download>Descargar Dashboard de Tableau (.twbx)</a>
+                </div>          
+                              
+            </section>
+        </main>
+    </div>
+
+
+    <script src="js/sidebar.js"></script>
+</body>
+</html>
+    
