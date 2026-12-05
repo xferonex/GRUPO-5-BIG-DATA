@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>GRUPO 5: Visualizaciones y Dashboard - Javier</title>
+<link href="img/logo.png" rel="icon" type="image/png"/>
+<link href="css/estilos.css" rel="stylesheet"/>
+<style>
+#seccion-4-javier {max-width: 1150px;}
+#seccion-4-javier .javier-section {border-top: 1px solid #bec5cb; padding-top: 1rem; margin-top: 1.7rem;}
+#seccion-4-javier .javier-enunciado {background: #f9e1d6; border-left: 4px solid #de7b5a; padding: 11px 15px; margin: 12px 0; border-radius: 3px;}
+#seccion-4-javier .javier-enunciado strong {color:#a95135;}
+#seccion-4-javier .javier-enunciado p {margin: 6px 0 0;}
+#seccion-4-javier .javier-figure {text-align:left; margin: 18px 0 23px;}
+#seccion-4-javier .javier-figure img {display:block; width:100%; max-width:100%; height:auto; margin:0; box-sizing:border-box; background:#fff; padding:3px; border:2px solid #777f87; border-radius:3px; box-shadow:0 3px 10px rgba(21, 29, 38, .23);}
+#seccion-4-javier .javier-figure figcaption {margin:8px 0 0; font-size:.9rem; color:#4f5963;}
+#seccion-4-javier .javier-table-wrap {overflow-x:auto; margin: 10px 0 12px;}
+#seccion-4-javier .javier-table-wrap table {width: 100%; border-collapse: collapse;}
+#seccion-4-javier .javier-table-wrap th,
+#seccion-4-javier .javier-table-wrap td {padding: 8px 10px; border: 1px solid #7a7f85; vertical-align: top; font-size: .88em; line-height: 1.4;}
+#seccion-4-javier .javier-table-wrap th {background: #edf1f4; text-align:left;}
+#seccion-4-javier .javier-download {background:#f9e1d6; border: 1px solid #de7b5a; text-align:center; padding:20px; border-radius:7px;}
+#seccion-4-javier .javier-download a {display:inline-block; padding:11px 19px; background:#edb19a; color:#542d20; border:1px solid #d88b70; border-radius:5px; text-decoration:none; font-weight:bold;}
+#seccion-4-javier .javier-note {font-size:.9rem; color:#58616b;}
+#seccion-4-javier .javier-subtitle {margin: 16px 0 8px; font-size: 1.02rem;}
+#seccion-4-javier .javier-code {background:#f5f5f5; border: 1px solid #d8d8d8; padding: 12px 14px; font-family: Consolas, monospace; white-space: pre-wrap;}
+#seccion-4-javier ul {margin-top: .4rem;}
+
+#seccion-4-javier p code, #seccion-4-javier li code {font: inherit; background: none; padding: 0; border: 0;}
+#seccion-4-javier li u {text-underline-offset: 3px; text-decoration-thickness: 1px;}
+/* En los parrafos, los elementos resaltados solo van subrayados. */
+#seccion-4-javier p u {color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;}
+
+
+/* Ampliacion de capturas compatible con GitHub Pages (sin librerias). */
+#seccion-4-javier .javier-zoom-link {display:block; width:100%; text-decoration:none; cursor:zoom-in;}
+#seccion-4-javier .javier-zoom-link img {transition:box-shadow .16s ease;}
+#seccion-4-javier .javier-zoom-link:hover img {box-shadow:0 5px 16px rgba(21,29,38,.32);}
+#seccion-4-javier .javier-zoom-link:focus-visible img {outline:3px solid #ba6e54; outline-offset:3px;}
+.javier-lightbox {box-sizing:border-box; width:min(95vw,1540px); max-width:1540px; max-height:93vh; padding:48px 20px 20px; border:2px solid #777f87; border-radius:8px; background:#fff; color:#28313a; box-shadow:0 18px 52px rgba(0,0,0,.35); overflow:auto;}
+.javier-lightbox::backdrop {background:rgba(18,24,31,.82);}
+.javier-lightbox > img {display:block; width:auto; max-width:100%; height:auto; max-height:calc(93vh - 135px); object-fit:contain; margin:0 auto;}
+.javier-lightbox .javier-lightbox-close {position:absolute; top:8px; right:10px; width:36px; height:36px; padding:0; border:1px solid #c9c1bc; border-radius:5px; background:#f9e1d6; color:#5f3a2c; font-size:25px; line-height:1; cursor:pointer;}
+.javier-lightbox .javier-lightbox-footer {display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; margin-top:13px; font-size:.92rem; color:#4f5963;}
+.javier-lightbox .javier-lightbox-footer a {color:#924e3c; text-decoration:underline; text-underline-offset:2px;}
+@media (max-width:700px) {.javier-lightbox {padding:43px 10px 13px;} .javier-lightbox > img {max-height:calc(93vh - 150px);}}
+
+</style>
+</head>
+<body class="page-index">
+<header>
+<div>
+<a href="index.html">
+<img alt="grupo5" class="logo_index" src="img/logo.png"/>
+</a>
+</div>
+<div class="header-title">
+<h2>GRUPO 5: RETO BIG DATA</h2>
+</div>
+<div class="header-users">
+<div class="user_loged_box">
+<p>Javier Rueda Jiménez</p>
+<p>Fernando Arroyo Almodóvar</p>
+<p>Ricardo Corral Valderas</p>
+</div>
+</div>
+</header>
+<div class="main-container">
+<aside class="sidebar" id="sidebar">
+<button aria-controls="sidebar" aria-expanded="true" class="sidebar-toggle" id="sidebarToggle">
+<span aria-hidden="true" class="toggle-icon">
+<svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+<path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+</svg>
+</span>
+</button>
+<nav class="sidebar-nav"></nav>
+</aside>
+<main class="content">
+<section id="seccion-4-javier">
+<h2>Sección 4 - Visualizaciones y Dashboard</h2>
+<h3>Javier Rueda Jiménez</h3>
+<p>Análisis de las cancelaciones de vuelos en Estados Unidos durante 2024 mediante Tableau.</p>
+<section class="javier-section" id="punto1">
+<h3>1. Carga de datos en Tableau</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Carga la extracción de datos que encontrarás en Sallenet o los datos abiertos que te has descargado.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>He cargado en Tableau Desktop el archivo <u>flight_data_2024_sample.csv</u>, que contiene una muestra de vuelos de Estados Unidos en 2024. A partir de esta carga inicial he podido revisar los registros disponibles y comprobar que el conjunto de datos se importaba correctamente.</p>
+<p>En esta primera captura se observa la vista previa de los datos, suficiente para verificar que los campos del CSV están accesibles y listos para comenzar el análisis de las cancelaciones.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/01_carga_datos.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="01. Vista de los registros del conjunto de datos." loading="lazy" src="img_end/seccion4/javier/01_carga_datos.png"/>
+</a>
+<figcaption>01. Vista de los registros del conjunto de datos.</figcaption>
+</figure>
+</section>
+<section class="javier-section" id="punto2">
+<h3>2. Preparación y comprobación de los datos</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Carga la tabla de vuelos y, si te ayuda para tu hipótesis, alguna de las tablas complementarias (airlines.csv, airports.csv). Asegúrate de que la carga es correcta y de que las relaciones entre tablas están bien definidas.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>He comprobado que la tabla contiene <u>10.000 registros y 35 campos</u>. En este caso he trabajado únicamente con la tabla principal, ya que incorpora las variables necesarias para estudiar las cancelaciones por mes y por aerolínea.</p>
+<p>Por este motivo, no ha sido necesario establecer relaciones con tablas complementarias. La fuente principal ya permite desarrollar el análisis propuesto de forma directa y clara.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/02_fuente_datos.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="02. Fuente de datos cargada y verificada en Tableau." loading="lazy" src="img_end/seccion4/javier/02_fuente_datos.png"/>
+</a>
+<figcaption>02. Fuente de datos cargada y verificada en Tableau.</figcaption>
+</figure>
+</section>
+<section class="javier-section" id="punto3">
+<h3>3. Campos e hipótesis</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Describe los campos que has seleccionado y las relaciones entre tablas. Enuncia tu hipótesis de trabajo en una frase y explica en otra frase qué esperas encontrar en los datos.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>Para el análisis he seleccionado los siguientes campos, al ser los más útiles para medir la tasa de cancelación y compararla a lo largo del año y entre distintas compañías aéreas:</p>
+<div class="javier-table-wrap">
+<table class="services-table">
+<thead>
+<tr><th>Campo</th><th>Utilidad</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Cancelled</code></td><td>Indica cancelación (1) o vuelo no cancelado (0), por lo que permite calcular la tasa de cancelación.</td></tr>
+<tr><td><code>Month</code></td><td>Permite agrupar los resultados por meses y estudiar la evolución temporal.</td></tr>
+<tr><td><code>Op Unique Carrier</code></td><td>Identifica la aerolínea y hace posible comparar unas compañías con otras.</td></tr>
+<tr><td><code>Fl Date</code></td><td>Recoge la fecha del vuelo y sirve como referencia temporal del registro.</td></tr>
+</tbody>
+</table>
+</div>
+<h4 class="javier-subtitle">Relaciones entre tablas</h4>
+<p>No se han definido relaciones entre tablas porque el análisis se apoya exclusivamente en <u>flight_data_2024_sample.csv</u>. Esta tabla ya contiene la información necesaria para construir las visualizaciones sin tener que unir otras fuentes auxiliares.</p>
+<h4 class="javier-subtitle">Hipótesis de trabajo</h4>
+<p>La tasa de cancelación no es homogénea durante el año, sino que cambia según el mes y también según la compañía aérea.</p>
+<h4 class="javier-subtitle">Resultado esperado</h4>
+<p>Espero encontrar meses con un porcentaje de cancelaciones superior al resto y detectar, además, aerolíneas con un comportamiento más desfavorable que otras.</p>
+</section>
+<section class="javier-section" id="punto4">
+<h3>4. Creación de dos visualizaciones</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Realiza 2 gráficos (sheets) de tipos distintos entre sí. Al menos uno debe ser una serie temporal. El otro es libre.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>He creado dos hojas distintas. En ambas utilizo el campo «Cancelled» agregado como promedio, interpretado como porcentaje de vuelos cancelados sobre el total analizado.</p>
+<h4 class="javier-subtitle">Justificación de la selección de visualizaciones</h4>
+<p>He elegido un <u>gráfico de líneas</u> porque es el formato más adecuado para observar la evolución temporal de las cancelaciones a lo largo de los doce meses del año. Permite localizar con claridad los picos y los descensos de la serie.</p>
+<p>Como segunda visualización he seleccionado un <u>gráfico de barras</u>, ya que facilita la comparación directa entre aerolíneas en un mismo periodo. De este modo, el análisis combina una perspectiva temporal y otra comparativa.</p>
+<h4>Gráfico 1. Evolución mensual</h4>
+<p>Este gráfico representa la evolución mensual de la tasa de cancelación de los vuelos en 2024. Su utilidad principal es identificar qué meses concentran los valores más altos y cuáles presentan un comportamiento más favorable.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/03_cancelaciones_mensuales.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="03. Evolución mensual de las cancelaciones en 2024." loading="lazy" src="img_end/seccion4/javier/03_cancelaciones_mensuales.png"/>
+</a>
+<figcaption>03. Evolución mensual de las cancelaciones en 2024.</figcaption>
+</figure>
+<h4>Gráfico 2. Cancelaciones por aerolínea</h4>
+<p>Este gráfico de barras compara la tasa de cancelación entre compañías aéreas. Gracias a él se puede ver de forma rápida qué aerolíneas presentan una mayor proporción de vuelos cancelados en el periodo seleccionado.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/04_cancelaciones_aerolinea.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="04. Comparación de la tasa de cancelación por aerolínea." loading="lazy" src="img_end/seccion4/javier/04_cancelaciones_aerolinea.png"/>
+</a>
+<figcaption>04. Comparación de la tasa de cancelación por aerolínea.</figcaption>
+</figure>
+</section>
+<section class="javier-section" id="punto5">
+<h3>5. Filtros y criterios de color</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Para cada uno aplica al menos un filtro relacionado con tu hipótesis y añade colores con un criterio explicado (no decorativos).</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>En el dashboard he aplicado dos filtros principales. El filtro «Op Unique Carrier» permite seleccionar una o varias aerolíneas y comprobar si el comportamiento de las cancelaciones cambia según la compañía. El filtro «Month» permite centrar el análisis en un tramo concreto del año.</p>
+<p>Además, he utilizado el color con una finalidad informativa. En la serie temporal se mantiene un rojo asalmonado que destaca la evolución mensual y conserva la coherencia visual con el resto del dashboard. En el gráfico de barras se utiliza una escala de rojos para reflejar la intensidad de la tasa de cancelación.</p>
+<h4 class="javier-subtitle">Criterios de color utilizados</h4>
+<div class="javier-table-wrap">
+<table class="services-table">
+<thead>
+<tr><th>Elemento visual</th><th>Color aplicado</th><th>Criterio utilizado</th></tr>
+</thead>
+<tbody>
+<tr><td>Evolución mensual</td><td>Rojo asalmonado</td><td>Se utiliza un color único para resaltar la serie principal y mantener una lectura clara y uniforme.</td></tr>
+<tr><td>Barras por aerolínea</td><td>Escala de rojos</td><td>Cuanto más oscuro es el tono, mayor es la tasa de cancelación; cuanto más claro, menor es el valor observado.</td></tr>
+<tr><td>Dashboard general</td><td>Paleta cálida coherente</td><td>Se ha buscado consistencia visual entre gráficos, leyenda y elementos del panel sin usar colores meramente decorativos.</td></tr>
+</tbody>
+</table>
+</div>
+<h4 class="javier-subtitle">Comprobación del filtro compartido</h4>
+<p>Como prueba de funcionamiento he seleccionado únicamente <u>American Airlines (AA)</u>. Al aplicar este filtro, ambos gráficos se actualizan simultáneamente: en la parte superior se muestra la evolución mensual de la aerolínea y en la parte inferior su tasa de cancelación para el periodo visible en la captura.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/06_filtro_aerolinea.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="Filtro compartido de AA aplicado a ambos gráficos, con meses del 3 al 12" loading="lazy" src="img_end/seccion4/javier/06_filtro_aerolinea.png"/>
+</a>
+<figcaption>06. Comprobación del filtro compartido seleccionando American Airlines (AA).</figcaption>
+</figure>
+</section>
+<section class="javier-section" id="punto6">
+<h3>6. Interpretación de los gráficos y conclusiones</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Explica qué muestra cada gráfico y qué conclusiones has encontrado.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>Una vez construidas las visualizaciones, los resultados muestran que la tasa de cancelación no se reparte de forma uniforme. Se observan diferencias claras tanto entre meses como entre compañías aéreas.</p>
+<h4 class="javier-subtitle">6.1. Resultados del gráfico de evolución mensual</h4>
+<p>En la serie temporal se aprecia un máximo en <u>julio</u>, mientras que <u>noviembre</u> presenta el valor más bajo. La siguiente tabla resume, de forma aproximada, los valores observados en el gráfico generado a partir del CSV:</p>
+<div class="javier-table-wrap">
+<table class="services-table">
+<thead>
+<tr><th>Mes</th><th>Tasa de cancelación aprox.</th></tr>
+</thead>
+<tbody>
+<tr><td>Enero</td><td>2,7 %</td></tr>
+<tr><td>Febrero</td><td>0,8 %</td></tr>
+<tr><td>Marzo</td><td>0,5 %</td></tr>
+<tr><td>Abril</td><td>0,7 %</td></tr>
+<tr><td>Mayo</td><td>1,1 %</td></tr>
+<tr><td>Junio</td><td>1,8 %</td></tr>
+<tr><td>Julio</td><td>3,0 %</td></tr>
+<tr><td>Agosto</td><td>0,8 %</td></tr>
+<tr><td>Septiembre</td><td>0,6 %</td></tr>
+<tr><td>Octubre</td><td>1,4 %</td></tr>
+<tr><td>Noviembre</td><td>0,0 %</td></tr>
+<tr><td>Diciembre</td><td>1,0 %</td></tr>
+</tbody>
+</table>
+</div>
+<p>Estos datos indican que julio concentra el mayor porcentaje de cancelaciones dentro de la muestra analizada, mientras que la recta desciende notablemente tras el verano y llega a su mínimo en noviembre.</p>
+<h4 class="javier-subtitle">6.2. Resultados del gráfico por aerolínea</h4>
+<p>La comparación entre compañías también revela diferencias apreciables. Algunas aerolíneas destacan por presentar una tasa de cancelación sensiblemente mayor que otras:</p>
+<div class="javier-table-wrap">
+<table class="services-table">
+<thead>
+<tr><th>Aerolínea</th><th>Tasa de cancelación aprox.</th><th>Interpretación</th></tr>
+</thead>
+<tbody>
+<tr><td>NK</td><td>2,8 %</td><td>Se sitúa entre las tasas más elevadas del conjunto.</td></tr>
+<tr><td>OH</td><td>2,8 %</td><td>Presenta un comportamiento similar al valor máximo observado.</td></tr>
+<tr><td>F9</td><td>2,4 %</td><td>Mantiene una tasa alta respecto a la media general.</td></tr>
+<tr><td>9E</td><td>2,2 %</td><td>Se encuentra también en el grupo de compañías con más cancelaciones.</td></tr>
+<tr><td>B6</td><td>0,3 %</td><td>Se sitúa entre las compañías con menor tasa de cancelación.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Las diferencias observadas refuerzan la hipótesis inicial: el comportamiento de las cancelaciones cambia no solo con el momento del año, sino también según la compañía aérea considerada.</p>
+<h4 class="javier-subtitle">6.3. Conclusión general</h4>
+<p>En conjunto, el análisis permite concluir que las cancelaciones se concentran con mayor intensidad en determinados meses, especialmente en julio, y que no todas las aerolíneas presentan el mismo nivel de incidencia. Las visualizaciones elaboradas son útiles para detectar patrones, aunque por sí solas no explican las causas concretas de dichas cancelaciones.</p>
+</section>
+<section class="javier-section" id="punto7">
+<h3>7. Dashboard interactivo</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Crea un Dashboard con alguna imagen, texto y los indicadores/gráficos calculados en los apartados anteriores. Haz que los filtros sean compartidos entre los elementos del dashboard.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>He reunido en un mismo dashboard las dos visualizaciones creadas, un título descriptivo, un breve texto introductorio, una imagen relacionada con el contexto aeroportuario y los filtros necesarios para interactuar con la información.</p>
+<p>El objetivo de este panel es concentrar en una sola vista los principales resultados del análisis, facilitando la comparación entre meses y aerolíneas sin necesidad de cambiar de hoja dentro de Tableau.</p>
+<p>Además, he comprobado el correcto funcionamiento del <u>filtro compartido</u>: al seleccionar una aerolínea concreta, se actualizan tanto la evolución mensual como el gráfico de barras, lo que mejora la lectura conjunta de los resultados.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/05_dashboard_cancelaciones.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="05. Dashboard de cancelaciones de vuelos de 2024." loading="lazy" src="img_end/seccion4/javier/05_dashboard_cancelaciones.png"/>
+</a>
+<figcaption>05. Dashboard de cancelaciones de vuelos de 2024.</figcaption>
+</figure>
+</section>
+<section class="javier-section" id="punto8">
+<h3>8. Guardado y entrega</h3>
+<div class="javier-enunciado">
+<strong>Enunciado</strong>
+<p>Guarda el dashboard en un fichero y compártelo con el grupo para crear una Story en la entrega grupal.</p>
+</div>
+<h4>Desarrollo de la actividad</h4>
+<p>He guardado el proyecto como <u>libro de trabajo empaquetado de Tableau (.twbx)</u>, de modo que el archivo incluye tanto las visualizaciones como los recursos necesarios para su apertura posterior en Tableau Desktop.</p>
+<figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion4/javier/07_guardado_dashboard.png" target="_blank" rel="noopener noreferrer" title="Pulsar para ampliar la captura">
+<img alt="Ventana Guardar como con formato .twbx" loading="lazy" src="img_end/seccion4/javier/07_guardado_dashboard.png"/>
+</a>
+<figcaption>07. Guardado del proyecto como libro de trabajo empaquetado de Tableau (.twbx).</figcaption>
+</figure>
+<h4 class="javier-subtitle">8.1. Organización y publicación del trabajo</h4>
+<p>Para mantener una estructura común con mis compañeros, he organizado las capturas y el archivo de Tableau en la carpeta «docs/img_end/seccion4/javier/», actualizando las rutas correspondientes en el HTML.</p>
+<p>Una vez revisado el contenido, los archivos se incorporarán al repositorio GitHub del grupo para facilitar su consulta y utilización en la Story conjunta.</p>
+<div class="javier-download">
+<strong>Proyecto Tableau — Cancelaciones de vuelos 2024</strong>
+<p>Archivo para abrir en Tableau Desktop.</p>
+<a download="" href="img_end/seccion4/javier/Dashboard_Reto_BigData_JavierRuedaJimenez.twbx">Descargar proyecto de Tableau (.twbx)</a>
+</div>
+<h4 class="javier-subtitle">8.2. Reflexión final</h4>
+<p>En esta sección he realizado el proceso completo: carga de datos, selección de campos, creación de visualizaciones, diseño del dashboard, aplicación de filtros y preparación de la entrega final. Como resultado, he obtenido una página clara y alineada con el formato del resto de compañeros, con una estructura común y recursos organizados de forma consistente.</p>
+</section>
+</section>
+</main>
+</div>
+
+<!-- Visor de imagen ampliada: funciona sin servicios externos. -->
+<dialog id="javier-lightbox" class="javier-lightbox" aria-label="Captura ampliada">
+  <button type="button" class="javier-lightbox-close" aria-label="Cerrar captura ampliada">&times;</button>
+  <img id="javier-lightbox-image" alt="" />
+  <div class="javier-lightbox-footer">
+    <span id="javier-lightbox-caption"></span>
+    <a id="javier-lightbox-original" href="#" target="_blank" rel="noopener noreferrer">Abrir imagen original</a>
+  </div>
+</dialog>
+<script>
+(() => {
+  const visor = document.getElementById('javier-lightbox');
+  if (!visor || typeof visor.showModal !== 'function') return;
+  const imagenGrande = document.getElementById('javier-lightbox-image');
+  const descripcion = document.getElementById('javier-lightbox-caption');
+  const original = document.getElementById('javier-lightbox-original');
+  const cerrar = visor.querySelector('.javier-lightbox-close');
+
+  document.querySelectorAll('#seccion-4-javier .javier-zoom-link').forEach(enlace => {
+    enlace.addEventListener('click', evento => {
+      if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      const miniatura = enlace.querySelector('img');
+      if (!miniatura) return;
+      evento.preventDefault();
+      imagenGrande.src = miniatura.currentSrc || miniatura.src;
+      imagenGrande.alt = miniatura.alt;
+      descripcion.textContent = enlace.closest('figure')?.querySelector('figcaption')?.textContent.trim() || miniatura.alt;
+      original.href = enlace.href;
+      visor.showModal();
+    });
+  });
+
+  cerrar.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', evento => {
+    const r = visor.getBoundingClientRect();
+    if (evento.clientX < r.left || evento.clientX > r.right || evento.clientY < r.top || evento.clientY > r.bottom) visor.close();
+  });
+  visor.addEventListener('close', () => imagenGrande.removeAttribute('src'));
+})();
+</script>
+<script src="js/sidebar.js"></script>
+</body>
+</html>
