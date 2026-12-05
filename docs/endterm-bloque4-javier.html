@@ -12,10 +12,10 @@
 #seccion-4-javier .javier-enunciado {background: #f9e1d6; border-left: 4px solid #de7b5a; padding: 11px 15px; margin: 12px 0; border-radius: 3px;}
 #seccion-4-javier .javier-enunciado strong {color:#a95135;}
 #seccion-4-javier .javier-enunciado p {margin: 6px 0 0;}
-#seccion-4-javier .javier-figure {text-align:left; margin: 18px 0 23px;}
+#seccion-4-javier .javier-figure {width:82%; max-width:100%; text-align:left; margin:18px 0 23px;}
 #seccion-4-javier .javier-figure img {display:block; width:100%; max-width:100%; height:auto; margin:0; box-sizing:border-box; background:#fff; padding:3px; border:2px solid #777f87; border-radius:3px; box-shadow:0 3px 10px rgba(21, 29, 38, .23);}
 #seccion-4-javier .javier-figure figcaption {margin:8px 0 0; font-size:.9rem; color:#4f5963;}
-#seccion-4-javier .javier-table-wrap {overflow-x:auto; margin: 10px 0 12px;}
+#seccion-4-javier .javier-table-wrap {width:82%; max-width:100%; overflow-x:auto; margin:10px 0 12px;}
 #seccion-4-javier .javier-table-wrap table {width: 100%; border-collapse: collapse;}
 #seccion-4-javier .javier-table-wrap th,
 #seccion-4-javier .javier-table-wrap td {padding: 8px 10px; border: 1px solid #7a7f85; vertical-align: top; font-size: .88em; line-height: 1.4;}
@@ -44,6 +44,10 @@
 .javier-lightbox .javier-lightbox-close {position:absolute; top:8px; right:10px; width:36px; height:36px; padding:0; border:1px solid #c9c1bc; border-radius:5px; background:#f9e1d6; color:#5f3a2c; font-size:25px; line-height:1; cursor:pointer;}
 .javier-lightbox .javier-lightbox-footer {display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; margin-top:13px; font-size:.92rem; color:#4f5963;}
 .javier-lightbox .javier-lightbox-footer a {color:#924e3c; text-decoration:underline; text-underline-offset:2px;}
+@media (max-width:800px) {
+  #seccion-4-javier .javier-figure,
+  #seccion-4-javier .javier-table-wrap {width:100%;}
+}
 @media (max-width:700px) {.javier-lightbox {padding:43px 10px 13px;} .javier-lightbox > img {max-height:calc(93vh - 150px);}}
 
 </style>
