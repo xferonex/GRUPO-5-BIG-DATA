@@ -1,54 +1,238 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>GRUPO 5: Sitio web</title>
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GRUPO 5: Sección 5 - Story grupal en Tableau</title>
+  <link href="img/logo.png" rel="icon" type="image/png" />
+  <link href="css/estilos.css" rel="stylesheet" />
+  <style>
+    /* Fondo animado solo en la cabecera. No cambia altura, posicion ni distribucion. */
+    body.page-index > header {
+      background-color: #13283e;
+      background-image:
+        linear-gradient(90deg, rgba(12, 27, 44, .80), rgba(12, 27, 44, .70)),
+        url("img_end/seccion5/02_story.gif");
+      background-position: center center, center center;
+      background-size: cover, cover;
+      background-repeat: no-repeat, no-repeat;
+    }
+    body.page-index > header .header-title h2,
+    body.page-index > header .header-users p { color: #fff; }
+    @media (prefers-reduced-motion: reduce) {
+      body.page-index > header { background-image: linear-gradient(90deg, #14283b, #203b51); }
+    }
+    /* Estilos propios de la Sección 5: neutros y coherentes con el resto de la web. */
+    #seccion-5-story {width:100%; min-width:0; max-width:none; box-sizing:border-box;}
+    #seccion-5-story h2 {margin-bottom:.55rem;}
+    #seccion-5-story .story-lead {max-width:980px;}
+    #seccion-5-story .story-section {border-top:1px solid #c8cdd1; margin-top:1.75rem; padding-top:1rem;}
+    #seccion-5-story .story-section h3 {margin-top:0;}
+    #seccion-5-story p {max-width:980px; line-height:1.65;}
+    #seccion-5-story p u {color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;}
+    #seccion-5-story .story-figure {width:82%; max-width:100%; text-align:left; margin:18px 0 24px;}
+    #seccion-5-story .story-zoom {display:block; text-decoration:none; cursor:zoom-in;}
+    #seccion-5-story .story-figure img {display:block; width:100%; height:auto; margin:0; padding:3px; border:2px solid #777f87; background:#fff; border-radius:3px; box-sizing:border-box; box-shadow:0 3px 10px rgba(21,29,38,.22);}
+    #seccion-5-story .story-zoom:hover img {box-shadow:0 5px 16px rgba(21,29,38,.32);}
+    #seccion-5-story .story-zoom:focus-visible img {outline:3px solid #53677d; outline-offset:3px;}
+    #seccion-5-story figcaption {margin:8px 0 0; font-size:.92rem; color:#4f5963;}
+    #seccion-5-story .story-zoom-help {font-size:.87rem; color:#687078;}
+    #seccion-5-story .story-download-area {margin:25px 0 30px; border-top:1px solid #c8cdd1; padding-top:22px;}
+    #seccion-5-story .story-download-button {display:inline-block; padding:12px 19px; border:1px solid #69737d; border-radius:5px; background:#48545e; color:#fff; text-decoration:none; font-weight:650; line-height:1.4;}
+    #seccion-5-story .story-download-button:hover, #seccion-5-story .story-download-button:focus-visible {background:#333e47; color:#fff;}
+    #seccion-5-story .story-note {font-size:.91rem; color:#58616b;}
+    .story-lightbox {box-sizing:border-box; width:min(95vw,1550px); max-width:1550px; max-height:93vh; padding:44px 18px 18px; border:2px solid #777f87; border-radius:8px; background:#fff; color:#28313a; box-shadow:0 18px 52px rgba(0,0,0,.35); overflow:auto;}
+    .story-lightbox::backdrop {background:rgba(18,24,31,.82);}
+    .story-lightbox > img {display:block; width:auto; max-width:100%; height:auto; max-height:calc(93vh - 135px); object-fit:contain; margin:0 auto;}
+    .story-lightbox .story-lightbox-close {position:absolute; top:7px; right:10px; width:36px; height:36px; padding:0; border:1px solid #bcc3c8; border-radius:5px; background:#edf0f2; color:#303841; font-size:25px; line-height:1; cursor:pointer;}
+    .story-lightbox .story-lightbox-footer {display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; margin-top:13px; font-size:.91rem; color:#4f5963;}
+    .story-lightbox .story-lightbox-footer a {color:#384c60; text-decoration:underline;}
+    @media (max-width:800px) {#seccion-5-story .story-figure {width:100%;}}
+    @media (max-width:700px) {.story-lightbox {padding:43px 10px 13px;} .story-lightbox > img {max-height:calc(93vh - 150px);}}
+  </style>
 </head>
-
 <body class="page-index">
-    <header>
-        <div>
-            <a href="index.html">
-                <img src="img/logo.png" alt="grupo5" class="logo_index">
-            </a>
-        </div>
-        <div class="header-title">
-            <h2>GRUPO 5: RETO BIG DATA</h2>
-        </div>
-        <div class="header-users">
-            <div class="user_loged_box">
-                <p>Javier Rueda Jiménez</p>
-                <p>Fernando Arroyo Almodóvar </p>
-                <p>Ricardo Corral Valderas</p>
-            </div>
-        </div>
-    </header>
-    <div class="main-container">
-        <aside id="sidebar" class="sidebar">
-            <button class="sidebar-toggle" id="sidebarToggle"
-                aria-expanded="true" aria-controls="sidebar">
-                <span class="toggle-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-                    </svg>
-                </span>
-            </button>
-
-            <nav class="sidebar-nav"></nav>
-      </aside>
-        <main class="content">
-            <section id="seccion-3">
-                <!-- Contenido principal aquí -->
-                <h2> Sección en progreso</h2>
-
-            </section>
-        </main>
-    </div>
-
-
-    <script src="js/sidebar.js"></script>
+<header>
+  <div><a href="index.html"><img alt="Grupo 5" class="logo_index" src="img/logo.png" /></a></div>
+  <div class="header-title"><h2>GRUPO 5: RETO BIG DATA</h2></div>
+  <div class="header-users"><div class="user_loged_box"><p>Javier Rueda Jiménez</p><p>Fernando Arroyo Almodóvar</p><p>Ricardo Corral Valderas</p></div></div>
+</header>
+<div class="main-container">
+  <aside class="sidebar" id="sidebar">
+    <button aria-controls="sidebar" aria-expanded="true" class="sidebar-toggle" id="sidebarToggle">
+      <span aria-hidden="true" class="toggle-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></svg></span>
+    </button>
+    <nav class="sidebar-nav"></nav>
+  </aside>
+  <main class="content">
+    <section id="seccion-5-story">
+      <h2>Sección 5 - Story grupal en Tableau</h2>
+      <p class="story-lead">Hemos reunido los tres análisis del Grupo 5 en una historia interactiva de Tableau, centrada en los retrasos, la actividad aeroportuaria y las cancelaciones de vuelos en Estados Unidos durante 2024. A continuación mostramos las <u>11 páginas de la presentación</u> junto con una breve explicación de cada una.</p>
+      <section class="story-section" id="imagen-01">
+  <h3>1. Portada de la Story grupal</h3>
+  <p>Tras analizar conjuntamente las tres hipótesis de trabajo sobre los retrasos, las cancelaciones y la actividad aeroportuaria, hemos decidido crear una <u>Story en Tableau</u> que reúna los resultados obtenidos por los integrantes del Grupo 5.</p>
+<p>Esta presentación nos permite mostrar de forma ordenada los diferentes análisis, comparar los resultados y establecer una conclusión conjunta. En la portada presentamos el título del proyecto, el contexto del estudio y los integrantes del equipo.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/01_portada.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 1">
+      <img src="img_end/seccion5/01_portada.png" alt="Imagen 1. Portada de la Story grupal." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 1. Portada de la Story grupal. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-02">
+  <h3>2. Introducción y objetivos</h3>
+  <p>En la segunda página hemos incorporado una <u>introducción y los objetivos del análisis</u>, donde presentamos las tres hipótesis de trabajo: la estacionalidad de los retrasos, la influencia de la actividad aeroportuaria y la estacionalidad de las cancelaciones.</p>
+<p>Nuestro objetivo es identificar patrones que nos ayuden a comprender mejor las incidencias en el transporte aéreo.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/02_introduccion_objetivos.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 2">
+      <img src="img_end/seccion5/02_introduccion_objetivos.png" alt="Imagen 2. Introducción y objetivos de la Story grupal." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 2. Introducción y objetivos de la Story grupal. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-03">
+  <h3>3. Primera hipótesis: retrasos aéreos</h3>
+  <p>En la tercera página presentamos el <u>dashboard de evolución de los retrasos aéreos en Estados Unidos durante 2024</u>.</p>
+<p>Mediante dos gráficos analizamos los retrasos medios por mes y por estación del año. Observamos que julio registra el mayor retraso medio (21,49 minutos) y que el verano es la estación con más retrasos. Además, el filtro de aerolíneas permite comparar los resultados entre compañías.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/03_dashboard_retrasos.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 3">
+      <img src="img_end/seccion5/03_dashboard_retrasos.png" alt="Imagen 3. Dashboard de análisis de los retrasos aéreos durante 2024." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 3. Dashboard de análisis de los retrasos aéreos durante 2024. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-04">
+  <h3>4. Conclusiones de la primera hipótesis</h3>
+  <p>La cuarta página está destinada a las <u>conclusiones de la primera hipótesis</u>. El análisis mensual y por estaciones permite observar una mayor incidencia de retrasos durante el verano, especialmente en julio.</p>
+<p>Con esta interpretación cerramos el estudio de la estacionalidad de los retrasos antes de pasar a la siguiente cuestión del proyecto.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/04_conclusiones_retrasos.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 4">
+      <img src="img_end/seccion5/04_conclusiones_retrasos.png" alt="Imagen 4. Conclusiones de la primera hipótesis: estacionalidad de los retrasos." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 4. Conclusiones de la primera hipótesis: estacionalidad de los retrasos. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-05">
+  <h3>5. Transición hacia la segunda hipótesis</h3>
+  <p>Una vez identificados los periodos del año con mayores retrasos, incorporamos una <u>diapositiva de transición hacia la segunda hipótesis</u>, donde nos planteamos si una mayor actividad aeroportuaria puede estar relacionada con estos retrasos.</p>
+<p>De esta forma conectamos ambos análisis y damos continuidad a nuestra Story.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/05_transicion_actividad.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 5">
+      <img src="img_end/seccion5/05_transicion_actividad.png" alt="Imagen 5. Transición hacia la segunda hipótesis: actividad aeroportuaria y retrasos." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 5. Transición hacia la segunda hipótesis: actividad aeroportuaria y retrasos. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-06">
+  <h3>6. Segunda hipótesis: actividad aeroportuaria y retrasos</h3>
+  <p>En la sexta página presentamos el <u>dashboard correspondiente a la segunda hipótesis</u>: la relación entre la actividad aeroportuaria y los retrasos de los vuelos en Estados Unidos durante 2024.</p>
+<p>Mediante tres gráficos comparamos la actividad de los principales aeropuertos y los retrasos medios en llegadas y salidas. El objetivo es comprobar si los aeropuertos con mayor actividad presentan también mayores retrasos, sin asumir que exista una relación directa de causa y efecto.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/06_dashboard_actividad_retrasos.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 6">
+      <img src="img_end/seccion5/06_dashboard_actividad_retrasos.png" alt="Imagen 6. Dashboard de análisis de la actividad aeroportuaria y su relación con los retrasos." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 6. Dashboard de análisis de la actividad aeroportuaria y su relación con los retrasos. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-07">
+  <h3>7. Conclusiones de la segunda hipótesis</h3>
+  <p>En la séptima página presentamos las <u>conclusiones de la segunda hipótesis</u>, relacionada con la actividad aeroportuaria y los retrasos de los vuelos.</p>
+<p>Los resultados sugieren cierta relación entre una mayor actividad aeroportuaria y los retrasos, pero esta asociación no explica por sí sola las diferencias observadas. Por tanto, también deben considerarse otros factores que afectan a la puntualidad de los vuelos.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/07_conclusiones_actividad.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 7">
+      <img src="img_end/seccion5/07_conclusiones_actividad.png" alt="Imagen 7. Conclusiones de la segunda hipótesis: actividad aeroportuaria y retrasos." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 7. Conclusiones de la segunda hipótesis: actividad aeroportuaria y retrasos. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-08">
+  <h3>8. Transición hacia la tercera hipótesis</h3>
+  <p>En la octava página hemos incorporado una <u>diapositiva de transición entre la segunda y la tercera hipótesis</u>.</p>
+<p>Tras analizar la relación entre la actividad aeroportuaria y los retrasos, damos paso al estudio de las cancelaciones de vuelos durante 2024, con el objetivo de identificar posibles patrones estacionales.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/08_transicion_cancelaciones.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 8">
+      <img src="img_end/seccion5/08_transicion_cancelaciones.png" alt="Imagen 8. Transición hacia la tercera hipótesis: estacionalidad de las cancelaciones." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 8. Transición hacia la tercera hipótesis: estacionalidad de las cancelaciones. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-09">
+  <h3>9. Tercera hipótesis: cancelaciones de vuelos</h3>
+  <p>En la novena página presentamos el <u>dashboard correspondiente a la tercera hipótesis</u>: la estacionalidad de las cancelaciones de vuelos en Estados Unidos durante 2024.</p>
+<p>Mediante dos gráficos analizamos la evolución mensual de las cancelaciones y las diferencias entre compañías aéreas. Observamos que julio presenta la mayor tasa de cancelación, cercana al 3 %, mientras que noviembre registra la más baja. Además, los filtros permiten comparar los resultados por aerolínea y mes.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/09_dashboard_cancelaciones.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 9">
+      <img src="img_end/seccion5/09_dashboard_cancelaciones.png" alt="Imagen 9. Dashboard de análisis de las cancelaciones de vuelos durante 2024." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 9. Dashboard de análisis de las cancelaciones de vuelos durante 2024. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-10">
+  <h3>10. Conclusiones de la tercera hipótesis</h3>
+  <p>En la décima página presentamos las <u>conclusiones de la tercera hipótesis</u>, relacionada con las cancelaciones de vuelos durante 2024.</p>
+<p>Los resultados muestran que las cancelaciones varían según el mes y la compañía aérea, destacando julio como el periodo con mayor tasa de cancelación. Estos datos nos permiten identificar patrones, aunque no determinar las causas concretas que provocan dichas cancelaciones.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/10_conclusiones_cancelaciones.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 10">
+      <img src="img_end/seccion5/10_conclusiones_cancelaciones.png" alt="Imagen 10. Conclusiones de la tercera hipótesis: cancelaciones de vuelos." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 10. Conclusiones de la tercera hipótesis: cancelaciones de vuelos. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+<section class="story-section" id="imagen-11">
+  <h3>11. Conclusión final conjunta</h3>
+  <p>En la undécima y última página presentamos la <u>conclusión final de nuestra Story</u>, donde reunimos los resultados obtenidos en las tres hipótesis analizadas.</p>
+<p>Concluimos que julio es un periodo especialmente desfavorable en cuanto a retrasos y cancelaciones, aunque también intervienen otros factores relacionados con las aerolíneas y los aeropuertos.</p>
+<p>Gracias a Tableau hemos podido identificar patrones y comprender mejor el comportamiento del transporte aéreo, sin establecer relaciones directas de causa y efecto que los datos no permiten demostrar.</p>
+  <figure class="story-figure">
+    <a class="story-zoom" href="img_end/seccion5/11_conclusion_final.png" target="_blank" rel="noopener noreferrer" title="Haz clic para ampliar la captura 11">
+      <img src="img_end/seccion5/11_conclusion_final.png" alt="Imagen 11. Conclusión final de la Story grupal y valoración conjunta de las tres hipótesis." loading="lazy" width="1554" height="895" />
+    </a>
+    <figcaption>Imagen 11. Conclusión final de la Story grupal y valoración conjunta de las tres hipótesis. <span class="story-zoom-help">(Haz clic para ampliar)</span></figcaption>
+  </figure>
+</section>
+      <section class="story-download-area" id="descarga-story">
+        <h3>Descargar y visualizar la Story completa</h3>
+        <p>Para poder visualizar toda esta presentación, navegar entre sus páginas e interactuar con los dashboards, puede descargar el archivo empaquetado de Tableau mediante el siguiente botón.</p>
+        <a class="story-download-button" href="img_end/seccion5/Dashboard_Reto_BigData_Story.twbx" download="Dashboard_Reto_BigData_Story.twbx">Descargar presentación completa (.twbx)</a>
+        <p class="story-note">Una vez descargado, abra el archivo en Tableau Desktop, seleccione la pestaña «Grupo V - Story» y active el modo presentación (F7). El archivo conserva los dashboards y sus filtros interactivos.</p>
+      </section>
+    </section>
+  </main>
+</div>
+<dialog id="story-lightbox" class="story-lightbox" aria-label="Captura ampliada">
+  <button type="button" class="story-lightbox-close" aria-label="Cerrar captura ampliada">&times;</button>
+  <img id="story-lightbox-image" alt="" />
+  <div class="story-lightbox-footer"><span id="story-lightbox-caption"></span><a id="story-lightbox-original" href="#" target="_blank" rel="noopener noreferrer">Abrir imagen original</a></div>
+</dialog>
+<script>
+(() => {
+  const visor = document.getElementById('story-lightbox');
+  if (!visor || typeof visor.showModal !== 'function') return;
+  const imagenGrande = document.getElementById('story-lightbox-image');
+  const descripcion = document.getElementById('story-lightbox-caption');
+  const original = document.getElementById('story-lightbox-original');
+  const cerrar = visor.querySelector('.story-lightbox-close');
+  document.querySelectorAll('#seccion-5-story .story-zoom').forEach(enlace => {
+    enlace.addEventListener('click', evento => {
+      if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      const miniatura = enlace.querySelector('img');
+      if (!miniatura) return;
+      evento.preventDefault();
+      imagenGrande.src = miniatura.currentSrc || miniatura.src;
+      imagenGrande.alt = miniatura.alt;
+      descripcion.textContent = enlace.closest('figure')?.querySelector('figcaption')?.textContent.trim() || miniatura.alt;
+      original.href = enlace.href;
+      visor.showModal();
+    });
+  });
+  cerrar.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', evento => {
+    const r = visor.getBoundingClientRect();
+    if (evento.clientX < r.left || evento.clientX > r.right || evento.clientY < r.top || evento.clientY > r.bottom) visor.close();
+  });
+  visor.addEventListener('close', () => imagenGrande.removeAttribute('src'));
+})();
+</script>
+<script src="js/sidebar.js"></script>
 </body>
 </html>
-    
