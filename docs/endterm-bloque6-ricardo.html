@@ -1674,7 +1674,381 @@ END
 
                 <hr>
 
-                <h3 id="punto3">3. Predicción de datos</h3>
+             
+<hr>
+
+<h3 id="data-processing">3. Data Processing - Creación de un campo Flag</h3>
+
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p>
+        En esta sección procesaremos los datos creando un campo calculado:
+    </p>
+
+    <p style="margin-bottom: 0;">
+        3. Crea un campo flag que clasifique cada registro en dos o tres
+        categorías según un umbral que justifiques (por ejemplo, el U.S. DOT
+        considera un vuelo retrasado a partir de 15 minutos de retraso,
+        es un umbral oficial que podéis usar directamente).
+        Explica su nombre, qué significa, el umbral escogido y cómo lo has creado.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Una vez finalizado el proceso de limpieza de datos y la detección
+    y eliminación de valores atípicos, he continuado trabajando con
+    la fuente de datos <strong>flight_data_2024_sin_outliers</strong>,
+    que contiene un total de 8.869 registros.
+</p>
+
+<p>
+    En este apartado he creado un campo calculado que me permite
+    clasificar cada vuelo según su puntualidad. De esta manera,
+    puedo transformar los valores numéricos del retraso de llegada
+    en categorías más fáciles de interpretar y analizar.
+</p>
+
+<h4>3.1. Selección del campo y justificación del umbral</h4>
+
+<p>
+    Para realizar esta clasificación he seleccionado nuevamente
+    el campo <strong>Arr Delay</strong>, que representa la diferencia,
+    expresada en minutos, entre la hora de llegada real del vuelo
+    y su hora de llegada programada.
+</p>
+
+<p>
+    He escogido un umbral de 15 minutos siguiendo el criterio
+    del Departamento de Transporte de Estados Unidos
+    (U.S. Department of Transportation), que considera que un vuelo
+    llega con retraso cuando aterriza 15 minutos o más después
+    de su hora de llegada programada.
+</p>
+
+<p>
+    Además, he decidido diferenciar los vuelos que llegan antes
+    de la hora prevista de aquellos que llegan con un retraso
+    inferior a 15 minutos. De esta forma, he establecido tres
+    categorías de puntualidad.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Categoría</th>
+            <th>Condición</th>
+            <th>Interpretación</th>
+            <th>Color</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vuelo adelantado</td>
+            <td>Arr Delay &lt; 0</td>
+            <td>El vuelo llega antes de la hora prevista.</td>
+            <td style="color: #59A14F; font-weight: bold;">
+                Verde
+            </td>
+        </tr>
+        <tr>
+            <td>Vuelo puntual</td>
+            <td>0 &le; Arr Delay &lt; 15</td>
+            <td>El vuelo llega a la hora prevista o con menos de 15 minutos de retraso.</td>
+            <td style="color: #4E79A7; font-weight: bold;">
+                Azul
+            </td>
+        </tr>
+        <tr>
+            <td>Vuelo retrasado</td>
+            <td>Arr Delay &ge; 15</td>
+            <td>El vuelo llega con un retraso de 15 minutos o superior.</td>
+            <td style="color: #E15759; font-weight: bold;">
+                Rojo
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Aunque los vuelos adelantados también se consideran puntuales
+    según el criterio oficial, he decidido separarlos en una
+    categoría propia para obtener un mayor nivel de detalle
+    en mi análisis.
+</p>
+
+<h4>3.2. Creación del campo calculado</h4>
+
+<p>
+    Para crear este campo he utilizado la opción de Tableau
+    <strong>Crear campo calculado</strong> y le he asignado
+    el nombre <strong>Flag de puntualidad</strong>.
+</p>
+
+<p>
+    He utilizado una estructura condicional IF, ELSEIF y ELSE
+    que comprueba el valor del campo Arr Delay de cada registro
+    y le asigna automáticamente una de las tres categorías.
+</p>
+
+<pre style="background-color: #f4f6f8;
+            border: 1px solid #d5dce3;
+            border-radius: 5px;
+            padding: 20px;
+            overflow-x: auto;"><code>IF [Arr Delay] &lt; 0 THEN
+    "Vuelo adelantado"
+ELSEIF [Arr Delay] &lt; 15 THEN
+    "Vuelo puntual"
+ELSE
+    "Vuelo retrasado"
+END</code></pre>
+
+<p>
+    El funcionamiento de esta fórmula es sencillo. Primero comprueba
+    si el retraso es negativo. Si no lo es, comprueba si es inferior
+    a 15 minutos. Finalmente, si no se cumple ninguna de las dos
+    condiciones anteriores, clasifica el vuelo como retrasado.
+</p>
+
+<p>
+    Como estoy trabajando con una fuente de datos en la que
+    previamente he excluido los valores nulos de Arr Delay,
+    no ha sido necesario añadir una categoría adicional
+    para los registros sin información.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion6/ricardo/S6-CS11.png"
+         alt="Creación del campo calculado Flag de puntualidad en Tableau"
+         style="width: 90%; max-width: 1100px;">
+
+    <figcaption>
+        <strong>CS11:</strong> Creación y validación del campo
+        calculado Flag de puntualidad mediante una estructura condicional.
+    </figcaption>
+</figure>
+
+<h4>3.3. Representación gráfica de la clasificación</h4>
+
+<p>
+    Para comprobar que el campo calculado funciona correctamente,
+    he creado una nueva hoja de trabajo en Tableau denominada
+    <strong>S6 - Clasificación de puntualidad</strong>.
+</p>
+
+<p>
+    En esta hoja he creado un gráfico de anillo que permite
+    visualizar la distribución de los vuelos entre las tres
+    categorías de puntualidad.
+</p>
+
+<p>
+    Para construir esta visualización he realizado los siguientes pasos:
+</p>
+
+<ol>
+    <li>
+        He seleccionado el tipo de gráfico circular.
+    </li>
+    <li>
+        He añadido el campo Flag de puntualidad a la opción Color.
+    </li>
+    <li>
+        He utilizado el campo Total de registros para calcular
+        el tamaño de cada sector.
+    </li>
+    <li>
+        He creado un eje doble utilizando dos expresiones MIN(1)
+        para transformar el gráfico circular en un gráfico de anillo.
+    </li>
+    <li>
+        He configurado el círculo interior de color blanco
+        para mostrar el total de vuelos analizados.
+    </li>
+    <li>
+        He añadido etiquetas con el número de vuelos y el
+        porcentaje que representa cada categoría sobre el total.
+    </li>
+    <li>
+        He personalizado los colores, el título y las etiquetas
+        para facilitar la interpretación de los resultados.
+    </li>
+</ol>
+
+<p>
+    He utilizado el color verde para los vuelos adelantados,
+    el azul para los vuelos puntuales y el rojo para los vuelos
+    retrasados. Esta elección permite identificar rápidamente
+    las diferentes situaciones de puntualidad.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion6/ricardo/S6-CS12.png"
+         alt="Gráfico de anillo con la distribución de los vuelos según su puntualidad"
+         style="width: 95%; max-width: 1200px;">
+
+    <figcaption>
+        <strong>CS12:</strong> Distribución de los vuelos según
+        su puntualidad en 2024, mostrando el número de registros
+        y el porcentaje de cada categoría.
+    </figcaption>
+</figure>
+
+<h4>3.4. Resultados obtenidos</h4>
+
+<p>
+    Una vez aplicado el campo calculado a los 8.869 registros
+    de la fuente de datos, he obtenido los siguientes resultados:
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Clasificación</th>
+            <th>Número de vuelos</th>
+            <th>Porcentaje</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="color: #59A14F; font-weight: bold;">
+                Vuelo adelantado
+            </td>
+            <td>6.088</td>
+            <td>68,64 %</td>
+        </tr>
+        <tr>
+            <td style="color: #4E79A7; font-weight: bold;">
+                Vuelo puntual
+            </td>
+            <td>1.625</td>
+            <td>18,32 %</td>
+        </tr>
+        <tr>
+            <td style="color: #E15759; font-weight: bold;">
+                Vuelo retrasado
+            </td>
+            <td>1.156</td>
+            <td>13,03 %</td>
+        </tr>
+        <tr style="background-color: #dce8f3; font-weight: bold;">
+            <td>Total</td>
+            <td>8.869</td>
+            <td>100 %</td>
+        </tr>
+    </tbody>
+</table>
+
+<p style="font-size: 0.9em; color: #666;">
+    Nota: la suma de los porcentajes individuales puede presentar
+    una pequeña diferencia respecto al 100 % debido al redondeo.
+</p>
+
+<p>
+    Los resultados muestran que la mayoría de los vuelos
+    conservados en la muestra llegan antes de la hora prevista.
+    Concretamente, 6.088 vuelos pertenecen a esta categoría,
+    lo que representa el 68,64 % de los registros analizados.
+</p>
+
+<p>
+    Por otro lado, 1.625 vuelos llegan a la hora prevista
+    o con un retraso inferior a 15 minutos, mientras que
+    1.156 vuelos presentan un retraso igual o superior
+    a dicho umbral.
+</p>
+
+<div style="background-color: #eef4fa;
+            border-left: 5px solid #315b85;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+            border-radius: 5px;">
+
+    <p style="font-size: 16px; margin: 0;">
+        Vuelos sin retraso según el criterio de 15 minutos
+    </p>
+
+    <p style="font-size: 36px;
+              font-weight: bold;
+              color: #315b85;
+              margin: 10px 0;">
+        86,97 %
+    </p>
+
+    <p style="margin: 0;">
+        7.713 de los 8.869 vuelos analizados
+    </p>
+
+</div>
+
+<h4>3.5. Relación con mi hipótesis de trabajo</h4>
+
+<p>
+    La creación de este campo calculado está directamente
+    relacionada con mi hipótesis sobre el aumento de los
+    retrasos durante los meses de verano.
+</p>
+
+<p>
+    Hasta ahora había trabajado principalmente con el retraso
+    medio de los vuelos. Gracias a este nuevo campo, también
+    puedo analizar qué porcentaje de vuelos se considera
+    retrasado y comparar los resultados entre diferentes
+    meses, estaciones del año o compañías aéreas.
+</p>
+
+<p>
+    Esto me permite disponer de una nueva forma de analizar
+    la puntualidad, complementando las visualizaciones
+    realizadas en la sección 4 del proyecto.
+</p>
+
+<h4>3.6. Conclusiones del procesamiento de datos</h4>
+
+<p>
+    Mediante este ejercicio he aprendido a utilizar campos
+    calculados para transformar una variable numérica en
+    categorías que facilitan el análisis de los datos.
+</p>
+
+<p>
+    Considero que utilizar un umbral oficial de 15 minutos
+    aporta un criterio objetivo a la clasificación, evitando
+    establecer un límite de forma arbitraria.
+</p>
+
+<p>
+    También he comprobado que Tableau permite representar
+    estos resultados de forma visual, mostrando tanto el
+    número de registros como su distribución porcentual.
+</p>
+
+<p>
+    Es importante tener en cuenta que estos resultados
+    corresponden únicamente a los registros conservados
+    después de excluir los valores nulos y los valores atípicos.
+    La eliminación de los retrasos extremos puede reducir
+    el porcentaje de vuelos retrasados respecto a la muestra
+    original, por lo que los resultados no deben interpretarse
+    como representativos de todos los vuelos de 2024.
+</p>
+
+<p>
+    Finalmente, este campo calculado me permitirá continuar
+    con las siguientes fases de análisis de datos y estudiar
+    mi hipótesis desde una perspectiva adicional.
+</p>
+  
+             <h3 id="punto3">3. Predicción de datos</h3>
 
                 <p>Pendiente de desarrollar.</p>
 
