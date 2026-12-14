@@ -70,7 +70,676 @@
 
                 <h3 id="punto1">1. Limpieza de datos (Data Cleaning)</h3>
 
-                <p>Pendiente de desarrollar.</p>
+               
+<!-- ENUNCIADO DEL PUNTO 1 -->
+
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        Selecciona un campo de los datos y cuenta cuántos valores nulos tiene.
+        Elimínalos (o gestiónalos como consideres oportuno).
+        Si el campo no tiene nulos, explica de manera teórica cómo lo harías.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Antes de continuar con el análisis y la predicción de los retrasos
+    aéreos, he considerado importante revisar la calidad de los datos
+    con los que estoy trabajando. La existencia de valores nulos puede
+    afectar a determinados cálculos y a la interpretación de los resultados.
+</p>
+
+<p>
+    Para realizar esta actividad he utilizado el mismo fichero de datos
+    que en la sección 4, <strong>flight_data_2024_sample.csv</strong>,
+    que contiene una muestra de 10.000 registros de vuelos realizados
+    o programados en Estados Unidos durante el año 2024.
+</p>
+
+
+<h4>1.1. Selección del campo que quiero analizar</h4>
+
+<p>
+    El campo que he seleccionado para realizar la limpieza de datos
+    es <strong>Arr Delay</strong>, ya que contiene el retraso de llegada
+    de cada vuelo expresado en minutos.
+</p>
+
+<p>
+    He elegido este campo porque es el principal indicador que he
+    utilizado en mi hipótesis de trabajo, en la que analizo si los
+    retrasos aéreos aumentan durante los meses de verano respecto
+    al resto del año.
+</p>
+
+<p>
+    Antes de realizar nuevos análisis, quiero comprobar cuántos
+    registros contienen información sobre el retraso de llegada
+    y cuántos no disponen de este dato.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Campo</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Arr Delay</td>
+            <td>Retraso del vuelo en la llegada, expresado en minutos.</td>
+        </tr>
+        <tr>
+            <td>Cancelled</td>
+            <td>Indica si el vuelo ha sido cancelado.</td>
+        </tr>
+        <tr>
+            <td>Diverted</td>
+            <td>Indica si el vuelo ha sido desviado de su destino previsto.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Aunque el campo principal es Arr Delay, también he utilizado
+    Cancelled y Diverted para investigar el posible motivo por el
+    que algunos vuelos no tienen registrado su retraso de llegada.
+</p>
+
+
+<h4>1.2. Creación de un campo calculado para detectar valores nulos</h4>
+
+<p>
+    Para identificar los registros que no contienen información
+    en el campo Arr Delay, he creado una nueva hoja de trabajo
+    en Tableau llamada <strong>S6 - Detección valores nulos</strong>.
+</p>
+
+<p>
+    A continuación, he creado un campo calculado llamado
+    <strong>Estado del dato Arr Delay</strong>, utilizando la
+    función ISNULL de Tableau.
+</p>
+
+<pre style="background-color: #f4f6f8;
+            border: 1px solid #ccd5df;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;"><code>IF ISNULL([Arr Delay]) THEN
+    "Valor nulo"
+ELSE
+    "Valor válido"
+END</code></pre>
+
+<p>
+    Esta fórmula comprueba individualmente cada registro del
+    campo Arr Delay. Si el dato no existe, lo clasifica como
+    "Valor nulo". En caso contrario, lo clasifica como
+    "Valor válido".
+</p>
+
+<p>
+    De esta manera puedo separar fácilmente los registros en
+    dos grupos y conocer cuántos vuelos disponen de información
+    sobre su retraso de llegada.
+</p>
+
+<figure style="text-align: center; margin: 25px 0;">
+
+    <img src="img_end/seccion6/ricardo/S6-CS01.png"
+         alt="Creación del campo calculado para detectar valores nulos"
+         style="width: 90%; max-width: 1100px;">
+
+    <figcaption>
+        <strong>CS01:</strong> Creación del campo calculado Estado del
+        dato Arr Delay mediante la función ISNULL de Tableau.
+    </figcaption>
+
+</figure>
+
+
+<h4>1.3. Recuento de valores nulos y válidos</h4>
+
+<p>
+    Una vez creado el campo calculado, he utilizado otro campo
+    llamado <strong>Total de registros</strong> para contar
+    todos los vuelos de la muestra.
+</p>
+
+<p>
+    El objetivo de este campo es asignar un valor de 1 a cada
+    registro, independientemente de que Arr Delay tenga un
+    valor registrado o sea nulo.
+</p>
+
+<pre style="background-color: #f4f6f8;
+            border: 1px solid #ccd5df;
+            padding: 15px;
+            border-radius: 5px;"><code>1</code></pre>
+
+<p>
+    Al sumar este campo, puedo obtener el número total de
+    registros de cada grupo. Esto es importante porque si
+    utilizara directamente un recuento del campo Arr Delay,
+    Tableau no contabilizaría sus valores nulos.
+</p>
+
+<p>
+    Para representar los resultados he creado un gráfico de
+    barras horizontales con la siguiente configuración:
+</p>
+
+<ul>
+    <li>
+        <strong>Filas:</strong> Estado del dato Arr Delay.
+    </li>
+    <li>
+        <strong>Columnas:</strong> SUMA(Total de registros).
+    </li>
+    <li>
+        <strong>Color:</strong> Estado del dato Arr Delay.
+    </li>
+    <li>
+        <strong>Etiquetas:</strong> número de registros de cada grupo.
+    </li>
+</ul>
+
+<p>
+    He utilizado el color verde para representar los registros
+    válidos y el color rojo para identificar los registros
+    que contienen valores nulos. De esta manera, resulta más
+    fácil distinguir visualmente ambos grupos.
+</p>
+
+<figure style="text-align: center; margin: 25px 0;">
+
+    <img src="img_end/seccion6/ricardo/S6-CS02.png"
+         alt="Gráfico de valores nulos y válidos del campo Arr Delay"
+         style="width: 95%; max-width: 1200px;">
+
+    <figcaption>
+        <strong>CS02:</strong> Detección y recuento de valores
+        nulos y válidos en el campo Arr Delay.
+    </figcaption>
+
+</figure>
+
+<p>
+    Los resultados obtenidos han sido los siguientes:
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Estado del dato</th>
+            <th>Número de registros</th>
+            <th>Porcentaje</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Valores válidos</td>
+            <td>9.836</td>
+            <td>98,36 %</td>
+        </tr>
+        <tr>
+            <td>Valores nulos</td>
+            <td>164</td>
+            <td>1,64 %</td>
+        </tr>
+        <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>10.000</strong></td>
+            <td><strong>100 %</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Como se puede observar, la mayoría de los registros contienen
+    información sobre el retraso de llegada. Solamente el 1,64 %
+    de la muestra presenta valores nulos en el campo seleccionado.
+</p>
+
+
+<h4>1.4. Identificación del origen de los valores nulos</h4>
+
+<p>
+    Antes de eliminar los valores nulos, he querido comprobar
+    por qué existen estos registros sin información.
+    Considero que es importante conocer su origen antes de
+    decidir cómo gestionarlos.
+</p>
+
+<p>
+    Para ello, he creado una segunda hoja de trabajo llamada
+    <strong>S6 - Origen de valores nulos</strong>.
+</p>
+
+<p>
+    En esta nueva hoja he aplicado un filtro sobre el campo
+    Estado del dato Arr Delay, seleccionando únicamente
+    los registros clasificados como "Valor nulo".
+</p>
+
+<p>
+    Después, he utilizado los campos Cancelled y Diverted
+    para comprobar si estos vuelos habían sido cancelados
+    o desviados de su destino previsto.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Campo</th>
+            <th>Valor 0</th>
+            <th>Valor 1</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Cancelled</td>
+            <td>No cancelado</td>
+            <td>Cancelado</td>
+        </tr>
+        <tr>
+            <td>Diverted</td>
+            <td>No desviado</td>
+            <td>Desviado</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Para facilitar la interpretación del gráfico, he cambiado
+    los alias de los valores 0 y 1 por sus correspondientes
+    descripciones.
+</p>
+
+<p>
+    También he utilizado el color rojo para representar los
+    vuelos cancelados y el naranja para representar los
+    vuelos no cancelados que han sido desviados dentro
+    del conjunto de registros analizado.
+</p>
+
+<figure style="text-align: center; margin: 25px 0;">
+
+    <img src="img_end/seccion6/ricardo/S6-CS03.png"
+         alt="Origen de los valores nulos en vuelos cancelados y desviados"
+         style="width: 95%; max-width: 1200px;">
+
+    <figcaption>
+        <strong>CS03:</strong> Identificación del origen de los
+        164 valores nulos mediante los campos Cancelled y Diverted.
+    </figcaption>
+
+</figure>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Tipo de vuelo</th>
+            <th>Número de registros</th>
+            <th>Porcentaje sobre los nulos</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vuelos cancelados</td>
+            <td>122</td>
+            <td>74,39 %</td>
+        </tr>
+        <tr>
+            <td>Vuelos desviados</td>
+            <td>42</td>
+            <td>25,61 %</td>
+        </tr>
+        <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>164</strong></td>
+            <td><strong>100 %</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Gracias a este análisis he comprobado que los 164 valores
+    nulos corresponden a vuelos cancelados o desviados.
+    No he encontrado ningún registro con un valor nulo en
+    Arr Delay que pertenezca a un vuelo que no haya sido
+    cancelado ni desviado.
+</p>
+
+<p>
+    Este resultado tiene sentido, ya que un vuelo cancelado
+    no llega a su destino y un vuelo desviado no completa
+    su llegada al aeropuerto previsto de la forma habitual.
+    Por tanto, en estos registros no se dispone del dato
+    de retraso de llegada que necesito para mi análisis.
+</p>
+
+
+<h4>1.5. Duplicación de la fuente de datos</h4>
+
+<p>
+    Una vez identificado el origen de los valores nulos,
+    he decidido crear una copia de la fuente de datos
+    original antes de realizar la limpieza.
+</p>
+
+<p>
+    Para ello, he duplicado la fuente
+    <strong>flight_data_2024_sample</strong> desde el panel
+    de datos de Tableau y he cambiado el nombre de la copia
+    por <strong>flight_data_2024_limpio</strong>.
+</p>
+
+<p>
+    De esta manera dispongo de dos fuentes de datos
+    diferenciadas dentro del mismo proyecto:
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Fuente de datos</th>
+            <th>Finalidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>flight_data_2024_sample</td>
+            <td>
+                Conservar todos los registros originales y
+                poder consultar los datos sin filtrar.
+            </td>
+        </tr>
+        <tr>
+            <td>flight_data_2024_limpio</td>
+            <td>
+                Trabajar con los registros que disponen de
+                un valor válido en Arr Delay.
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    He decidido realizar este procedimiento para no modificar
+    la información original y conservar los datos de los
+    vuelos cancelados y desviados, ya que pueden resultar
+    útiles para otros análisis.
+</p>
+
+
+<h4>1.6. Limpieza de los datos mediante filtros</h4>
+
+<p>
+    Para realizar la limpieza, he seleccionado la nueva
+    fuente de datos flight_data_2024_limpio y he accedido
+    a la opción de editar los filtros de la fuente de datos.
+</p>
+
+<p>
+    A continuación, he añadido el campo calculado
+    Estado del dato Arr Delay y he seleccionado únicamente
+    la opción <strong>Valor válido</strong>.
+</p>
+
+<p>
+    Al aplicar este filtro, Tableau excluye los registros
+    que contienen valores nulos en Arr Delay de la nueva
+    fuente de datos.
+</p>
+
+<figure style="text-align: center; margin: 25px 0;">
+
+    <img src="img_end/seccion6/ricardo/S6-CS04.png"
+         alt="Aplicación del filtro de valores válidos en la fuente de datos"
+         style="width: 90%; max-width: 1100px;">
+
+    <figcaption>
+        <strong>CS04:</strong> Configuración del filtro de la
+        fuente de datos limpia para conservar únicamente
+        los registros con un valor válido en Arr Delay.
+    </figcaption>
+
+</figure>
+
+<p>
+    Es importante destacar que no he eliminado físicamente
+    los registros del fichero CSV original. Lo que he hecho
+    es excluirlos de la nueva fuente de datos que utilizaré
+    para continuar con mi análisis de los retrasos.
+</p>
+
+
+<h4>1.7. Verificación de los datos después de la limpieza</h4>
+
+<p>
+    Para comprobar que la limpieza se ha realizado
+    correctamente, he creado una tercera hoja de trabajo
+    llamada <strong>S6 - Verificación de datos limpios</strong>.
+</p>
+
+<p>
+    En esta ocasión he utilizado la fuente de datos
+    flight_data_2024_limpio y he vuelto a representar
+    el número de registros mediante el campo Estado
+    del dato Arr Delay y la suma del Total de registros.
+</p>
+
+<figure style="text-align: center; margin: 25px 0;">
+
+    <img src="img_end/seccion6/ricardo/S6-CS05.png"
+         alt="Verificación de los registros válidos después de la limpieza"
+         style="width: 95%; max-width: 1200px;">
+
+    <figcaption>
+        <strong>CS05:</strong> Verificación de los 9.836
+        registros válidos después de aplicar el proceso
+        de limpieza de datos.
+    </figcaption>
+
+</figure>
+
+<p>
+    Como se puede observar en el gráfico, después de aplicar
+    el filtro solamente aparece la categoría Valor válido,
+    con un total de 9.836 registros.
+</p>
+
+<p>
+    Esto confirma que los 164 registros con valores nulos
+    han quedado correctamente excluidos de la nueva fuente
+    de datos.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Indicador</th>
+            <th>Antes de la limpieza</th>
+            <th>Después de la limpieza</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Total de registros</td>
+            <td>10.000</td>
+            <td>9.836</td>
+        </tr>
+        <tr>
+            <td>Registros válidos</td>
+            <td>9.836</td>
+            <td>9.836</td>
+        </tr>
+        <tr>
+            <td>Registros con valores nulos en Arr Delay</td>
+            <td>164</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>Porcentaje de registros válidos</td>
+            <td>98,36 %</td>
+            <td>100 %</td>
+        </tr>
+    </tbody>
+</table>
+
+<div style="background-color: #f4f6f8;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 25px 0;">
+
+    <h4 style="text-align: center; margin-top: 0;">
+        Resumen del proceso de limpieza
+    </h4>
+
+    <div style="display: flex;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                gap: 20px;
+                text-align: center;">
+
+        <div>
+            <strong style="font-size: 30px; color: #315b85;">
+                10.000
+            </strong>
+            <p>Registros originales</p>
+        </div>
+
+        <div>
+            <strong style="font-size: 30px; color: #d9534f;">
+                164
+            </strong>
+            <p>Registros excluidos</p>
+        </div>
+
+        <div>
+            <strong style="font-size: 30px; color: #599d49;">
+                9.836
+            </strong>
+            <p>Registros conservados</p>
+        </div>
+
+        <div>
+            <strong style="font-size: 30px; color: #315b85;">
+                98,36 %
+            </strong>
+            <p>Datos conservados</p>
+        </div>
+
+    </div>
+
+    <div style="display: flex;
+                height: 24px;
+                border-radius: 5px;
+                overflow: hidden;
+                margin-top: 15px;">
+
+        <div style="width: 98.36%; background-color: #599d49;"
+             title="Registros conservados: 98,36 %">
+        </div>
+
+        <div style="width: 1.64%; background-color: #d9534f;"
+             title="Registros excluidos: 1,64 %">
+        </div>
+
+    </div>
+
+    <p style="text-align: center; margin-bottom: 0;">
+        <span style="color: #599d49;">&#9632;</span>
+        Registros conservados: 98,36 %
+        &nbsp;&nbsp;
+        <span style="color: #d9534f;">&#9632;</span>
+        Registros excluidos: 1,64 %
+    </p>
+
+</div>
+
+
+<h4>1.8. Justificación y conclusión de la limpieza de datos</h4>
+
+<p>
+    Después de analizar los valores nulos, he considerado
+    que la mejor opción para mi hipótesis es excluir estos
+    registros de la fuente de datos que utilizaré para
+    estudiar los retrasos de llegada.
+</p>
+
+<p>
+    Otra posibilidad habría sido sustituir los valores nulos
+    por ceros o por el retraso medio del conjunto de datos.
+    Sin embargo, no he considerado adecuada ninguna de
+    estas opciones.
+</p>
+
+<p>
+    Si sustituyera los valores nulos por ceros, estaría
+    indicando que los vuelos cancelados o desviados
+    llegaron puntualmente, cuando realmente no dispongo
+    de esa información. Esto podría reducir artificialmente
+    el retraso medio de los vuelos.
+</p>
+
+<p>
+    Tampoco considero adecuado sustituirlos por una media,
+    ya que estaría asignando un retraso estimado a vuelos
+    para los que no tengo un dato real de llegada.
+</p>
+
+<p>
+    Aunque Tableau normalmente ignora los valores nulos
+    al calcular una media, he preferido crear una fuente
+    de datos específica para trabajar de forma más
+    controlada en los siguientes apartados.
+</p>
+
+<p>
+    Con este procedimiento he conseguido conservar el
+    98,36 % de los registros originales y disponer de
+    una fuente de datos sin valores nulos en el campo
+    Arr Delay.
+</p>
+
+<p>
+    También he podido comprobar que un valor nulo no
+    siempre significa que exista un error en los datos.
+    En este caso, los valores nulos están relacionados
+    con situaciones reales del transporte aéreo,
+    como las cancelaciones y los desvíos de vuelos.
+</p>
+
+<p>
+    Finalmente, considero que la limpieza de datos es
+    un paso importante antes de realizar cualquier
+    análisis o predicción. No se trata únicamente de
+    eliminar registros, sino de entender por qué falta
+    información y decidir cómo gestionarla según el
+    objetivo del estudio.
+</p>
+
+<p>
+    A partir de este momento utilizaré la fuente de datos
+    limpia para continuar con el análisis de mi hipótesis,
+    teniendo en cuenta que los resultados se referirán
+    a los vuelos que disponen de información sobre su
+    retraso de llegada.
+</p>
+
 
                 <hr>
 
