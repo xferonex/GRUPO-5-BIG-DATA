@@ -2048,6 +2048,457 @@ END</code></pre>
     mi hipótesis desde una perspectiva adicional.
 </p>
   
+            <hr>
+
+<h3>4. Representación gráfica del Flag de puntualidad</h3>
+
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado</strong>
+
+    <p style="margin-bottom: 0;">
+        4. Muestra la flag en un gráfico. Hay que poder
+        ver claramente en que momentos ha saltado el flag.
+    </p>
+
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<p>
+    Una vez creado el campo calculado Flag de puntualidad
+    en el apartado anterior, he realizado una nueva
+    visualización en Tableau para analizar cómo evoluciona
+    la puntualidad de los vuelos a lo largo del año 2024.
+</p>
+
+<p>
+    El objetivo de este gráfico es identificar en qué
+    momentos del año se activa con mayor frecuencia
+    el flag de vuelo retrasado, es decir, cuándo los
+    vuelos presentan un retraso en la llegada igual
+    o superior a 15 minutos.
+</p>
+
+<p>
+    Para realizar este análisis he utilizado la fuente
+    de datos flight_data_2024_sin_outliers, que contiene
+    los 8.869 registros conservados después de eliminar
+    los valores nulos del campo Arr Delay y los valores
+    atípicos detectados en los apartados anteriores.
+</p>
+
+<h4>4.1. Creación de la visualización</h4>
+
+<p>
+    He creado una nueva hoja de trabajo en Tableau
+    denominada S6 - Evolución mensual del Flag.
+</p>
+
+<p>
+    Para construir el gráfico he utilizado los
+    siguientes campos:
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Campo</th>
+            <th>Ubicación en Tableau</th>
+            <th>Función</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Fl Date</td>
+            <td>Columnas</td>
+            <td>Agrupar los vuelos por meses.</td>
+        </tr>
+        <tr>
+            <td>Total de registros</td>
+            <td>Filas</td>
+            <td>Contabilizar los vuelos analizados.</td>
+        </tr>
+        <tr>
+            <td>Flag de puntualidad</td>
+            <td>Color</td>
+            <td>Diferenciar las tres categorías de puntualidad.</td>
+        </tr>
+        <tr>
+            <td>Porcentaje del total</td>
+            <td>Etiqueta</td>
+            <td>Mostrar el porcentaje de cada categoría por mes.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    He escogido un gráfico de barras apiladas al 100 %,
+    ya que permite comparar la distribución de las tres
+    categorías de puntualidad durante los doce meses
+    del año.
+</p>
+
+<p>
+    Inicialmente, el gráfico mostraba el número total
+    de vuelos de cada mes. Sin embargo, como no todos
+    los meses contienen la misma cantidad de registros,
+    he decidido transformar estos valores en porcentajes.
+</p>
+
+<p>
+    Para ello, he aplicado un cálculo de tabla de
+    porcentaje del total sobre el campo Total de registros,
+    configurándolo para calcular los porcentajes de las
+    categorías de forma independiente dentro de cada mes.
+</p>
+
+<p>
+    De esta manera, cada barra representa el 100 %
+    de los vuelos analizados durante ese mes, lo que
+    facilita una comparación más equilibrada entre
+    los diferentes periodos del año.
+</p>
+
+<h4>4.2. Criterio de colores</h4>
+
+<p>
+    He mantenido los mismos colores utilizados en
+    el gráfico de anillo del apartado anterior,
+    con el objetivo de facilitar la interpretación
+    de los resultados y mantener una coherencia visual.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Color</th>
+            <th>Categoría</th>
+            <th>Condición</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="background-color: #599e48;
+                       color: white;">
+                Verde
+            </td>
+            <td>Vuelo adelantado</td>
+            <td>Retraso inferior a 0 minutos.</td>
+        </tr>
+        <tr>
+            <td style="background-color: #4c78a8;
+                       color: white;">
+                Azul
+            </td>
+            <td>Vuelo puntual</td>
+            <td>Desde 0 hasta menos de 15 minutos.</td>
+        </tr>
+        <tr>
+            <td style="background-color: #df5355;
+                       color: white;">
+                Rojo
+            </td>
+            <td>Vuelo retrasado</td>
+            <td>Retraso igual o superior a 15 minutos.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    El color rojo permite identificar rápidamente
+    los periodos en los que existe una mayor proporción
+    de vuelos que superan el umbral de retraso establecido.
+</p>
+
+<p>
+    También he añadido etiquetas con los porcentajes
+    correspondientes a cada categoría, facilitando
+    la lectura de los resultados sin necesidad de
+    situar el cursor sobre las barras.
+</p>
+
+<h4>4.3. Resultado de la visualización</h4>
+
+<figure style="text-align: center; margin: 25px 0;">
+
+    <img src="img_end/seccion6/ricardo/S6-CS13.png"
+         alt="Evolución mensual del Flag de puntualidad de los vuelos en 2024"
+         style="width: 95%; max-width: 1200px;">
+
+    <figcaption style="margin-top: 10px;">
+        <strong>CS13:</strong> Evolución mensual de la
+        puntualidad de los vuelos durante el año 2024
+        mediante un gráfico de barras apiladas al 100 %.
+    </figcaption>
+
+</figure>
+
+<h4>4.4. Análisis de los resultados obtenidos</h4>
+
+<p>
+    A partir de la visualización he obtenido los
+    siguientes porcentajes mensuales correspondientes
+    a las tres categorías del Flag de puntualidad.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Mes</th>
+            <th>Vuelos adelantados</th>
+            <th>Vuelos puntuales</th>
+            <th>Vuelos retrasados</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Enero</td>
+            <td>66,67 %</td>
+            <td>18,25 %</td>
+            <td>15,08 %</td>
+        </tr>
+        <tr>
+            <td>Febrero</td>
+            <td>72,05 %</td>
+            <td>18,09 %</td>
+            <td>9,87 %</td>
+        </tr>
+        <tr>
+            <td>Marzo</td>
+            <td>66,49 %</td>
+            <td>20,62 %</td>
+            <td>12,89 %</td>
+        </tr>
+        <tr>
+            <td>Abril</td>
+            <td>67,75 %</td>
+            <td>18,73 %</td>
+            <td>13,52 %</td>
+        </tr>
+        <tr>
+            <td>Mayo</td>
+            <td>64,41 %</td>
+            <td>21,10 %</td>
+            <td>14,48 %</td>
+        </tr>
+        <tr>
+            <td>Junio</td>
+            <td>65,71 %</td>
+            <td>17,28 %</td>
+            <td>17,01 %</td>
+        </tr>
+        <tr style="background-color: #f8d7da;">
+            <td><strong>Julio</strong></td>
+            <td>59,84 %</td>
+            <td>21,71 %</td>
+            <td><strong>18,45 %</strong></td>
+        </tr>
+        <tr>
+            <td>Agosto</td>
+            <td>68,07 %</td>
+            <td>18,87 %</td>
+            <td>13,06 %</td>
+        </tr>
+        <tr>
+            <td>Septiembre</td>
+            <td>73,81 %</td>
+            <td>16,43 %</td>
+            <td>9,76 %</td>
+        </tr>
+        <tr style="background-color: #d4edda;">
+            <td><strong>Octubre</strong></td>
+            <td>76,79 %</td>
+            <td>14,84 %</td>
+            <td><strong>8,37 %</strong></td>
+        </tr>
+        <tr>
+            <td>Noviembre</td>
+            <td>71,08 %</td>
+            <td>16,62 %</td>
+            <td>12,30 %</td>
+        </tr>
+        <tr>
+            <td>Diciembre</td>
+            <td>69,00 %</td>
+            <td>18,14 %</td>
+            <td>12,86 %</td>
+        </tr>
+    </tbody>
+</table>
+
+<p style="font-size: 13px;">
+    Nota: la suma de los porcentajes de algunas filas
+    puede presentar pequeñas diferencias respecto
+    al 100 % debido al redondeo.
+</p>
+
+<p>
+    Los resultados muestran que el flag de vuelo
+    retrasado se activa en todos los meses del año,
+    aunque su frecuencia varía dependiendo del periodo
+    analizado.
+</p>
+
+<p>
+    Julio es el mes con mayor porcentaje de vuelos
+    retrasados, alcanzando un 18,45 %, seguido de
+    junio con un 17,01 %.
+</p>
+
+<p>
+    Por el contrario, octubre presenta los mejores
+    resultados de puntualidad, con únicamente un
+    8,37 % de vuelos retrasados y un 76,79 % de
+    vuelos adelantados.
+</p>
+
+<div style="display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+            text-align: center;">
+
+    <div style="flex: 1;
+                min-width: 200px;
+                background-color: #f8d7da;
+                border-left: 5px solid #df5355;
+                padding: 20px;
+                border-radius: 5px;">
+
+        <p>Mes con más vuelos retrasados (%)</p>
+
+        <h2 style="color: #a52b32; margin: 10px 0;">
+            18,45 %
+        </h2>
+
+        <strong>Julio</strong>
+
+    </div>
+
+    <div style="flex: 1;
+                min-width: 200px;
+                background-color: #d4edda;
+                border-left: 5px solid #599e48;
+                padding: 20px;
+                border-radius: 5px;">
+
+        <p>Mes con menos vuelos retrasados (%)</p>
+
+        <h2 style="color: #28743a; margin: 10px 0;">
+            8,37 %
+        </h2>
+
+        <strong>Octubre</strong>
+
+    </div>
+
+    <div style="flex: 1;
+                min-width: 200px;
+                background-color: #dce8f3;
+                border-left: 5px solid #315b85;
+                padding: 20px;
+                border-radius: 5px;">
+
+        <p>Diferencia entre ambos meses</p>
+
+        <h2 style="color: #315b85; margin: 10px 0;">
+            10,08
+        </h2>
+
+        <strong>Puntos porcentuales</strong>
+
+    </div>
+
+</div>
+
+<h4>4.5. Relación con mi hipótesis de trabajo</h4>
+
+<p>
+    Mi hipótesis inicial planteaba que durante los
+    meses de verano los vuelos presentan mayores
+    retrasos que durante el resto del año.
+</p>
+
+<p>
+    En la sección 4 del proyecto había analizado
+    esta hipótesis utilizando principalmente el
+    retraso medio de llegada de los vuelos.
+</p>
+
+<p>
+    Gracias al campo Flag de puntualidad, ahora
+    también he podido estudiar el porcentaje de
+    vuelos que supera el umbral de 15 minutos
+    de retraso.
+</p>
+
+<p>
+    Los resultados obtenidos respaldan mi hipótesis,
+    especialmente durante los meses de junio y julio,
+    que presentan los porcentajes más elevados
+    de vuelos retrasados.
+</p>
+
+<p>
+    Sin embargo, agosto presenta un porcentaje
+    inferior al de junio y julio, lo que demuestra
+    que el comportamiento de los retrasos no es
+    uniforme durante todos los meses de verano.
+</p>
+
+<p>
+    Considero interesante que julio vuelva a destacar
+    como el mes con peores resultados, tanto en el
+    análisis del retraso medio realizado anteriormente
+    como en este nuevo análisis de la proporción
+    de vuelos retrasados.
+</p>
+
+<h4>4.6. Conclusiones de la representación del Flag</h4>
+
+<p>
+    Mediante este ejercicio he comprobado que los
+    campos calculados permiten transformar los datos
+    originales en categorías que facilitan su análisis
+    y representación gráfica.
+</p>
+
+<p>
+    La utilización de barras apiladas al 100 % me ha
+    permitido comparar la puntualidad de los vuelos
+    entre diferentes meses, independientemente de
+    la cantidad de registros de cada periodo.
+</p>
+
+<p>
+    También he podido identificar claramente los
+    momentos en los que el flag de vuelo retrasado
+    se activa con mayor frecuencia, destacando
+    especialmente los meses de junio y julio.
+</p>
+
+<p>
+    Es importante tener en cuenta que los resultados
+    corresponden a la muestra depurada de 8.869 vuelos.
+    La exclusión de los valores atípicos puede reducir
+    el porcentaje de vuelos retrasados respecto
+    a la muestra original.
+</p>
+
+<p>
+    Finalmente, considero que este nuevo gráfico
+    complementa el análisis realizado en los apartados
+    anteriores y me permite comprender mejor la
+    evolución de la puntualidad de los vuelos
+    durante el año 2024.
+</p>
+
+<hr>
              <h3 id="punto3">3. Predicción de datos</h3>
 
                 <p>Pendiente de desarrollar.</p>
