@@ -2501,7 +2501,536 @@ END</code></pre>
 <hr>
              <h3 id="punto3">3. Predicción de datos</h3>
 
-                <p>Pendiente de desarrollar.</p>
+<div style="background-color: #dce8f3;
+            border-left: 5px solid #315b85;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;">
+
+    <strong style="color: #24496c;">Enunciado - Punto 5</strong>
+
+    <p style="margin-bottom: 0;">
+        Haz un pronóstico a futuro (Forecast) para el campo que
+        desees. Indica el horizonte de predicción que has escogido
+        (¿1 mes? ¿6 meses?) y comenta brevemente si el intervalo
+        de confianza es estrecho o amplio y qué implica.
+    </p>
+</div>
+
+<h4>Desarrollo de la actividad</h4>
+
+<h4>5.1. Objetivo del pronóstico</h4>
+
+<p>
+    Una vez realizadas las tareas de limpieza y procesamiento
+    de los datos, he utilizado la herramienta de pronóstico
+    (Forecast) de Tableau para realizar una estimación del
+    comportamiento futuro de los retrasos aéreos.
+</p>
+
+<p>
+    He seleccionado el campo <strong>Arr Delay</strong>,
+    que representa la diferencia en minutos entre la hora
+    prevista de llegada y la hora real de llegada de cada vuelo.
+</p>
+
+<p>
+    He escogido este campo porque está directamente relacionado
+    con mi hipótesis de trabajo sobre la variación de los
+    retrasos aéreos según la época del año.
+</p>
+
+<p>
+    Para realizar este análisis he utilizado la fuente de datos
+    depurada, en la que previamente he eliminado los valores
+    nulos y excluido los valores atípicos, conservando un total
+    de 8.869 registros.
+</p>
+
+<h4>5.2. Creación de la serie temporal</h4>
+
+<p>
+    En primer lugar, he creado una nueva hoja de trabajo en
+    Tableau con el nombre:
+</p>
+
+<p style="text-align: center; color: #315b85;">
+    <strong>S6 - Pronóstico de retrasos</strong>
+</p>
+
+<p>
+    A continuación, he configurado los campos necesarios
+    para representar la evolución mensual del retraso medio.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Elemento</th>
+            <th>Configuración</th>
+            <th>Finalidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Columnas</td>
+            <td>MES(Fl Date)</td>
+            <td>Representar la evolución temporal por meses.</td>
+        </tr>
+        <tr>
+            <td>Filas</td>
+            <td>PROM(Arr Delay)</td>
+            <td>Calcular el retraso medio mensual.</td>
+        </tr>
+        <tr>
+            <td>Tipo de gráfico</td>
+            <td>Líneas</td>
+            <td>Visualizar la evolución de los datos.</td>
+        </tr>
+        <tr>
+            <td>Periodo histórico</td>
+            <td>Enero - diciembre de 2024</td>
+            <td>Datos utilizados para generar el pronóstico.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    He utilizado el promedio en lugar de la suma porque
+    considero que representa mejor el comportamiento de
+    los vuelos y permite comparar meses con diferentes
+    cantidades de registros.
+</p>
+
+<h4>5.3. Configuración del Forecast</h4>
+
+<p>
+    Una vez creada la serie temporal, he activado la función
+    de pronóstico desde el menú de análisis de Tableau.
+</p>
+
+<p>
+    Posteriormente, he configurado las opciones del pronóstico
+    para establecer un horizonte de predicción de seis meses.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Parámetro</th>
+            <th>Configuración seleccionada</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Datos históricos</td>
+            <td>Enero a diciembre de 2024</td>
+        </tr>
+        <tr>
+            <td>Horizonte de predicción</td>
+            <td>6 meses</td>
+        </tr>
+        <tr>
+            <td>Periodo estimado</td>
+            <td>Enero a junio de 2025</td>
+        </tr>
+        <tr>
+            <td>Periodos históricos ignorados</td>
+            <td>Ninguno</td>
+        </tr>
+        <tr>
+            <td>Modelo de pronóstico</td>
+            <td>Automático</td>
+        </tr>
+        <tr>
+            <td>Intervalo de predicción</td>
+            <td>95 %</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    He escogido un horizonte de seis meses porque me permite
+    estudiar el comportamiento estimado de los retrasos
+    durante el primer semestre del año siguiente, sin
+    extender excesivamente la predicción teniendo en cuenta
+    que solamente dispongo de un año de datos históricos.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion6/ricardo/S6-CS14.png"
+         alt="Resumen del pronóstico generado por Tableau"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS14:</strong> Resumen del pronóstico,
+        horizonte de predicción y calidad de los resultados.
+    </figcaption>
+</figure>
+
+<h4>5.4. Modelo de predicción utilizado</h4>
+
+<p>
+    Tableau ha seleccionado automáticamente un modelo
+    basado en el suavizado exponencial.
+</p>
+
+<p>
+    Este método utiliza los datos históricos para generar
+    estimaciones futuras mediante la aplicación de
+    técnicas estadísticas.
+</p>
+
+<p>
+    Para conocer las características del modelo seleccionado,
+    he consultado la opción Describir pronóstico y he
+    accedido a la pestaña Modelos.
+</p>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion6/ricardo/S6-CS15.png"
+         alt="Características del modelo de pronóstico"
+         style="width: 90%; max-width: 1100px;">
+    <figcaption>
+        <strong>CS15:</strong> Características del modelo
+        de suavizado exponencial seleccionado por Tableau.
+    </figcaption>
+</figure>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Característica</th>
+            <th>Resultado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Método de predicción</td>
+            <td>Suavizado exponencial</td>
+        </tr>
+        <tr>
+            <td>Nivel del modelo</td>
+            <td>Aditivo</td>
+        </tr>
+        <tr>
+            <td>Tendencia</td>
+            <td>Ninguna</td>
+        </tr>
+        <tr>
+            <td>Estacionalidad</td>
+            <td>Ninguna</td>
+        </tr>
+        <tr>
+            <td>RMSE (raíz del error cuadrático medio)</td>
+            <td>1,889</td>
+        </tr>
+        <tr>
+            <td>MAE (error absoluto medio)</td>
+            <td>1,596</td>
+        </tr>
+        <tr>
+            <td>MAPE (error porcentual absoluto medio)</td>
+            <td>44,6 %</td>
+        </tr>
+        <tr>
+            <td>Calidad del pronóstico</td>
+            <td>Deficiente</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    Tableau indica que no dispone de suficientes datos
+    históricos para identificar un patrón estacional que
+    se repita cada doce meses.
+</p>
+
+<p>
+    Por este motivo, el modelo genera una estimación
+    constante durante los seis meses del pronóstico,
+    sin incorporar una tendencia creciente o decreciente
+    ni variaciones estacionales.
+</p>
+
+<h4>5.5. Representación gráfica del pronóstico</h4>
+
+<p>
+    Para facilitar la interpretación de los resultados,
+    he personalizado el gráfico añadiendo un título
+    descriptivo y modificando los nombres de los ejes.
+</p>
+
+<p>
+    Tableau diferencia automáticamente los datos históricos
+    de las estimaciones futuras mediante diferentes
+    tonalidades de azul.
+</p>
+
+<ul>
+    <li>
+        <strong>Azul oscuro:</strong> valores reales
+        correspondientes al año 2024.
+    </li>
+    <li>
+        <strong>Azul claro:</strong> valores estimados
+        para el primer semestre de 2025.
+    </li>
+    <li>
+        <strong>Zona sombreada:</strong> intervalo de
+        predicción asociado a los valores estimados.
+    </li>
+</ul>
+
+<figure style="text-align: center;">
+    <img src="img_end/seccion6/ricardo/S6-CS16.png"
+         alt="Pronóstico del retraso medio de enero a junio de 2025"
+         style="width: 95%; max-width: 1300px;">
+    <figcaption>
+        <strong>CS16:</strong> Gráfico definitivo del
+        pronóstico del retraso medio de los vuelos
+        entre enero y junio de 2025.
+    </figcaption>
+</figure>
+
+<h4>5.6. Resultados obtenidos</h4>
+
+<div style="display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;">
+
+    <div style="flex: 1;
+                min-width: 180px;
+                background-color: #dce8f3;
+                border-left: 5px solid #315b85;
+                padding: 20px;
+                text-align: center;
+                border-radius: 5px;">
+
+        Horizonte de predicción
+
+        <h2 style="color: #315b85; margin: 10px 0;">
+            6 meses
+        </h2>
+
+        <strong>Enero - junio de 2025</strong>
+    </div>
+
+    <div style="flex: 1;
+                min-width: 180px;
+                background-color: #d5ebdc;
+                border-left: 5px solid #4b9b59;
+                padding: 20px;
+                text-align: center;
+                border-radius: 5px;">
+
+        Retraso medio estimado
+
+        <h2 style="color: #23733a; margin: 10px 0;">
+            -5,47 min
+        </h2>
+
+        <strong>Llegada anticipada media</strong>
+    </div>
+
+    <div style="flex: 1;
+                min-width: 180px;
+                background-color: #fff0d5;
+                border-left: 5px solid #e5a13c;
+                padding: 20px;
+                text-align: center;
+                border-radius: 5px;">
+
+        Amplitud del intervalo
+
+        <h2 style="color: #a66a13; margin: 10px 0;">
+            7,41 min
+        </h2>
+
+        <strong>Incertidumbre considerable</strong>
+    </div>
+
+    <div style="flex: 1;
+                min-width: 180px;
+                background-color: #f8d7da;
+                border-left: 5px solid #dc5555;
+                padding: 20px;
+                text-align: center;
+                border-radius: 5px;">
+
+        Calidad del pronóstico
+
+        <h2 style="color: #b52c35; margin: 10px 0;">
+            Deficiente
+        </h2>
+
+        <strong>Histórico limitado</strong>
+    </div>
+
+</div>
+
+<p>
+    El resultado del pronóstico establece un retraso medio
+    estimado de -5,468 minutos durante el periodo comprendido
+    entre enero y junio de 2025.
+</p>
+
+<p>
+    Al tratarse de un valor negativo, significa que el modelo
+    estima que los vuelos llegarían, de media, aproximadamente
+    cinco minutos y medio antes de la hora prevista.
+</p>
+
+<p>
+    Sin embargo, esto no significa que todos los vuelos
+    vayan a llegar antes de tiempo, sino que se trata de
+    una estimación del comportamiento medio basada en
+    los datos históricos depurados.
+</p>
+
+<h4>5.7. Interpretación del intervalo de predicción</h4>
+
+<p>
+    Uno de los aspectos más importantes de un pronóstico
+    es conocer la incertidumbre asociada a sus resultados.
+</p>
+
+<p>
+    En este caso, Tableau ha generado un intervalo de
+    predicción del 95 %, con un margen de aproximadamente
+    3,703 minutos respecto al valor central estimado.
+</p>
+
+<table class="services-table">
+    <thead>
+        <tr>
+            <th>Indicador</th>
+            <th>Valor</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Límite inferior</td>
+            <td>-9,171 minutos</td>
+        </tr>
+        <tr>
+            <td>Valor estimado</td>
+            <td>-5,468 minutos</td>
+        </tr>
+        <tr>
+            <td>Límite superior</td>
+            <td>-1,765 minutos</td>
+        </tr>
+        <tr>
+            <td>Amplitud total</td>
+            <td>7,406 minutos</td>
+        </tr>
+    </tbody>
+</table>
+
+<div style="background-color: #fff0d5;
+            border-left: 5px solid #e5a13c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;">
+
+    <strong>Interpretación del intervalo</strong>
+
+    <p>
+        Considero que el intervalo de predicción es
+        relativamente amplio en comparación con el valor
+        estimado y las variaciones mensuales observadas.
+    </p>
+
+    <p>
+        Esto implica que existe una incertidumbre considerable
+        sobre los valores futuros y que el pronóstico debe
+        interpretarse como una aproximación, no como una
+        predicción exacta.
+    </p>
+
+    <p style="margin-bottom: 0;">
+        Un intervalo más estrecho indicaría una menor
+        incertidumbre en las estimaciones del modelo.
+    </p>
+</div>
+
+<h4>5.8. Relación con mi hipótesis de trabajo</h4>
+
+<p>
+    Mi hipótesis inicial planteaba que durante los meses
+    de verano los vuelos presentan mayores retrasos
+    que durante el resto del año.
+</p>
+
+<p>
+    En los análisis anteriores he podido comprobar que
+    julio destaca como el mes con mayor retraso medio
+    en la muestra original y con mayor porcentaje de
+    vuelos retrasados en la muestra depurada.
+</p>
+
+<p>
+    Sin embargo, el modelo de pronóstico no ha podido
+    identificar un comportamiento estacional debido a
+    que solamente dispone de doce meses de datos históricos.
+</p>
+
+<p>
+    Además, el horizonte seleccionado finaliza en junio
+    de 2025, por lo que no incluye los meses de julio
+    y agosto.
+</p>
+
+<p>
+    Por tanto, este pronóstico no me permite confirmar
+    si el comportamiento observado durante el verano
+    de 2024 volvería a repetirse en 2025.
+</p>
+
+<p>
+    Para realizar un análisis predictivo más completo,
+    sería interesante disponer de datos correspondientes
+    a varios años y comprobar si los patrones de retrasos
+    se repiten durante las mismas épocas.
+</p>
+
+<h4>5.9. Conclusiones del análisis predictivo</h4>
+
+<p>
+    Mediante este ejercicio he aprendido a utilizar las
+    herramientas de análisis predictivo de Tableau para
+    generar estimaciones futuras a partir de datos históricos.
+</p>
+
+<p>
+    También he comprobado que la calidad de un pronóstico
+    depende de la cantidad de datos disponibles, de sus
+    características y de la capacidad del modelo para
+    identificar patrones.
+</p>
+
+<p>
+    En este caso, la calidad del pronóstico es deficiente
+    y el intervalo de predicción es relativamente amplio,
+    por lo que considero que los resultados tienen un
+    carácter principalmente orientativo.
+</p>
+
+<p>
+    También debo tener en cuenta que la exclusión de los
+    valores atípicos ha modificado la distribución de los
+    retrasos y puede provocar que el modelo estime unos
+    resultados de puntualidad más favorables que los que
+    se obtendrían utilizando la muestra original.
+</p>
+
+<p>
+    Finalmente, considero que el análisis predictivo
+    es una herramienta útil dentro del Big Data, siempre
+    que se conozcan las limitaciones de los datos y se
+    interpreten los resultados de forma crítica.
+</p>
 
                 <hr>
 
