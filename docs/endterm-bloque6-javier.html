@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/>
+<title>GRUPO 5: Limpieza, Procesado y Analisis - Javier</title>
+<link href="img/logo.png" rel="icon" type="image/png"/>
+<link href="css/estilos.css" rel="stylesheet"/>
+<style>
+#seccion-6-javier {width: 100%; max-width: none; min-width: 0; box-sizing: border-box;}
+#seccion-6-javier .javier-section {border-top: 1px solid #bec5cb; padding-top: 1rem; margin-top: 1.7rem;}
+#seccion-6-javier .javier-enunciado {background: #f9e1d6; border-left: 4px solid #de7b5a; padding: 11px 15px; margin: 12px 0; border-radius: 3px;}
+#seccion-6-javier .javier-enunciado strong {color:#a95135;}
+#seccion-6-javier .javier-enunciado p {margin: 6px 0 0;}
+#seccion-6-javier .javier-figure {width:95%; max-width:100%; text-align:left; margin:18px 0 23px;}
+#seccion-6-javier .javier-figure img {display:block; width:100%; max-width:100%; height:auto; margin:0; box-sizing:border-box; background:#fff; padding:3px; border:2px solid #777f87; border-radius:3px; box-shadow:0 3px 10px rgba(21, 29, 38, .23);}
+#seccion-6-javier .javier-figure figcaption {margin:8px 0 0; font-size:.9rem; color:#4f5963;}
+#seccion-6-javier .javier-table-wrap {width:95%; max-width:100%; overflow-x:auto; margin:10px 0 12px;}
+#seccion-6-javier .javier-table-wrap table {width: 100%; border-collapse: collapse;}
+#seccion-6-javier .javier-table-wrap th,
+#seccion-6-javier .javier-table-wrap td {padding: 8px 10px; border: 1px solid #7a7f85; vertical-align: top; font-size: .88em; line-height: 1.4;}
+#seccion-6-javier .javier-table-wrap th {background: #edf1f4; text-align:left;}
+#seccion-6-javier .javier-download {background:#f9e1d6; border: 1px solid #de7b5a; text-align:center; padding:20px; border-radius:7px;}
+#seccion-6-javier .javier-download a {display:inline-block; padding:11px 19px; background:#edb19a; color:#542d20; border:1px solid #d88b70; border-radius:5px; text-decoration:none; font-weight:bold;}
+#seccion-6-javier .javier-note {font-size:.9rem; color:#58616b;}
+#seccion-6-javier .javier-subtitle {margin: 16px 0 8px; font-size: 1.02rem;}
+#seccion-6-javier .javier-code {background:#f5f5f5; border: 1px solid #d8d8d8; padding: 12px 14px; font-family: Consolas, monospace; white-space: pre-wrap;}
+#seccion-6-javier ul {margin-top: .4rem;}
+
+#seccion-6-javier p code, #seccion-6-javier li code {font: inherit; background: none; padding: 0; border: 0;}
+#seccion-6-javier li u {text-underline-offset: 3px; text-decoration-thickness: 1px;}
+/* En los parrafos, los elementos resaltados solo van subrayados. */
+#seccion-6-javier p u {color:inherit; font:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;}
+
+
+/* Ampliacion de capturas compatible con GitHub Pages (sin librerias). */
+#seccion-6-javier .javier-zoom-link {display:block; width:100%; text-decoration:none; cursor:zoom-in;}
+#seccion-6-javier .javier-zoom-link img {transition:box-shadow .16s ease;}
+#seccion-6-javier .javier-zoom-link:hover img {box-shadow:0 5px 16px rgba(21,29,38,.32);}
+#seccion-6-javier .javier-zoom-link:focus-visible img {outline:3px solid #ba6e54; outline-offset:3px;}
+.javier-lightbox {box-sizing:border-box; width:min(95vw,1540px); max-width:1540px; max-height:93vh; padding:48px 20px 20px; border:2px solid #777f87; border-radius:8px; background:#fff; color:#28313a; box-shadow:0 18px 52px rgba(0,0,0,.35); overflow:auto;}
+.javier-lightbox::backdrop {background:rgba(18,24,31,.82);}
+.javier-lightbox > img {display:block; width:auto; max-width:100%; height:auto; max-height:calc(93vh - 135px); object-fit:contain; margin:0 auto;}
+.javier-lightbox .javier-lightbox-close {position:absolute; top:8px; right:10px; width:36px; height:36px; padding:0; border:1px solid #c9c1bc; border-radius:5px; background:#f9e1d6; color:#5f3a2c; font-size:25px; line-height:1; cursor:pointer;}
+.javier-lightbox .javier-lightbox-footer {display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; margin-top:13px; font-size:.92rem; color:#4f5963;}
+.javier-lightbox .javier-lightbox-footer a {color:#924e3c; text-decoration:underline; text-underline-offset:2px;}
+@media (max-width:800px) {
+  #seccion-6-javier .javier-figure,
+  #seccion-6-javier .javier-table-wrap {width:100%;}
+}
+@media (max-width:700px) {.javier-lightbox {padding:43px 10px 13px;} .javier-lightbox > img {max-height:calc(93vh - 150px);}}
+
+
+/* Ajustes especificos de la seccion 6. Sin elementos decorativos innecesarios. */
+body {font-family:Arial, Helvetica, sans-serif; color:#27313b;}
+#seccion-6-javier {max-width:100%; min-width:0;}
+#seccion-6-javier p {line-height:1.63;}
+#seccion-6-javier .javier-section {scroll-margin-top:24px;}
+#seccion-6-javier h2 {margin-bottom:5px;}
+#seccion-6-javier h3 {line-height:1.3;}
+#seccion-6-javier .javier-figure {width:95%; max-width:1250px;}
+#seccion-6-javier .javier-figure.story-figure {width:98%; max-width:1390px;}
+#seccion-6-javier .javier-figure img {width:100%; padding:3px; border:1px solid #9faab3; box-shadow:0 3px 12px rgba(27,38,47,.13);}
+#seccion-6-javier .javier-table-wrap {width:95%; max-width:1150px;}
+#seccion-6-javier .javier-enunciado {background:#f9e1d6; border-left:4px solid #de7b5a;}
+#seccion-6-javier .javier-enunciado strong {color:#a95135;}
+#seccion-6-javier .s6-intro {max-width:1050px;}
+#seccion-6-javier .s6-summary {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:1150px; margin:22px 0;}
+#seccion-6-javier .s6-summary > div {background:#f5f7f9; border:1px solid #c8d0d6; padding:15px 18px;}
+#seccion-6-javier .s6-summary .s6-num {display:block; font-size:1.8rem; font-weight:700; color:#253d50; line-height:1.2; margin-bottom:5px;}
+#seccion-6-javier .s6-summary .s6-label {font-size:.92rem; color:#485865;}
+#seccion-6-javier .s6-code {background:#f7f8f9; border:1px solid #c6cdd3; padding:15px 18px; overflow-x:auto; width:95%; max-width:850px; box-sizing:border-box; line-height:1.6;}
+#seccion-6-javier .s6-code code {font-family:Consolas,'Courier New',monospace; white-space:pre; font-size:.95rem;}
+#seccion-6-javier .s6-steps {max-width:1050px;}
+#seccion-6-javier .s6-index {border-top:1px solid #d3dae0; border-bottom:1px solid #d3dae0; padding:12px 0; margin:18px 0 24px;}
+#seccion-6-javier .s6-index a {color:#8e503d; text-decoration:underline; text-underline-offset:2px; margin-right:12px; display:inline-block; padding:2px 0;}
+#seccion-6-javier .s6-image-pending {display:none; min-height:230px; padding:18px; background:#f7f9fa; border:1px dashed #9caab5; color:#54616b; align-items:center; justify-content:center; text-align:center; box-sizing:border-box;}
+#seccion-6-javier .s6-image-pending code {display:block; margin-top:7px; color:#515f69; white-space:normal; overflow-wrap:anywhere;}
+#seccion-6-javier .s6-note {color:#55616a; font-size:.92rem;}
+#seccion-6-javier .s6-download {background:#f9e1d6; border:1px solid #de7b5a; text-align:left; padding:18px 20px; max-width:980px;}
+#seccion-6-javier .s6-download a {display:inline-block; margin-top:7px; padding:10px 16px; background:#edb19a; border:1px solid #d88b70; color:#542d20; font-weight:bold; text-decoration:none; border-radius:4px;}
+#seccion-6-javier .s6-download a:hover {background:#e8a88d;}
+#seccion-6-javier .s6-story-table {width:95%; max-width:1150px;}
+#seccion-6-javier p u, #seccion-6-javier li u {color:inherit; font:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;}
+@media (max-width:900px) {#seccion-6-javier .s6-summary {grid-template-columns:1fr;} #seccion-6-javier .javier-figure, #seccion-6-javier .javier-figure.story-figure, #seccion-6-javier .javier-table-wrap {width:100%;}}
+@media (max-width:600px) {#seccion-6-javier .s6-index a {margin-right:8px;} #seccion-6-javier .s6-num {font-size:1.45rem;} }
+
+</style>
+</head>
+<body class="page-index">
+<header>
+<div>
+<a href="index.html">
+<img alt="grupo5" class="logo_index" src="img/logo.png"/>
+</a>
+</div>
+<div class="header-title">
+<h2>GRUPO 5: RETO BIG DATA</h2>
+</div>
+<div class="header-users">
+<div class="user_loged_box">
+<p>Javier Rueda Jiménez</p>
+<p>Fernando Arroyo Almodóvar</p>
+<p>Ricardo Corral Valderas</p>
+</div>
+</div>
+</header>
+<div class="main-container">
+<aside class="sidebar" id="sidebar">
+<button aria-controls="sidebar" aria-expanded="true" class="sidebar-toggle" id="sidebarToggle">
+<span aria-hidden="true" class="toggle-icon">
+<svg aria-hidden="true" focusable="false" viewbox="0 0 24 24">
+<path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+</svg>
+</span>
+</button>
+<nav class="sidebar-nav"></nav>
+</aside>
+<main class="content">
+<section id="seccion-6-javier">
+<h2>Sección 6 - Limpieza, Procesado y Análisis</h2>
+<h3>Javier Rueda Jiménez</h3>
+<p class="s6-intro">Análisis individual de vuelos comerciales en Estados Unidos durante 2024 mediante Tableau Desktop. El objetivo es detectar problemas de calidad en los datos, tratarlos, clasificar los retrasos de llegada y explorar su evolución futura.</p>
+<p>Se trabaja con una muestra de <u>10.000 registros</u> del fichero <u>flight_data_2024_sample.csv</u>. Los resultados de la limpieza se obtienen mediante filtros de Tableau, manteniendo el CSV original.</p>
+<div aria-label="Resumen del conjunto de datos" class="s6-summary">
+<div><span class="s6-num">10.000</span><span class="s6-label">Registros iniciales</span></div>
+<div><span class="s6-num">9.836</span><span class="s6-label">Registros tras gestionar nulos</span></div>
+<div><span class="s6-num">9.761</span><span class="s6-label">Registros tras gestionar outliers</span></div>
+</div>
+<nav aria-label="Apartados de la sección 6" class="s6-index">
+<a href="#punto1">6.1 Nulos</a><a href="#punto2">6.2 Outliers</a><a href="#punto3">6.3 FLAG</a><a href="#punto4">6.4 Gráfico</a><a href="#punto5">6.5 Forecast</a><a href="#punto6">6.6 Story</a>
+</nav>
+<section class="javier-section" id="punto1">
+<h3>6.1. Detección y tratamiento de valores nulos</h3>
+<div class="javier-enunciado"><strong>Enunciado</strong><p>Selecciona un campo de los datos y cuenta cuántos valores nulos tiene. Elimínalos (o gestiónalos como consideres oportuno). Si el campo no tiene nulos, explica de manera teórica cómo lo harías.</p></div>
+<h4>Desarrollo de la actividad</h4>
+<p>He seleccionado <u>Arr Delay</u>, que recoge el retraso de llegada en minutos. Al comprobar los 10.000 registros originales, he detectado <u>164 valores nulos</u>, equivalentes al 1,64 % de la muestra.</p>
+<p>Para gestionar estos registros he aplicado un filtro que excluye los valores nulos del conjunto utilizado para el análisis. El fichero CSV original permanece intacto y el subconjunto filtrado contiene <u>9.836 registros válidos</u>.</p>
+<div class="javier-table-wrap"><table><thead><tr><th>Indicador</th><th>Antes del filtrado</th><th>Después del filtrado</th></tr></thead><tbody>
+<tr><td>Registros</td><td>10.000</td><td>9.836</td></tr>
+<tr><td>Nulos en Arr Delay</td><td>164</td><td>0</td></tr>
+<tr><td>Porcentaje de nulos</td><td>1,64 %</td><td>0 %</td></tr>
+</tbody></table></div><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/01_conteo_nulos_arr_delay.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="01. Detección inicial de 164 valores nulos en Arr Delay." decoding="async" loading="lazy" src="img_end/seccion6/javier/01_conteo_nulos_arr_delay.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>01_conteo_nulos_arr_delay.png</code></div></div>
+<figcaption>01. Detección inicial de 164 valores nulos en Arr Delay.</figcaption>
+</figure><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/02_gestion_nulos_arr_delay.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="02. Comprobación de la gestión de valores nulos mediante el filtrado en Tableau." decoding="async" loading="lazy" src="img_end/seccion6/javier/02_gestion_nulos_arr_delay.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>02_gestion_nulos_arr_delay.png</code></div></div>
+<figcaption>02. Comprobación de la gestión de valores nulos mediante el filtrado en Tableau.</figcaption>
+</figure>
+<p>El resultado queda representado en la página «Valores nulos» de la Story mediante una comparación entre la situación inicial y la posterior al filtrado.</p>
+
+</section>
+<section class="javier-section" id="punto2">
+<h3>6.2. Detección y limpieza de outliers</h3>
+<div class="javier-enunciado"><strong>Enunciado</strong><p>Detecta los Outliers en un campo seleccionado de tu dataset. Indica cuál es el límite escogido y da algunos ejemplos de los casos. Una vez detectados elimina los Outliers directamente desde la fuente de datos.</p></div>
+<h4>Detección de valores extremos</h4>
+<p>He analizado de nuevo el campo <u>Arr Delay</u>. El histograma permite comprobar que la mayor parte de los vuelos presenta retrasos de llegada relativamente próximos a cero, mientras que existe una cola de valores extremos muy elevados.</p>
+<p>Como criterio de depuración he elegido un <u>límite operativo de 240 minutos (4 horas)</u>. Para este ejercicio se consideran outliers los retrasos <u>superiores</u> a dicho valor. No se trata de un límite calculado mediante IQR, sino de un umbral seleccionado y explicitado para evitar que retrasos excepcionalmente elevados dominen el análisis.</p><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/03_histograma_arr_delay.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="03. Histograma de los retrasos de llegada antes del tratamiento de outliers." decoding="async" loading="lazy" src="img_end/seccion6/javier/03_histograma_arr_delay.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>03_histograma_arr_delay.png</code></div></div>
+<figcaption>03. Histograma de los retrasos de llegada antes del tratamiento de outliers.</figcaption>
+</figure>
+
+<h4>Ejemplos y tratamiento</h4>
+<p>He identificado <u>75 vuelos con Arr Delay superior a 240 minutos</u>, lo que representa el 0,75 % de los 10.000 registros iniciales. Entre los casos revisados se encuentran retrasos de 742, 838, 975 y hasta <u>2.014 minutos</u>.</p><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/04_recuento_outliers_arr_delay.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="04. Recuento de los retrasos superiores al límite de 240 minutos." decoding="async" loading="lazy" src="img_end/seccion6/javier/04_recuento_outliers_arr_delay.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>04_recuento_outliers_arr_delay.png</code></div></div>
+<figcaption>04. Recuento de los retrasos superiores al límite de 240 minutos.</figcaption>
+</figure>
+<div class="javier-table-wrap"><table><thead><tr><th>Ejemplo de retraso</th><th>Comparación con el umbral</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>742 minutos</td><td>742 &gt; 240</td><td>Valor atípico</td></tr>
+<tr><td>838 minutos</td><td>838 &gt; 240</td><td>Valor atípico</td></tr>
+<tr><td>975 minutos</td><td>975 &gt; 240</td><td>Valor atípico</td></tr>
+<tr><td>2.014 minutos</td><td>2.014 &gt; 240</td><td>Valor extremo máximo identificado</td></tr>
+</tbody></table></div><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/05_ejemplos_outliers_arr_delay.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="05. Ejemplos de registros con retrasos de llegada extremos." decoding="async" loading="lazy" src="img_end/seccion6/javier/05_ejemplos_outliers_arr_delay.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>05_ejemplos_outliers_arr_delay.png</code></div></div>
+<figcaption>05. Ejemplos de registros con retrasos de llegada extremos.</figcaption>
+</figure>
+<p>He utilizado una <u>copia de la fuente de datos</u> y un filtro de fuente sobre Arr Delay para excluir los registros con retrasos superiores a 240 minutos. Esto permite continuar con una muestra depurada sin alterar los datos originales.</p>
+<p>Tras excluir primero los 164 registros nulos y después los 75 outliers, el análisis conserva <u>9.761 registros</u>. La comprobación posterior muestra un retraso máximo de 240 minutos.</p><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/06_verificacion_limpieza_outliers.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="06. Verificación del límite máximo tras excluir los valores extremos." decoding="async" loading="lazy" src="img_end/seccion6/javier/06_verificacion_limpieza_outliers.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>06_verificacion_limpieza_outliers.png</code></div></div>
+<figcaption>06. Verificación del límite máximo tras excluir los valores extremos.</figcaption>
+</figure>
+
+
+
+</section>
+<section class="javier-section" id="punto3">
+<h3>6.3. Creación de un campo FLAG de retrasos</h3>
+<div class="javier-enunciado"><strong>Enunciado</strong><p>Crea un campo flag que clasifique cada registro en dos o tres categorías según un umbral que justifiques (por ejemplo, el U.S. DOT considera un vuelo retrasado a partir de 15 minutos de retraso, es un umbral oficial que podéis usar directamente). Explica su nombre, qué significa, el umbral escogido y cómo lo has creado.</p></div>
+<h4>Desarrollo de la actividad</h4>
+<p>En Tableau he creado el campo calculado <u>FLAG - Retraso 15 min</u> a partir de <u>Arr Delay</u>. El umbral escogido es de <u>15 minutos</u>, empleado como criterio de puntualidad en el sector aéreo. Así, los vuelos con 15 minutos o más de retraso se clasifican como «Retrasado» y los demás como «Puntual o adelantado».</p>
+<p>La fórmula utilizada es:</p>
+<pre class="s6-code"><code>IF ISNULL([Arr Delay]) THEN "Sin dato"
+ELSEIF [Arr Delay] &gt;= 15 THEN "Retrasado"
+ELSE "Puntual o adelantado"
+END</code></pre><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/07_flag_retrasos_calculo.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="07. Fórmula del campo calculado FLAG - Retraso 15 min." decoding="async" loading="lazy" src="img_end/seccion6/javier/07_flag_retrasos_calculo.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>07_flag_retrasos_calculo.png</code></div></div>
+<figcaption>07. Fórmula del campo calculado FLAG - Retraso 15 min.</figcaption>
+</figure>
+<p>La categoría «Sin dato» contempla expresamente los registros sin retraso de llegada. En el análisis filtrado ya no aparecen esos valores nulos, por lo que las dos categorías relevantes para el recuento final son las siguientes:</p>
+<div class="javier-table-wrap"><table><thead><tr><th>Categoría</th><th>Criterio</th><th>Vuelos en la muestra depurada</th></tr></thead><tbody>
+<tr><td>Puntual o adelantado</td><td>Arr Delay inferior a 15 minutos</td><td>7.717</td></tr>
+<tr><td>Retrasado</td><td>Arr Delay mayor o igual a 15 minutos</td><td>2.044</td></tr>
+<tr><td>Total</td><td>Registros tras la limpieza</td><td>9.761</td></tr>
+</tbody></table></div><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/08_resultados_flag_retrasos.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="08. Recuento de vuelos por categoría de puntualidad." decoding="async" loading="lazy" src="img_end/seccion6/javier/08_resultados_flag_retrasos.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>08_resultados_flag_retrasos.png</code></div></div>
+<figcaption>08. Recuento de vuelos por categoría de puntualidad.</figcaption>
+</figure>
+<p>Este campo facilita identificar la puntualidad de los vuelos y comparar su distribución a lo largo del año.</p>
+
+</section>
+<section class="javier-section" id="punto4">
+<h3>6.4. Representación gráfica de la FLAG</h3>
+<div class="javier-enunciado"><strong>Enunciado</strong><p>Muestra la flag en un gráfico. Hay que poder ver claramente en qué momentos ha saltado el flag.</p></div>
+<h4>Desarrollo de la actividad</h4>
+<p>He elaborado un <u>gráfico de barras apiladas por meses</u> a partir de la fecha del vuelo (<u>Fl Date</u>) y el campo calculado «FLAG - Retraso 15 min». Cada barra muestra el recuento mensual de vuelos, separado en dos colores.</p>
+<div class="javier-table-wrap"><table><thead><tr><th>Color</th><th>Categoría</th><th>Interpretación</th></tr></thead><tbody>
+<tr><td>Verde</td><td>Puntual o adelantado</td><td>Vuelo con menos de 15 minutos de retraso de llegada.</td></tr>
+<tr><td>Rojo</td><td>Retrasado</td><td>Vuelo con 15 minutos o más de retraso de llegada.</td></tr>
+</tbody></table></div>
+<p>El gráfico permite comprobar que <u>julio es el mes con mayor número absoluto de vuelos retrasados</u> de la muestra utilizada. La comparación de las franjas rojas y verdes facilita reconocer en qué periodos se concentra una mayor incidencia de retrasos.</p>
+<p>El conjunto depurado registra <u>2.044 vuelos retrasados</u> y <u>7.717 puntuales o adelantados</u>. Estos resultados corresponden a la muestra analizada y no deben extrapolarse directamente a todos los vuelos de Estados Unidos.</p><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/09_flag_retrasos_por_mes.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="09. Evolución mensual de los vuelos según la FLAG de retrasos." decoding="async" loading="lazy" src="img_end/seccion6/javier/09_flag_retrasos_por_mes.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>09_flag_retrasos_por_mes.png</code></div></div>
+<figcaption>09. Evolución mensual de los vuelos según la FLAG de retrasos.</figcaption>
+</figure>
+
+</section>
+<section class="javier-section" id="punto5">
+<h3>6.5. Pronóstico de retrasos (Forecast)</h3>
+<div class="javier-enunciado"><strong>Enunciado</strong><p>Haz un pronóstico a futuro (Forecast) para el campo que desees. Indica el horizonte de predicción que has escogido (¿1 mes? ¿6 meses?) y comenta brevemente si el intervalo de confianza es estrecho o amplio y qué implica.</p></div>
+<h4>Desarrollo de la actividad</h4>
+<p>He utilizado la fecha del vuelo <u>Fl Date</u>, agrupada por semanas, y el <u>promedio de Arr Delay</u> para analizar la evolución temporal de los retrasos de llegada. Sobre esta serie he aplicado la herramienta de pronóstico de Tableau.</p>
+<p>El horizonte seleccionado es de <u>cuatro semanas</u> posteriores a los datos disponibles de 2024. En la visualización, la línea azul oscura representa los valores reales y la zona azul clara corresponde a la estimación futura y su intervalo de predicción.</p><figure class="javier-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/10_forecast_retrasos_4_semanas.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="10. Pronóstico del retraso medio semanal para las cuatro semanas siguientes." decoding="async" loading="lazy" src="img_end/seccion6/javier/10_forecast_retrasos_4_semanas.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>10_forecast_retrasos_4_semanas.png</code></div></div>
+<figcaption>10. Pronóstico del retraso medio semanal para las cuatro semanas siguientes.</figcaption>
+</figure>
+
+<h4>Interpretación</h4>
+<p>El <u>intervalo de predicción es amplio</u>, por lo que la evolución futura no puede determinarse con precisión a partir de esta muestra. El pronóstico sirve como aproximación exploratoria y no como garantía de que los retrasos vayan a comportarse exactamente como indica la línea estimada.</p>
+<p>La variabilidad del retraso medio a lo largo de 2024 y la limitada cantidad de datos históricos aconsejan interpretar la predicción con cautela.</p>
+</section>
+<section class="javier-section" id="punto6">
+<h3>6.6. Story individual y conclusiones</h3>
+<div class="javier-enunciado"><strong>Enunciado</strong><p>Añade los gráficos anteriores a la story. Añade una página de inicio y conclusiones propias.</p></div>
+<h4>Organización de la presentación</h4>
+<p>He creado una <u>Story individual de ocho páginas</u> para presentar el trabajo en un orden que permita seguir el proceso completo: desde los datos de partida hasta las conclusiones obtenidas.</p>
+<div class="javier-table-wrap s6-story-table"><table><thead><tr><th>Orden</th><th>Página de la Story</th><th>Finalidad</th></tr></thead><tbody>
+<tr><td>1</td><td>Portada</td><td>Presentar el proyecto y su contexto.</td></tr>
+<tr><td>2</td><td>Objetivo</td><td>Explicar qué se analiza y con qué propósito.</td></tr>
+<tr><td>3</td><td>Valores nulos</td><td>Mostrar la detección y el tratamiento de los valores ausentes.</td></tr>
+<tr><td>4</td><td>Detección de outliers</td><td>Visualizar la distribución y los casos extremos.</td></tr>
+<tr><td>5</td><td>Tratamiento de outliers</td><td>Comparar la situación anterior y posterior al filtro.</td></tr>
+<tr><td>6</td><td>Clasificación de vuelos - FLAG</td><td>Representar la puntualidad y los retrasos por meses.</td></tr>
+<tr><td>7</td><td>Pronóstico de cuatro semanas</td><td>Explorar la predicción del retraso medio.</td></tr>
+<tr><td>8</td><td>Conclusiones</td><td>Resumir los resultados más importantes.</td></tr>
+</tbody></table></div>
+<p>El orden de la presentación está pensado para que el resultado de cada etapa conduzca a la siguiente. La portada sitúa el tema y el objetivo delimita el trabajo; después se muestra la detección y limpieza de datos, la clasificación de vuelos mediante la FLAG y el pronóstico de cuatro semanas. La última página reúne las conclusiones principales. De este modo, la Story explica el proceso sin convertirse en una sucesión de hojas independientes.</p>
+<h4>Capturas de la presentación</h4>
+<p>Las siguientes ocho capturas muestran la Story individual completa en el mismo orden en el que se presenta en Tableau. He mantenido un diseño sencillo, con texto legible, gráficos amplios y comparaciones visuales donde aportan claridad. Las imágenes se pueden ampliar pulsando sobre ellas.</p><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/portada.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="01. Portada de la Story: presentación del análisis de vuelos en Estados Unidos durante 2024." decoding="async" loading="lazy" src="img_end/seccion6/javier/portada.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>portada.png</code></div></div>
+<figcaption>01. Portada de la Story: presentación del análisis de vuelos en Estados Unidos durante 2024.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/objetivo.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="02. Objetivo: datos utilizados, proceso de trabajo y finalidad del análisis." decoding="async" loading="lazy" src="img_end/seccion6/javier/objetivo.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>objetivo.png</code></div></div>
+<figcaption>02. Objetivo: datos utilizados, proceso de trabajo y finalidad del análisis.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/nulos.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="03. Valores nulos: comparación entre los 164 detectados y los 0 restantes tras el filtrado." decoding="async" loading="lazy" src="img_end/seccion6/javier/nulos.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>nulos.png</code></div></div>
+<figcaption>03. Valores nulos: comparación entre los 164 detectados y los 0 restantes tras el filtrado.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/deteccionoutliers.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="04. Detección de outliers: distribución de los retrasos y presencia de valores extremos." decoding="async" loading="lazy" src="img_end/seccion6/javier/deteccionoutliers.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>deteccionoutliers.png</code></div></div>
+<figcaption>04. Detección de outliers: distribución de los retrasos y presencia de valores extremos.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/tratamientooutliers.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="05. Tratamiento de outliers: comparación antes y después de excluir 75 retrasos superiores a 240 minutos." decoding="async" loading="lazy" src="img_end/seccion6/javier/tratamientooutliers.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>tratamientooutliers.png</code></div></div>
+<figcaption>05. Tratamiento de outliers: comparación antes y después de excluir 75 retrasos superiores a 240 minutos.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/flags.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="06. Clasificación FLAG: evolución mensual de los vuelos puntuales o adelantados y retrasados." decoding="async" loading="lazy" src="img_end/seccion6/javier/flags.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>flags.png</code></div></div>
+<figcaption>06. Clasificación FLAG: evolución mensual de los vuelos puntuales o adelantados y retrasados.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/forecast.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="07. Forecast: pronóstico de cuatro semanas e intervalo de predicción." decoding="async" loading="lazy" src="img_end/seccion6/javier/forecast.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>forecast.png</code></div></div>
+<figcaption>07. Forecast: pronóstico de cuatro semanas e intervalo de predicción.</figcaption>
+</figure><figure class="javier-figure story-figure">
+<a class="javier-zoom-link" href="img_end/seccion6/javier/conclusiones.png" rel="noopener noreferrer" target="_blank" title="Pulsar para ampliar la captura">
+<img alt="08. Conclusiones: resumen de los resultados de limpieza, clasificación y pronóstico." decoding="async" loading="lazy" src="img_end/seccion6/javier/conclusiones.png"/>
+</a>
+<div class="s6-image-pending" role="note"><div>Captura no encontrada en la carpeta indicada<code>conclusiones.png</code></div></div>
+<figcaption>08. Conclusiones: resumen de los resultados de limpieza, clasificación y pronóstico.</figcaption>
+</figure>
+
+
+
+<h4>Conclusiones finales</h4>
+<p>El proceso de limpieza ha permitido trabajar con <u>9.761 registros</u> tras gestionar los valores nulos y los retrasos extremos superiores al límite definido. Esta depuración mejora la consistencia del conjunto utilizado para los cálculos posteriores.</p>
+<p>La FLAG de puntualidad ha permitido clasificar los vuelos: <u>7.717 puntuales o adelantados</u> y <u>2.044 retrasados</u>. La visualización mensual muestra que julio concentra el mayor número de vuelos retrasados en la muestra.</p>
+<p>Finalmente, el Forecast ha ofrecido una estimación del retraso medio para cuatro semanas. El intervalo de predicción amplio recuerda que los resultados son orientativos y dependen de la variabilidad observada en los datos disponibles.</p>
+<p>En conjunto, la Sección 6 demuestra cómo la <u>limpieza, el procesado y el análisis</u> permiten convertir un fichero de registros de vuelos en información interpretable, respetando las limitaciones de la muestra.</p>
+<h4>Guardado y descarga del trabajo</h4>
+<p>El libro de trabajo empaquetado incluye las hojas, los dashboards y la Story individual. Puedes descargarlo desde el siguiente enlace.</p>
+<div class="s6-download"><strong>Proyecto Tableau - Sección 6, Javier Rueda Jiménez</strong>
+<p>Abre el proyecto completo en Tableau Desktop.</p>
+<a download="" href="img_end/seccion6/javier/seccion6_JavierRuedaJimenez.twbx">Descargar libro de Tableau (.twbx)</a>
+</div>
+</section>
+</section>
+</main>
+</div>
+<script>
+/* Si una captura falta en la carpeta del proyecto, mostramos su nombre sin imagen rota. */
+(() => {
+  document.querySelectorAll('#seccion-6-javier .javier-figure').forEach(figure => {
+    const image = figure.querySelector('img');
+    const link = figure.querySelector('.javier-zoom-link');
+    const pending = figure.querySelector('.s6-image-pending');
+    if (!image || !link || !pending) return;
+    function missing() {
+      if (figure.dataset.optional === 'true') { figure.hidden = true; return; }
+      link.style.display = 'none';
+      pending.style.display = 'flex';
+    }
+    image.addEventListener('error', missing, {once:true});
+    if (image.complete && !image.naturalWidth) missing();
+  });
+})();
+</script>
+<!-- Visor de imagen ampliada: funciona sin servicios externos. -->
+<dialog aria-label="Captura ampliada" class="javier-lightbox" id="javier-lightbox">
+<button aria-label="Cerrar captura ampliada" class="javier-lightbox-close" type="button">×</button>
+<img alt="" id="javier-lightbox-image"/>
+<div class="javier-lightbox-footer">
+<span id="javier-lightbox-caption"></span>
+<a href="#" id="javier-lightbox-original" rel="noopener noreferrer" target="_blank">Abrir imagen original</a>
+</div>
+</dialog>
+<script>
+(() => {
+  const visor = document.getElementById('javier-lightbox');
+  if (!visor || typeof visor.showModal !== 'function') return;
+  const imagenGrande = document.getElementById('javier-lightbox-image');
+  const descripcion = document.getElementById('javier-lightbox-caption');
+  const original = document.getElementById('javier-lightbox-original');
+  const cerrar = visor.querySelector('.javier-lightbox-close');
+
+  document.querySelectorAll('#seccion-6-javier .javier-zoom-link').forEach(enlace => {
+    enlace.addEventListener('click', evento => {
+      if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      const miniatura = enlace.querySelector('img');
+      if (!miniatura) return;
+      evento.preventDefault();
+      imagenGrande.src = miniatura.currentSrc || miniatura.src;
+      imagenGrande.alt = miniatura.alt;
+      descripcion.textContent = enlace.closest('figure')?.querySelector('figcaption')?.textContent.trim() || miniatura.alt;
+      original.href = enlace.href;
+      visor.showModal();
+    });
+  });
+
+  cerrar.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', evento => {
+    const r = visor.getBoundingClientRect();
+    if (evento.clientX < r.left || evento.clientX > r.right || evento.clientY < r.top || evento.clientY > r.bottom) visor.close();
+  });
+  visor.addEventListener('close', () => imagenGrande.removeAttribute('src'));
+})();
+</script>
+<script src="js/sidebar.js"></script>
+</body>
+</html>
