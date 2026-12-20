@@ -381,3 +381,36 @@ header {
 .dashboard-download a:hover {
     background-color: #1c5638;
 }
+
+.s6-fernando-enun {
+
+    background: #c8eed9;
+    border-bottom: 4px solid #1c5638;
+    border-radius: 3px;
+    padding: 11px 15px;
+    margin: 12px 0; 
+}
+.s6-fernando-enun strong {
+    color:#318557;
+}
+.s6-fernando-enun p {
+    margin: 6px 0 0;
+}
+
+
+#seccion-6-fernando figure figcaption{
+    text-align: center;
+    font-style: italic;
+    padding-bottom: 25px; 
+}
+
+#seccion-6-fernando figure img {
+    display: block; 
+    margin: 0 auto; 
+    max-width: 80%; 
+    height: auto;
+}
+
+#seccion-6-fernando ul li{
+    margin-bottom: 10px;
+}

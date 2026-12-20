@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GRUPO 5: Visualizaciones y Dashboard - Fernando</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="page-index">
+    <header>
+        <div>
+            <a href="index.html">
+                <img src="img/logo.png" alt="grupo5" class="logo_index">
+            </a>
+        </div>
+        <div class="header-title">
+            <h2>GRUPO 5: RETO BIG DATA</h2>
+        </div>
+        <div class="header-users">
+            <div class="user_loged_box">
+                <p>Javier Rueda Jiménez</p>
+                <p>Fernando Arroyo Almodóvar </p>
+                <p>Ricardo Corral Valderas</p>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside id="sidebar" class="sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle"
+                aria-expanded="true" aria-controls="sidebar">
+                <span class="toggle-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </span>
+            </button>
+
+            <nav class="sidebar-nav"></nav>
+      </aside>
+        <main class="content">
+            
+            <section id="seccion-6-fernando">
+                <!-- Contenido principal aquí -->
+                <h2>Sección 6 - Limpieza, Procesado y Análisis</h2>
+                <h3>Fernando Arroyo Almodóvar</h3>
+
+                <h3>Introducción y objetivos</h3>
+                <p>En esta sección se ha limpiado y analizado el conjunto de vuelos de 2024 para estudiar los retrasos de llegada. El trabajo comienza revisando los valores nulos y los valores atípicos de "arr_delay", continúa clasificando los vuelos con un umbral de 15 minutos y termina observando su evolución temporal y su posible comportamiento futuro.</p>
+                <p>Para conseguirlo, se han preparado los datos, se ha creado una flag en Tableau y se han construido visualizaciones que permiten identificar patrones mensuales y pronosticar el retraso medio. Finalmente, todas las evidencias se han integrado en una Story individual con una portada y conclusiones propias.</p>
+
+
+                <h3>6.1. Detección y tratamiento de valores nulos</h3>
+                <div class="s6-fernando-enun">
+                    <strong>Enunciado</strong>
+                    <p>Selecciona un campo de los datos y cuenta cuántos valores nulos tiene. 
+                        Elimínalos (o gestiónalos como consideres oportuno). 
+                        Si el campo no tiene nulos, explica de manera teórica cómo lo harías.
+                    </p>
+                </div>
+
+                <h4>Resultado y tratamiento</h4>
+                <p>Se analizó el campo "arr_delay", que contiene el retraso de llegada en minutos. En Tableau se creó el campo calculado "Null_arr_delay" con la fórmula "IF ISNULL([arr_delay]) THEN 1 ELSE 0 END". Al mostrar la suma del campo, se obtuvo un total de 164 valores nulos en los 10.000 registros.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS01_CampoCalculado.png"
+                        alt="S6-FA-CS01">
+                        <figcaption>
+                            <strong>CS01:</strong> Creación del campo calculado para detectar nulos en Tableau Desktop.
+                        </figcaption>
+                </figure>
+                              
+                <p>Para identificar el origen de los nulos, se creó el campo calculado "Tipo_nulo_arr_delay", que clasifica los registros según los campos "cancelled" y "diverted". El gráfico muestra 122 vuelos cancelados y 42 desviados, que suman los 164 valores nulos detectados. Por tanto, el nulo indica que no hay un retraso de llegada registrado; no debe sustituirse por 0, ya que eso los clasificaría erróneamente como vuelos llegados sin retraso.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS02_NulosPorEstado.png"
+                        alt="Gráfico de barras con 122 vuelos cancelados y 42 vuelos desviados con arr_delay nulo">
+                    <figcaption>
+                        <strong>CS02:</strong> Clasificación de los valores nulos de "arr_delay" por estado del vuelo en Tableau Desktop.
+                    </figcaption>
+                </figure>
+                <p>Los registros nulos se han conservado en la fuente original para no perder información sobre vuelos cancelados o desviados. Cuando el análisis requiere un retraso de llegada válido, se excluyen únicamente esos registros mediante un filtro.</p>
+                <p>Para aplicar este tratamiento en Tableau sin eliminar registros de la fuente, se creó el filtro "Tiene_arr_delay = True". La hoja muestra un recuento de 9.836 vuelos con un valor de retraso de llegada disponible, tras excluir los 164 valores nulos.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS03_RetrasosValidos.png"
+                        alt="Hoja de Tableau filtrada para mostrar los 9.836 registros con retraso de llegada informado">
+                    <figcaption>
+                        <strong>CS03:</strong> Recuento de vuelos con "arr_delay" informado tras aplicar el filtro en Tableau Desktop.
+                    </figcaption>
+                </figure>
+                
+
+                <h3>6.2. Detección y limpieza de outliers</h3>
+                <div class="s6-fernando-enun">
+                    <strong>Enunciado</strong>
+                    <p>Detecta los Outliers en un campo seleccionado de tu dataset. 
+                        Indica cuál es el límite escogido y da algunos ejemplos de los casos. 
+                        Una vez detectados elimina los Outliers directamente desde la fuente 
+                        de datos.
+                    </p>
+                </div>
+                <h4>Detección de valores atípicos</h4>
+                <p>Se analizaron los 9.836 valores válidos del campo numérico "Arr Delay" mediante el criterio del rango intercuartílico (IQR). El primer cuartil es −15 minutos y el tercer cuartil es 10 minutos, por lo que el IQR es 25 minutos. Se consideran candidatos a outlier los valores inferiores a −52,5 minutos o superiores a 47,5 minutos, calculados con los límites Q1 − 1,5 × IQR y Q3 + 1,5 × IQR.</p>
+                <p>Aplicando estos límites se encontraron 967 candidatos a outlier: 4 por debajo de −52,5 minutos y 963 por encima de 47,5 minutos. Como ejemplos destacan el vuelo AA de SDF a MIA del 17/06/2024 (2.014 minutos), el vuelo OO de ICT a IAH del 04/12/2024 (995 minutos) y el vuelo AA de EWR a PHX del 20/04/2024 (975 minutos). Estos casos se revisaron estadísticamente antes de separarlos de la fuente limpia.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS04_OutliersIQR.png"
+                        alt="Tabla de Tableau con 967 vuelos candidatos a outlier, ordenados por retraso de llegada descendente">
+                    <figcaption>
+                        <strong>CS04:</strong> Candidatos a outlier según el criterio IQR, con los retrasos más extremos y los datos de sus vuelos.
+                    </figcaption>
+                </figure>
+                <p>Para separar los candidatos a outlier sin alterar el original, se creó la copia "flight_data_2024_limpio" y se añadió el filtro de fuente "Outlier_arr_delay = False". Así se conservaron las hojas y el archivo original mientras la copia quedaba con 9.033 filas: 8.869 valores de "Arr Delay" informados y 164 nulos correspondientes a vuelos cancelados o desviados.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS05_FuenteLimpia.png"
+                        alt="Verificación de la fuente limpia: 9.033 filas totales y 8.869 valores de Arr Delay no nulos">
+                    <figcaption>
+                        <strong>CS05:</strong> Verificación de los registros conservados en la fuente duplicada tras excluir los outliers.
+                    </figcaption>
+                </figure>
+                <h3>6.3. Creación de un campo FLAG de retrasos</h3>
+                <div class="s6-fernando-enun">
+                    <strong>Enunciado</strong>
+                    <p>Crea un campo flag que clasifique cada registro en dos o tres 
+                        categorías según un umbral que justifiques (por ejemplo, el U.S. 
+                        DOT considera un vuelo retrasado a partir de 15 minutos de retraso, 
+                        es un umbral oficial que podéis usar directamente). Explica su 
+                        nombre, qué significa, el umbral escogido y cómo lo has creado.
+                    </p>
+                </div>
+                <h4>Creación de la flag de retraso</h4>
+                <p>En la fuente limpia "flight_data_2024_limpio" se creó el campo calculado "Flag_retraso_llegada" para clasificar cada vuelo según su retraso de llegada. Se eligió el umbral de 15 minutos porque el U.S. DOT considera retrasado un vuelo cuando su llegada se produce al menos 15 minutos después de la hora prevista.</p>
+                <p>La fórmula asigna tres categorías: <strong>Sin dato</strong> cuando "Arr Delay" es nulo, <strong>Retrasado (15 min o más)</strong> cuando el retraso es igual o superior a 15 minutos y <strong>No retrasado (menos de 15 min)</strong> para los demás valores registrados.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS06_FlagCalculada.png"
+                        alt="Campo calculado Flag_retraso_llegada validado en Tableau Desktop con umbral de 15 minutos">
+                    <figcaption>
+                        <strong>CS06:</strong> Fórmula validada para clasificar vuelos por retraso de llegada en Tableau Desktop.
+                    </figcaption>
+                </figure>
+                <p>El gráfico de clasificación muestra que 7.713 vuelos no superan el umbral de 15 minutos, 1.156 se clasifican como retrasados y 164 carecen de dato. El resultado confirma que la flag distingue los retrasos sin mezclar los vuelos cancelados o desviados con los vuelos operativos.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS09_ClasificacionRetrasos.png"
+                        alt="Clasificación de los vuelos según el campo Flag_retraso_llegada">
+                    <figcaption>
+                        <strong>CS09:</strong> Distribución de vuelos no retrasados, retrasados y sin dato según el umbral de 15 minutos.
+                    </figcaption>
+                </figure>
+
+                <h3>6.4. Representación gráfica de la FLAG</h3>
+                <div class="s6-fernando-enun">
+                    <strong>Enunciado</strong><p>Muestra la flag en un gráfico. Hay que poder ver 
+                        claramente en qué momentos ha saltado el flag.
+                    </p>
+                </div>
+
+
+
+                <p>Para visualizar cuándo se activa la flag, se creó una serie temporal mensual con una línea por categoría y el número de vuelos en el eje vertical. La serie de retrasados alcanza su máximo en julio, con 136 casos, y su mínimo en febrero, con 66. Como se representan recuentos absolutos, las diferencias mensuales también pueden verse influidas por el número total de vuelos de cada mes.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS07_FlagTemporal.png"
+                        alt="Serie temporal mensual de vuelos no retrasados, retrasados y sin dato, de enero a diciembre de 2024">
+                    <figcaption>
+                        <strong>CS07:</strong> Evolución mensual de las categorías de "Flag_retraso_llegada" en la fuente limpia.
+                    </figcaption>
+                </figure>
+                <h3>6.5. Pronóstico de retrasos (Forecast)</h3>
+                <div class="s6-fernando-enun">
+                    <strong>Enunciado</strong><p>Haz un pronóstico a futuro (Forecast) para el campo que desees. Indica el horizonte 
+                        de predicción que has escogido (¿1 mes? ¿6 meses?) y comenta 
+                        brevemente si el intervalo de confianza es estrecho o amplio y 
+                        qué implica.
+                    </p>
+                </div>
+
+
+                <p>El pronóstico se realizó sobre el promedio mensual de "Arr Delay" y proyecta enero, febrero y marzo de 2025 con un intervalo de predicción del 95 %. La estimación central se sitúa alrededor de los −5,5 minutos, es decir, llegadas anticipadas en promedio. Sin embargo, la banda —aproximadamente entre −9 y −2 minutos— es amplia, así que conviene interpretar la tendencia con cautela. También hay que tener en cuenta que el modelo dispone de datos de un solo año y no puede confirmar patrones estacionales a largo plazo.</p>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS08_Forecast.png"
+                        alt="Pronóstico a tres meses del retraso medio de llegada con intervalo de predicción del 95 por ciento">
+                    <figcaption>
+                        <strong>CS08:</strong> Pronóstico mensual de "AVG(Arr Delay)" para enero-marzo de 2025 con intervalo de predicción del 95%.
+                    </figcaption>
+                </figure>
+
+                <h3>6.6. Story individual y conclusiones</h3>
+                <div class="s6-fernando-enun">
+                    <strong>Enunciado</strong>
+                    <p>Añade los gráficos anteriores a la story. Añade una página de 
+                        inicio y conclusiones propias.
+                    </p>
+                </div>
+
+                <h4>Story individual</h4>
+                <p>Se creó una Story de doce páginas que presenta el proceso de limpieza, análisis y conclusión de forma secuencial. La portada presenta el tema y el dataset; los objetivos anticipan el alcance del trabajo; los apartados siguientes muestran los resultados obtenidos y las páginas de transición conectan las etapas del análisis.</p>
+
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS10_HistoriaPortada.png" alt="Portada de la Story individual de Fernando">
+                    <figcaption><strong>CS10:</strong> Portada de la Story individual con el título del análisis y el autor.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS11_HistoriaObjetivos.png" alt="Página de objetivos de la Story individual">
+                    <figcaption><strong>CS11:</strong> Objetivo general y objetivos específicos de la sección 6.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS12_Historia6_1.png" alt="Página de la Story correspondiente al apartado 6.1">
+                    <figcaption><strong>CS12:</strong> Evidencia del análisis de valores nulos y su tratamiento.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS13_HistoriaTransicion1.png" alt="Transición desde el análisis de valores nulos hacia los outliers">
+                    <figcaption><strong>CS13:</strong> Transición entre el tratamiento de nulos y la detección de outliers.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS14_Historia6_2.png" alt="Página de la Story correspondiente al apartado 6.2">
+                    <figcaption><strong>CS14:</strong> Evidencia de la detección y limpieza de valores atípicos.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS15_HistoriaTransicion2.png" alt="Transición desde los outliers hacia la clasificación de retrasos">
+                    <figcaption><strong>CS15:</strong> Transición desde la limpieza hacia la clasificación de la flag.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS16_Historia6_3.png" alt="Página de la Story correspondiente al apartado 6.3">
+                    <figcaption><strong>CS16:</strong> Clasificación de los vuelos con el umbral de 15 minutos.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS17_HistoriaTransicion3.png" alt="Transición desde la clasificación hacia la evolución temporal">
+                    <figcaption><strong>CS17:</strong> Transición hacia la representación mensual de la flag.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS18_Historia6_4.png" alt="Página de la Story correspondiente al apartado 6.4">
+                    <figcaption><strong>CS18:</strong> Evolución mensual de las categorías de retraso.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS19_HistoriaTransicion4.png" alt="Transición desde la evolución temporal hacia el pronóstico">
+                    <figcaption><strong>CS19:</strong> Transición desde el análisis temporal hacia el pronóstico.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS20_Historia6_5.png" alt="Página de la Story correspondiente al apartado 6.5">
+                    <figcaption><strong>CS20:</strong> Pronóstico a tres meses del retraso medio de llegada.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img_end/seccion6/fernando/S6-FA-CS21_HistoriaConclusionesFinales.png" alt="Página final de conclusiones de la Story individual">
+                    <figcaption><strong>CS21:</strong> Conclusiones finales de la limpieza, el análisis y el pronóstico.</figcaption>
+                </figure>
+
+                <h4>Conclusiones propias</h4>
+                <p>El análisis permitió comprobar que los 164 registros sin retraso de llegada no eran errores de medición: corresponden a vuelos cancelados o desviados. El método IQR identificó 967 candidatos a outlier, y la fuente limpia quedó con 9.033 registros para continuar el estudio. Con el umbral de 15 minutos, 1.156 vuelos se clasificaron como retrasados, 7.713 como no retrasados y 164 quedaron sin dato.</p>
+                <p>La evolución mensual muestra que julio fue el mes con más retrasos y febrero el que menos. Aunque el pronóstico ofrece una tendencia aproximada, su intervalo del 95 % es amplio y refleja una incertidumbre notable. En conjunto, el trabajo pone de manifiesto que limpiar los datos, justificar las decisiones y comprobar los resultados son pasos necesarios antes de sacar conclusiones o comunicar el análisis.</p>
+
+
+
+                              
+            </section>
+        </main>
+    </div>
+
+
+    <script src="js/sidebar.js"></script>
+</body>
+</html>
+    
