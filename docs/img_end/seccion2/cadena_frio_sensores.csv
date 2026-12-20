@@ -1,0 +1,181 @@
+id_lectura;id_sensor;ubicacion;fecha_hora;temperatura;humedad;puerta_abierta;alarma_activa;detalles
+1;NEV_01;Camara lacteos;2026/11/01 00:00:00;4.1;76.0;false;false;bateria:100
+2;NEV_02;Camara carne;2026/11/01 00:00:00;2.8;72.5;false;false;bateria:98
+3;NEV_03;Camara fruta y verdura;2026/11/01 00:00:00;5.7;61.7;false;false;bateria:99
+4;NEV_01;Camara lacteos;2026/11/01 06:00:00;4.0;61.2;false;false;bateria:99
+5;NEV_02;Camara carne;2026/11/01 06:00:00;3.0;66.8;false;false;bateria:100
+6;NEV_03;Camara fruta y verdura;2026/11/01 06:00:00;6.3;65.6;false;false;bateria:97
+7;NEV_01;Camara lacteos;2026/11/01 12:00:00;4.3;67.4;false;false;bateria:99
+8;NEV_02;Camara carne;2026/11/01 12:00:00;2.8;67.9;false;false;bateria:99
+9;NEV_03;Camara fruta y verdura;2026/11/01 12:00:00;6.1;69.0;false;false;bateria:97
+10;NEV_01;Camara lacteos;2026/11/01 18:00:00;4.9;67.2;false;false;bateria:100
+11;NEV_02;Camara carne;2026/11/01 18:00:00;2.0;60.6;false;false;bateria:99
+12;NEV_03;Camara fruta y verdura;2026/11/01 18:00:00;6.2;72.0;false;false;bateria:98
+13;NEV_01;Camara lacteos;2026/11/02 00:00:00;3.9;71.4;false;false;bateria:98
+14;NEV_02;Camara carne;2026/11/02 00:00:00;2.2;69.6;false;false;bateria:98
+15;NEV_03;Camara fruta y verdura;2026/11/02 00:00:00;6.8;66.2;false;false;bateria:97
+16;NEV_01;Camara lacteos;2026/11/02 06:00:00;4.5;68.9;false;false;bateria:98
+17;NEV_02;Camara carne;2026/11/02 06:00:00;2.8;65.3;false;false;bateria:98
+18;NEV_03;Camara fruta y verdura;2026/11/02 06:00:00;7.2;81.4;true;false;bateria:97
+19;NEV_01;Camara lacteos;2026/11/02 12:00:00;5.0;66.7;false;false;bateria:100
+20;NEV_02;Camara carne;2026/11/02 12:00:00;2.8;64.9;false;false;bateria:97
+21;NEV_03;Camara fruta y verdura;2026/11/02 12:00:00;6.1;71.6;true;false;bateria:96
+22;NEV_01;Camara lacteos;2026/11/02 18:00:00;4.7;65.5;false;false;bateria:99
+23;NEV_02;Camara carne;2026/11/02 18:00:00;;66.6;false;false;bateria:97
+24;NEV_03;Camara fruta y verdura;2026/11/02 18:00:00;5.3;68.5;false;false;bateria:98
+25;NEV_01;Camara lacteos;2026/11/03 00:00:00;5.2;76.1;false;false;bateria:98
+26;NEV_02;Camara carne;2026/11/03 00:00:00;2.6;75.6;false;false;bateria:98
+27;NEV_03;Camara fruta y verdura;2026/11/03 00:00:00;6.8;69.4;false;false;bateria:95
+28;NEV_01;Camara lacteos;2026/11/03 06:00:00;3.6;68.0;false;false;bateria:98
+29;NEV_02;Camara carne;2026/11/03 06:00:00;2.5;68.8;false;false;bateria:98
+30;NEV_03;Camara fruta y verdura;2026/11/03 06:00:00;6.1;73.5;false;false;bateria:95
+31;NEV_01;Camara lacteos;2026/11/03 12:00:00;4.1;78.0;false;false;bateria:98
+32;NEV_02;Camara carne;2026/11/03 12:00:00;2.9;65.3;false;false;bateria:97
+33;NEV_03;Camara fruta y verdura;2026/11/03 12:00:00;6.7;64.0;false;false;bateria:95
+34;NEV_01;Camara lacteos;2026/11/03 18:00:00;4.4;68.0;false;false;bateria:99
+35;NEV_02;Camara carne;2026/11/03 18:00:00;2.9;68.9;false;false;bateria:98
+36;NEV_03;Camara fruta y verdura;2026/11/03 18:00:00;6.0;68.5;false;false;bateria:95
+37;NEV_01;Camara lacteos;2026/11/04 00:00:00;3.9;65.9;false;false;bateria:96
+38;NEV_02;Camara carne;2026/11/04 00:00:00;3.3;76.5;false;false;bateria:95
+39;NEV_03;Camara fruta y verdura;2026/11/04 00:00:00;7.2;74.3;true;false;bateria:95
+40;NEV_01;Camara lacteos;2026/11/04 06:00:00;4.4;64.3;false;false;bateria:96
+41;NEV_02;Camara carne;2026/11/04 06:00:00;3.9;66.0;false;false;bateria:97
+42;NEV_03;Camara fruta y verdura;2026/11/04 06:00:00;6.7;67.4;false;false;bateria:94
+43;NEV_01;Camara lacteos;2026/11/04 12:00:00;4.6;66.8;false;false;bateria:96
+44;NEV_02;Camara carne;2026/11/04 12:00:00;2.4;73.1;false;false;bateria:97
+45;NEV_03;Camara fruta y verdura;2026/11/04 12:00:00;6.5;72.3;false;false;bateria:94
+46;NEV_01;Camara lacteos;2026/11/04 18:00:00;3.8;75.5;false;false;bateria:97
+47;NEV_02;Camara carne;2026/11/04 18:00:00;3.1;66.0;false;false;bateria:97
+48;NEV_03;Camara fruta y verdura;2026/11/04 18:00:00;6.2;82.1;false;false;bateria:95
+49;NEV_01;Camara lacteos;2026/11/05 00:00:00;3.7;70.4;false;false;bateria:96
+50;NEV_02;Camara carne;2026/11/05 00:00:00;2.4;63.5;false;false;bateria:94
+51;NEV_03;Camara fruta y verdura;2026/11/05 00:00:00;5.9;73.2;false;false;bateria:95
+52;NEV_01;Camara lacteos;2026/11/05 06:00:00;3.6;76.2;false;false;bateria:97
+53;NEV_02;Camara carne;2026/11/05 06:00:00;3.1;63.1;false;false;bateria:95
+54;NEV_03;Camara fruta y verdura;2026/11/05 06:00:00;6.0;72.0;false;false;bateria:94
+55;NEV_01;Camara lacteos;2026/11/05 12:00:00;2.9;70.9;false;false;bateria:95
+56;NEV_02;Camara carne;2026/11/05 12:00:00;3.1;73.3;false;false;bateria:94
+57;NEV_03;Camara fruta y verdura;2026/11/05 12:00:00;7.1;67.0;false;false;bateria:94
+58;NEV_01;Camara lacteos;2026/11/05 18:00:00;45.0;72.6;false;true;bateria:97
+59;NEV_02;Camara carne;2026/11/05 18:00:00;3.4;70.7;false;false;bateria:96
+60;NEV_03;Camara fruta y verdura;2026/11/05 18:00:00;5.6;69.6;true;false;bateria:95
+61;NEV_01;Camara lacteos;2026/11/06 00:00:00;3.8;72.4;false;false;bateria:94
+62;NEV_02;Camara carne;2026/11/06 00:00:00;3.2;67.7;false;false;bateria:95
+63;NEV_03;Camara fruta y verdura;2026/11/06 00:00:00;6.9;66.6;false;false;bateria:94
+64;NEV_01;Camara lacteos;2026/11/06 06:00:00;3.9;75.9;false;false;bateria:94
+65;NEV_02;Camara carne;2026/11/06 06:00:00;2.1;74.2;false;false;bateria:94
+66;NEV_03;Camara fruta y verdura;2026/11/06 06:00:00;4.8;69.4;false;false;bateria:93
+67;NEV_01;Camara lacteos;2026/11/06 12:00:00;4.1;70.1;false;false;bateria:96
+68;NEV_02;Camara carne;2026/11/06 12:00:00;2.9;69.0;false;false;bateria:94
+69;NEV_03;Camara fruta y verdura;2026/11/06 12:00:00;6.1;67.7;false;false;bateria:94
+70;NEV_01;Camara lacteos;2026/11/06 18:00:00;3.2;73.9;false;false;bateria:96
+71;NEV_02;Camara carne;2026/11/06 18:00:00;3.1;67.2;false;false;bateria:94
+72;NEV_03;Camara fruta y verdura;2026/11/06 18:00:00;6.1;69.3;false;false;bateria:92
+73;NEV_01;Camara lacteos;2026/11/07 00:00:00;4.9;67.1;false;false;bateria:95
+74;NEV_02;Camara carne;2026/11/07 00:00:00;3.1;73.1;false;false;bateria:92
+75;NEV_03;Camara fruta y verdura;2026/11/07 00:00:00;6.0;69.9;false;false;bateria:91
+76;NEV_01;Camara lacteos;2026/11/07 06:00:00;4.6;78.3;false;false;bateria:93
+77;NEV_02;Camara carne;2026/11/07 06:00:00;2.9;77.2;false;false;bateria:94
+78;NEV_03;Camara fruta y verdura;2026/11/07 06:00:00;5.7;69.3;false;false;bateria:91
+79;NEV_01;Camara lacteos;2026/11/07 12:00:00;4.4;66.2;false;false;bateria:94
+80;NEV_02;Camara carne;2026/11/07 12:00:00;3.6;69.6;false;false;bateria:92
+81;NEV_03;Camara fruta y verdura;2026/11/07 12:00:00;6.6;75.0;false;false;bateria:92
+82;NEV_01;Camara lacteos;2026/11/07 18:00:00;3.8;65.7;false;false;bateria:94
+83;NEV_02;Camara carne;2026/11/07 18:00:00;3.3;70.9;false;false;bateria:94
+84;NEV_03;Camara fruta y verdura;2026/11/07 18:00:00;5.9;71.6;false;false;bateria:93
+85;NEV_01;Camara lacteos;2026/11/08 00:00:00;3.8;69.5;false;false;bateria:93
+86;NEV_02;Camara carne;2026/11/08 00:00:00;4.1;69.6;true;false;bateria:92
+87;NEV_03;Camara fruta y verdura;2026/11/08 00:00:00;;73.6;false;false;bateria:91
+88;NEV_01;Camara lacteos;2026/11/08 06:00:00;4.3;69.8;false;false;bateria:93
+89;NEV_02;Camara carne;2026/11/08 06:00:00;2.6;66.6;false;false;bateria:93
+90;NEV_03;Camara fruta y verdura;2026/11/08 06:00:00;6.1;71.3;true;false;bateria:91
+91;NEV_01;Camara lacteos;2026/11/08 12:00:00;3.9;73.6;false;false;bateria:94
+92;NEV_02;Camara carne;2026/11/08 12:00:00;3.0;73.3;false;false;bateria:92
+93;NEV_03;Camara fruta y verdura;2026/11/08 12:00:00;6.8;71.6;true;false;bateria:90
+94;NEV_01;Camara lacteos;2026/11/08 18:00:00;3.9;75.7;false;false;bateria:94
+95;NEV_02;Camara carne;2026/11/08 18:00:00;3.0;73.0;false;false;bateria:91
+96;NEV_03;Camara fruta y verdura;2026/11/08 18:00:00;5.6;63.1;false;false;bateria:91
+97;NEV_01;Camara lacteos;2026/11/09 00:00:00;5.4;79.4;true;false;bateria:92
+98;NEV_02;Camara carne;2026/11/09 00:00:00;3.7;72.2;false;false;bateria:90
+99;NEV_03;Camara fruta y verdura;2026/11/09 00:00:00;5.9;74.9;false;false;bateria:89
+100;NEV_01;Camara lacteos;2026/11/09 06:00:00;4.2;63.6;false;false;bateria:91
+101;NEV_02;Camara carne;2026/11/09 06:00:00;3.4;70.0;false;false;bateria:91
+102;NEV_03;Camara fruta y verdura;2026/11/09 06:00:00;5.9;66.1;false;false;bateria:89
+103;NEV_01;Camara lacteos;2026/11/09 12:00:00;3.8;67.5;false;false;bateria:92
+104;NEV_02;Camara carne;2026/11/09 12:00:00;3.9;61.0;false;false;bateria:91
+105;NEV_03;Camara fruta y verdura;2026/11/09 12:00:00;7.0;67.0;false;false;bateria:91
+106;NEV_01;Camara lacteos;2026/11/09 18:00:00;3.8;75.4;false;false;bateria:91
+107;NEV_02;Camara carne;2026/11/09 18:00:00;2.3;69.4;false;false;bateria:92
+108;NEV_03;Camara fruta y verdura;2026/11/09 18:00:00;5.7;68.2;false;false;bateria:90
+109;NEV_01;Camara lacteos;2026/11/10 00:00:00;3.2;67.4;false;false;bateria:90
+110;NEV_02;Camara carne;2026/11/10 00:00:00;2.8;68.0;false;false;bateria:91
+111;NEV_03;Camara fruta y verdura;2026/11/10 00:00:00;5.9;71.9;false;false;bateria:88
+112;NEV_01;Camara lacteos;2026/11/10 06:00:00;3.9;78.1;false;false;bateria:92
+113;NEV_02;Camara carne;2026/11/10 06:00:00;3.1;71.4;false;false;bateria:91
+114;NEV_03;Camara fruta y verdura;2026/11/10 06:00:00;6.8;74.4;true;false;bateria:90
+115;NEV_01;Camara lacteos;2026/11/10 12:00:00;4.5;71.4;false;false;bateria:90
+116;NEV_02;Camara carne;2026/11/10 12:00:00;2.3;71.7;false;false;bateria:91
+117;NEV_03;Camara fruta y verdura;2026/11/10 12:00:00;5.9;68.4;false;false;bateria:89
+118;NEV_01;Camara lacteos;2026/11/10 18:00:00;2.6;66.8;false;false;bateria:92
+119;NEV_02;Camara carne;2026/11/10 18:00:00;3.8;74.9;false;false;bateria:90
+120;NEV_03;Camara fruta y verdura;2026/11/10 18:00:00;6.1;73.4;false;false;bateria:89
+121;NEV_01;Camara lacteos;2026/11/11 00:00:00;4.0;67.8;false;false;bateria:89
+122;NEV_02;Camara carne;2026/11/11 00:00:00;-30.0;70.0;false;true;bateria:89
+123;NEV_03;Camara fruta y verdura;2026/11/11 00:00:00;6.5;74.3;false;false;bateria:87
+124;NEV_01;Camara lacteos;2026/11/11 06:00:00;5.0;72.3;false;false;bateria:90
+125;NEV_02;Camara carne;2026/11/11 06:00:00;3.3;71.3;false;false;bateria:88
+126;NEV_03;Camara fruta y verdura;2026/11/11 06:00:00;6.2;69.5;false;false;bateria:88
+127;NEV_01;Camara lacteos;2026/11/11 12:00:00;3.8;73.3;false;false;bateria:91
+128;NEV_02;Camara carne;2026/11/11 12:00:00;4.4;77.5;true;false;bateria:88
+129;NEV_03;Camara fruta y verdura;2026/11/11 12:00:00;6.4;74.0;false;false;bateria:88
+130;NEV_01;Camara lacteos;2026/11/11 18:00:00;4.0;63.4;false;false;bateria:90
+131;NEV_02;Camara carne;2026/11/11 18:00:00;2.4;71.6;false;false;bateria:89
+132;NEV_03;Camara fruta y verdura;2026/11/11 18:00:00;6.1;77.9;false;false;bateria:87
+133;NEV_01;Camara lacteos;2026/11/12 00:00:00;5.3;72.4;true;false;bateria:89
+134;NEV_02;Camara carne;2026/11/12 00:00:00;3.7;73.7;false;false;bateria:88
+135;NEV_03;Camara fruta y verdura;2026/11/12 00:00:00;5.4;68.7;false;false;bateria:86
+136;NEV_01;Camara lacteos;2026/11/12 06:00:00;4.7;72.8;false;false;bateria:90
+137;NEV_02;Camara carne;2026/11/12 06:00:00;4.3;66.4;false;false;bateria:88
+138;NEV_03;Camara fruta y verdura;2026/11/12 06:00:00;6.6;72.0;false;false;bateria:86
+139;NEV_01;Camara lacteos;2026/11/12 12:00:00;4.2;64.9;false;false;bateria:88
+140;NEV_02;Camara carne;2026/11/12 12:00:00;3.8;67.9;false;false;bateria:89
+141;NEV_03;Camara fruta y verdura;2026/11/12 12:00:00;7.7;74.1;true;false;bateria:87
+142;NEV_01;Camara lacteos;2026/11/12 18:00:00;;72.4;false;false;bateria:90
+143;NEV_02;Camara carne;2026/11/12 18:00:00;2.6;76.8;false;false;bateria:87
+144;NEV_03;Camara fruta y verdura;2026/11/12 18:00:00;6.9;67.5;false;false;bateria:87
+145;NEV_01;Camara lacteos;2026/11/13 00:00:00;4.1;72.1;false;false;bateria:87
+146;NEV_02;Camara carne;2026/11/13 00:00:00;3.4;73.1;false;false;bateria:87
+147;NEV_03;Camara fruta y verdura;2026/11/13 00:00:00;6.1;70.9;false;false;bateria:86
+148;NEV_01;Camara lacteos;2026/11/13 06:00:00;2.7;68.2;false;false;bateria:89
+149;NEV_02;Camara carne;2026/11/13 06:00:00;2.0;62.4;false;false;bateria:87
+150;NEV_03;Camara fruta y verdura;2026/11/13 06:00:00;6.7;71.7;false;false;bateria:86
+151;NEV_01;Camara lacteos;2026/11/13 12:00:00;2.9;74.3;false;false;bateria:87
+152;NEV_02;Camara carne;2026/11/13 12:00:00;2.9;75.2;false;false;bateria:86
+153;NEV_03;Camara fruta y verdura;2026/11/13 12:00:00;5.9;71.0;false;false;bateria:86
+154;NEV_01;Camara lacteos;2026/11/13 18:00:00;4.4;73.2;false;false;bateria:88
+155;NEV_02;Camara carne;2026/11/13 18:00:00;2.6;69.3;false;false;bateria:88
+156;NEV_03;Camara fruta y verdura;2026/11/13 18:00:00;6.2;77.6;false;false;bateria:86
+157;NEV_01;Camara lacteos;2026/11/14 00:00:00;3.6;70.5;false;false;bateria:86
+158;NEV_02;Camara carne;2026/11/14 00:00:00;3.1;70.7;false;false;bateria:85
+159;NEV_03;Camara fruta y verdura;2026/11/14 00:00:00;6.4;77.0;true;false;bateria:85
+160;NEV_01;Camara lacteos;2026/11/14 06:00:00;4.3;77.0;false;false;bateria:86
+161;NEV_02;Camara carne;2026/11/14 06:00:00;3.7;71.1;false;false;bateria:86
+162;NEV_03;Camara fruta y verdura;2026/11/14 06:00:00;6.7;67.3;false;false;bateria:84
+163;NEV_01;Camara lacteos;2026/11/14 12:00:00;4.6;74.2;true;false;bateria:87
+164;NEV_02;Camara carne;2026/11/14 12:00:00;3.0;63.2;false;false;bateria:86
+165;NEV_03;Camara fruta y verdura;2026/11/14 12:00:00;5.6;66.2;false;false;bateria:85
+166;NEV_01;Camara lacteos;2026/11/14 18:00:00;4.3;68.9;false;false;bateria:86
+167;NEV_02;Camara carne;2026/11/14 18:00:00;3.8;70.2;false;false;bateria:86
+168;NEV_03;Camara fruta y verdura;2026/11/14 18:00:00;7.0;72.4;false;false;bateria:85
+169;NEV_01;Camara lacteos;2026/11/15 00:00:00;3.7;70.0;false;false;bateria:87
+170;NEV_02;Camara carne;2026/11/15 00:00:00;2.4;70.0;false;false;bateria:86
+171;NEV_03;Camara fruta y verdura;2026/11/15 00:00:00;5.7;68.2;false;false;bateria:83
+172;NEV_01;Camara lacteos;2026/11/15 06:00:00;3.7;66.8;false;false;bateria:85
+173;NEV_02;Camara carne;2026/11/15 06:00:00;3.1;70.9;false;false;bateria:86
+174;NEV_03;Camara fruta y verdura;2026/11/15 06:00:00;6.7;74.7;false;false;bateria:84
+175;NEV_01;Camara lacteos;2026/11/15 12:00:00;4.6;67.5;false;false;bateria:87
+176;NEV_02;Camara carne;2026/11/15 12:00:00;3.5;69.7;false;false;bateria:85
+177;NEV_03;Camara fruta y verdura;2026/11/15 12:00:00;6.3;64.4;false;false;bateria:83
+178;NEV_01;Camara lacteos;2026/11/15 18:00:00;4.3;66.5;false;false;bateria:87
+179;NEV_02;Camara carne;2026/11/15 18:00:00;2.9;68.4;false;false;bateria:85
+180;NEV_03;Camara fruta y verdura;2026/11/15 18:00:00;6.4;62.8;false;false;bateria:83
