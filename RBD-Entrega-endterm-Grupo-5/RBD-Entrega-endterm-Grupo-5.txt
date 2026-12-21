@@ -19,7 +19,7 @@ Ricardo Corral Valderas
  - https://xferonex.github.io/GRUPO-5-BIG-DATA/
 
 ========================================================
-// ENLACE NOTIO
+// ENLACE NOTION
 ========================================================
  - https://app.notion.com/p/GRUPO_05-Reto-BigData-458fd5523bc5821c98f101a5d2e5a926?source=copy_link
 
@@ -27,14 +27,14 @@ Ricardo Corral Valderas
 ========================================================
 // RUTA PDF ENUNCIADO
 ========================================================
- - /docs/resources/RBD Entrega Final 2627 GrupoV.pdf
+ - /docs/resources/RBD-Entrega-endterm-Grupo-5.pdf
  - En link de descarga en https://xferonex.github.io/GRUPO-5-BIG-DATA/
 
 
 ========================================================
 // RUTA PROYECTO TABLEAU
 ========================================================
- - /docs/img_end/seccion5/ProyectoTableau.twbx
+ - /docs/img_end/seccion5/proyecto-tableau.twbx
  - En link de descarga en https://xferonex.github.io/GRUPO-5-BIG-DATA/endterm-bloque5.html
 
 
