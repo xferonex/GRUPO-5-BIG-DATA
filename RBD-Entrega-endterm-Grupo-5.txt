@@ -1,0 +1,47 @@
+========================================================
+// INTEGRANTES
+========================================================
+Javier Rueda Jiménez
+Fernando Arroyo Almodóvar
+Ricardo Corral Valderas
+
+
+========================================================
+// ENLACE REPOSITORIO GITHUB
+========================================================
+- https://github.com/xferonex/GRUPO-5-BIG-DATA
+
+
+
+========================================================
+// ENLACE PÁGINA WEB
+========================================================
+ - https://xferonex.github.io/GRUPO-5-BIG-DATA/
+
+========================================================
+// ENLACE NOTIO
+========================================================
+ - https://app.notion.com/p/GRUPO_05-Reto-BigData-458fd5523bc5821c98f101a5d2e5a926?source=copy_link
+
+
+========================================================
+// RUTA PDF ENUNCIADO
+========================================================
+ - /docs/resources/RBD Entrega Final 2627 GrupoV.pdf
+ - En link de descarga en https://xferonex.github.io/GRUPO-5-BIG-DATA/
+
+
+========================================================
+// RUTA PROYECTO TABLEAU
+========================================================
+ - /docs/img_end/seccion5/ProyectoTableau.twbx
+ - En link de descarga en https://xferonex.github.io/GRUPO-5-BIG-DATA/endterm-bloque5.html
+
+
+
+========================================================
+// DATOS USADOS
+========================================================
+- flight_data_2024_sample.csv
+- actividad_aeroportuaria_transformada_v2.csv
+
